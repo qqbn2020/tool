@@ -1,0 +1,96 @@
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+}
+.input:focus {
+  border-color: var(--primary);
+}
+
+.notice {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.drop {
+  display: grid;
+  place-items: center;
+  min-height: 150px;
+  padding: 16px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s;
+}
+.drop:hover {
+  border-color: var(--primary);
+}
+
+.hint p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+.icon {
+  font-size: 28px;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.fileInfo {
+  width: 100%;
+}
+
+.fileName {
+  font-size: 13px;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.output {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--success);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.format {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.format code {
+  display: block;
+  padding: 10px;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  word-break: break-all;
+  font-size: 11px;
+}
+.format p {
+  margin: 10px 0 0;
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

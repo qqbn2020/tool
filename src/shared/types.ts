@@ -1,0 +1,21 @@
+import type { ComponentType } from 'react'
+
+export type ToolCategory = '文本' | '编码' | '开发' | '时间' | '生活' | '安全'
+
+/** 工具元信息：由每个工具目录的 meta.ts 导出，用于导航、搜索与排序 */
+export interface ToolMeta {
+  id: string
+  name: string
+  category: ToolCategory
+  description: string
+  keywords: string[]
+  icon: string
+  order: number
+}
+
+/** 完整工具定义：元信息 + 懒加载组件 */
+export interface ToolDefinition extends ToolMeta {
+  component: ComponentType
+}
+
+export const CATEGORIES: ToolCategory[] = ['文本', '编码', '开发', '时间', '生活', '安全']

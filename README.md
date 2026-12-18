@@ -1,0 +1,138 @@
+# ToolHub · 在线工具箱
+
+基于 **React + TypeScript + Vite** 的纯前端在线工具站，部署在 GitHub Pages。所有工具在浏览器本地运行，数据不上传服务器。
+
+## 内置工具
+
+| 分类 | 工具 |
+|------|------|
+| 文本 | 文本统计、文本大小写转换 |
+| 编码 | Base64 编解码、URL 编解码、图片转 Base64 |
+| 开发 | JSON 格式化、正则测试、UUID 生成、颜色格式转换 |
+| 时间 | 时间戳转换 |
+| 安全 | 随机密码生成器、AES 加解密、哈希计算（MD5/SHA 系列）、RSA 签名验签、文件加密保险箱 |
+
+> 加解密与哈希均在本地完成。文本 AES 采用 AES-256-GCM，口令经 PBKDF2（10 万次）派生密钥。
+> RSA 支持 PSS 与 PKCS#1 v1.5，密钥以 PEM 格式导入导出，私钥签名/公钥验签。
+> 文件加密保险箱为 AES-256-GCM（AEAD）认证加密，PBKDF2 15 万次派生密钥，文件名等元数据经 AAD 绑定防篡改，输出 `.enc` 容器；口令遗失无法恢复。
+
+## 本地开发
+
+```bash
+npm install
+npm run dev      # 本地开发服务器
+npm run build    # 类型检查 + 构建
+npm run preview  # 预览构建产物
+```
+
+## 部署
+
+站点地址：`https://qqbn2020.github.io/tool/`
+
+1. 在 GitHub 仓库 **Settings → Pages → Build and deployment** 中，Source 选择 **GitHub Actions**。
+2. 将代码推送到 `main` 或 `master` 分支。
+3. `.github/workflows/deploy.yml` 会自动构建、发布，并在页面生效后向 IndexNow 推送 URL。
+
+使用相对资源路径（`base: './'`）+ HashRouter；SEO 落地页使用站点绝对 URL，二者互不冲突。
+
+> 若更换域名或仓库名，需同步修改三处：`index.html` 的 canonical / og:url、`.github/workflows/deploy.yml` 的 `SITE_URL`、以及 IndexNow key 文件名与 `INDEXNOW_KEY`（key 文件内容需与文件名一致并放在 `public/` 根目录）。
+
+## SEO 与收录
+
+HashRouter 的 `#/tool/xxx` 路径不利于搜索引擎抓取，因此构建时会额外生成 SEO 产物：
+
+- **静态落地页**：每个工具生成 `dist/p/<id>/index.html`，含独立的 `<title>`、description、Open Graph、Twitter Card、`SoftwareApplication` 结构化数据（JSON-LD）与 canonical。
+- **sitemap.xml**：收录首页 + 全部工具落地页，输出到 `dist/sitemap.xml`。
+- **robots.txt**：声明 sitemap 地址。
+- **IndexNow**：部署后自动把 sitemap 中的 URL 推送到 IndexNow（Bing / Yandex 等），加速收录。验证用的 key 文件位于 `public/<key>.txt`。
+
+相关命令：
+
+```bash
+npm run build:seo   # 仅重新生成落地页 / sitemap / robots（需先 build）
+npm run indexnow    # 手动推送 URL，需设置环境变量 INDEXNOW_KEY 与可选 SITE_URL
+```
+
+## 如何新增一个工具
+
+架构采用插件式注册：**新增工具无需改动任何主程序代码**。注册表通过 `import.meta.glob` 自动扫描 `src/tools/` 下的目录。
+
+以新增「MD5 计算」为例：
+
+### 1. 建目录
+
+```
+src/tools/md5/
+├── meta.ts       # 工具的注册信息
+└── index.tsx     # 工具的 UI 组件（默认导出）
+```
+
+### 2. 写 `meta.ts`
+
+```ts
+import type { ToolMeta } from '../../shared/types'
+
+export const meta: ToolMeta = {
+  id: 'md5',                    // 唯一标识，对应路由 /tool/md5
+  name: 'MD5 计算',
+  category: '编码',             // 文本 / 编码 / 开发 / 时间 / 生活
+  description: '计算文本的 MD5 摘要',
+  keywords: ['md5', '哈希', 'hash'],
+  icon: '#',                    // emoji 或短字符
+  order: 7,                     // 排序序号
+}
+```
+
+### 3. 写 `index.tsx`
+
+默认导出一个 React 组件即可。可复用共享组件保持风格统一：
+
+```tsx
+import { useState } from 'react'
+import ToolLayout from '../../shared/components/ToolLayout'
+import Panel from '../../shared/components/Panel'
+import { Button, ResultBox, TextBox } from '../../shared/components/Controls'
+
+export default function Md5Tool() {
+  const [input, setInput] = useState('')
+  return (
+    <ToolLayout title="MD5 计算" description="计算文本的 MD5 摘要">
+      <Panel title="输入">
+        <TextBox value={input} onChange={setInput} />
+      </Panel>
+    </ToolLayout>
+  )
+}
+```
+
+### 4. 完成
+
+提交推送即可。工具会自动出现在首页、侧边栏分类、全局搜索中。组件通过 `React.lazy` 按需加载，不影响首屏速度。
+
+## 项目结构
+
+```
+src/
+├── app/          # 应用外壳：布局、路由、搜索、主题
+├── shared/       # 共享组件与工具函数
+│   ├── components/  # ToolLayout / Panel / Controls / Toast
+│   ├── hooks/       # useTheme
+│   └── lib/         # clipboard 等
+├── tools/        # 插件式工具目录（一个工具一个目录）
+│   ├── registry.ts  # 自动注册，无需改动
+│   └── <tool>/
+│       ├── meta.ts
+│       └── index.tsx
+└── styles/       # 全局样式与主题变量
+```
+
+## 共享能力
+
+| 能力 | 位置 | 用途 |
+|------|------|------|
+| `ToolLayout` | shared/components | 工具页统一标题 + 说明容器 |
+| `Panel` | shared/components | 带标题和操作的卡片 |
+| `Button` / `TextBox` / `ResultBox` | shared/components | 统一表单控件 |
+| `useToast` | shared/components | 轻提示（success/error/info） |
+| `copyText` | shared/lib | 剪贴板复制（含降级方案） |
+| `useTheme` | shared/hooks | 亮色/暗色主题切换与持久化 |

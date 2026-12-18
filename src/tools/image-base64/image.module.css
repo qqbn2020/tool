@@ -1,0 +1,42 @@
+.drop {
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.drop:hover {
+  border-color: var(--primary);
+}
+
+.image {
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+}
+
+.hint {
+  text-align: center;
+  padding: 20px;
+}
+.hint p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+.bigIcon {
+  font-size: 32px;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.meta {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text);
+}

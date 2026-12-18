@@ -6,6 +6,7 @@ export const meta: ToolMeta = {
   category: '开发',
   description: 'HEX / RGB / HSL 互转，带实时色块预览与 CSS 代码',
   keywords: ['颜色', 'color', 'hex', 'rgb', 'hsl', '转换'],
-  icon: '🎨',
+  icon: 'palette',
+  color: '#f43f5e',
   order: 11,
 }

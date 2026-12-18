@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { icon } from '../../shared/lib/icons'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button, TextBox } from '../../shared/components/Controls'
@@ -82,7 +84,7 @@ export default function ImageBase64Tool() {
             <img src={dataUrl} alt="预览" className={styles.image} />
           ) : (
             <div className={styles.hint}>
-              <div className={styles.bigIcon}>＋</div>
+              <div className={styles.bigIcon}><FontAwesomeIcon icon={icon('image')} /></div>
               <p>点击选择或拖拽图片到此处</p>
               <p className="muted">支持 PNG / JPG / GIF / WebP 等</p>
             </div>

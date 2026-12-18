@@ -9,7 +9,10 @@ export interface ToolMeta {
   category: ToolCategory
   description: string
   keywords: string[]
+  /** FontAwesome 图标名（见 shared/lib/icons.ts 映射表） */
   icon: string
+  /** 工具主题色，用于卡片图标渐变 */
+  color: string
   order: number
 }
 

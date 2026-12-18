@@ -1,8 +1,16 @@
 import { createContext, useCallback, useContext, useState } from 'react'
 import type { ReactNode } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { icon } from '../lib/icons'
 import styles from './Toast.module.css'
 
 type ToastKind = 'success' | 'error' | 'info'
+
+const kindIcon: Record<ToastKind, string> = {
+  success: 'success',
+  error: 'error',
+  info: 'info',
+}
 interface ToastItem {
   id: number
   message: string
@@ -32,7 +40,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div className={styles.viewport} aria-live="polite">
         {items.map((item) => (
           <div key={item.id} className={`${styles.toast} ${styles[item.kind]}`}>
-            {item.message}
+            <FontAwesomeIcon icon={icon(kindIcon[item.kind])} />
+            <span>{item.message}</span>
           </div>
         ))}
       </div>

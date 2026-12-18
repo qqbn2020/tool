@@ -6,6 +6,7 @@ export const meta: ToolMeta = {
   category: '安全',
   description: 'AES-256-GCM 认证加密任意文件，口令派生密钥，可下载加密容器',
   keywords: ['文件', '加密', '解密', 'aes', 'vault', '保险箱', 'gcm'],
-  icon: '🗄️',
+  icon: 'folder',
+  color: '#059669',
   order: 15,
 }

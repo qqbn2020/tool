@@ -6,6 +6,7 @@ export const meta: ToolMeta = {
   category: '开发',
   description: '美化 JSON、压缩为单行，并实时校验语法正确性',
   keywords: ['json', '格式化', '压缩', 'format', 'minify', '校验'],
-  icon: '{}',
+  icon: 'braces',
+  color: '#f59e0b',
   order: 2,
 }

@@ -6,6 +6,7 @@ export const meta: ToolMeta = {
   category: '文本',
   description: '统计字符数、中文字数、单词数、行数与段落数，支持去重',
   keywords: ['文本', '统计', '字数', '行数', '去重', 'count'],
-  icon: '📊',
+  icon: 'chart',
+  color: '#3b82f6',
   order: 6,
 }

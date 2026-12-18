@@ -4,17 +4,73 @@
 }
 
 .back {
-  display: inline-block;
-  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 7px 12px;
+  border-radius: 8px;
   font-size: 13px;
+  font-weight: 500;
   color: var(--text-muted);
+  transition: var(--transition);
 }
 .back:hover {
   color: var(--primary);
+  background: var(--primary-soft);
+}
+.back svg {
+  font-size: 12px;
+  transition: transform var(--transition);
+}
+.back:hover svg {
+  transform: translateX(-3px);
+}
+
+.toolHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.toolIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  color: #fff;
+  font-size: 24px;
+  box-shadow: var(--shadow);
+}
+
+.toolName {
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  margin: 0 0 2px;
+}
+
+.toolCat {
+  font-size: 12px;
+  font-weight: 650;
 }
 
 .loading {
-  padding: 60px;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 80px;
   color: var(--text-faint);
+  font-size: 14px;
+}
+.loading svg {
+  animation: spin 1s linear infinite;
+  color: var(--primary);
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }

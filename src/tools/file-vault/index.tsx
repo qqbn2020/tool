@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { icon } from '../../shared/lib/icons'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button } from '../../shared/components/Controls'
@@ -97,7 +99,7 @@ export default function FileVaultTool() {
               </div>
             ) : (
               <div className={styles.hint}>
-                <div className={styles.icon}>＋</div>
+                <div className={styles.icon}><FontAwesomeIcon icon={icon('upload')} /></div>
                 <p>点击选择要加密的文件</p>
                 <p className="muted">支持任意文件类型</p>
               </div>
@@ -143,7 +145,7 @@ export default function FileVaultTool() {
               </div>
             ) : (
               <div className={styles.hint}>
-                <div className={styles.icon}>🔓</div>
+                <div className={styles.icon}><FontAwesomeIcon icon={icon('folder')} /></div>
                 <p>点击选择 .enc 加密容器</p>
                 <p className="muted">口令错误或篡改会拒绝解密</p>
               </div>

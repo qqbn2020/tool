@@ -2,209 +2,351 @@
   min-height: 100vh;
 }
 
+/* ===== 顶栏 ===== */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 100;
+  height: 64px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbarInner {
   display: flex;
   align-items: center;
-  gap: 20px;
-  height: 58px;
+  gap: 16px;
+  height: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
   padding: 0 24px;
+}
+
+.menuBtn {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 15px;
+}
+.menuActive {
+  color: var(--primary);
+  border-color: var(--primary);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 11px;
   flex-shrink: 0;
 }
 
 .logo {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--primary);
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #6366f1, #4338ca);
   color: #fff;
-  font-weight: 700;
-  font-size: 16px;
+  font-size: 17px;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
 }
 
 .brandName {
   font-size: 16px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, var(--text), var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .brandTag {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--text-faint);
-  padding-left: 2px;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
 }
 
 .searchWrap {
   position: relative;
   flex: 1;
-  max-width: 420px;
+  max-width: 440px;
   margin-left: auto;
 }
 
 .searchIcon {
   position: absolute;
-  left: 12px;
+  left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  width: 14px;
-  height: 14px;
-  border: 1.5px solid var(--text-faint);
-  border-radius: 50%;
-}
-.searchIcon::after {
-  content: '';
-  position: absolute;
-  right: -4px;
-  bottom: -3px;
-  width: 6px;
-  height: 1.5px;
-  background: var(--text-faint);
-  transform: rotate(45deg);
+  color: var(--text-faint);
+  font-size: 14px;
+  pointer-events: none;
 }
 
 .search {
   width: 100%;
-  padding: 8px 12px 8px 34px;
+  height: 38px;
+  padding: 0 40px 0 38px;
   border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  background: var(--bg);
+  border-radius: 10px;
+  background: var(--surface-2);
   color: var(--text);
   outline: none;
   font-size: 13px;
-  transition: border-color 0.15s, background 0.15s;
+  transition: var(--transition);
 }
 .search:focus {
   border-color: var(--primary);
   background: var(--surface);
+  box-shadow: var(--ring);
 }
 .search::placeholder {
   color: var(--text-faint);
 }
 
-.themeBtn {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--text);
+.clearBtn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  color: var(--text-faint);
   cursor: pointer;
-  font-size: 16px;
-  line-height: 1;
+  font-size: 14px;
+  padding: 2px;
 }
-.themeBtn:hover {
-  background: var(--surface-2);
+.clearBtn:hover {
+  color: var(--text);
 }
 
+.searchHint {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: none;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text-faint);
+  font-size: 11px;
+  font-family: inherit;
+  text-align: center;
+  line-height: 16px;
+}
+.search:placeholder-shown + .searchHint {
+  display: block;
+}
+.search:focus + .searchHint,
+.search:not(:placeholder-shown) ~ .searchHint {
+  display: none;
+}
+
+.iconBtn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 15px;
+  transition: var(--transition);
+}
+.iconBtn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-1px);
+}
+
+/* ===== 布局 ===== */
 .layout {
   display: flex;
   align-items: flex-start;
+  max-width: 1600px;
+  margin: 0 auto;
 }
 
+/* ===== 侧边栏 ===== */
 .sidebar {
   position: sticky;
-  top: 58px;
-  width: 208px;
+  top: 64px;
+  width: 232px;
   flex-shrink: 0;
-  height: calc(100vh - 58px);
-  padding: 20px 12px;
+  height: calc(100vh - 64px);
+  padding: 24px 14px 18px;
   border-right: 1px solid var(--border);
-  background: var(--surface);
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
 }
 
 .nav {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .navItem {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
-  padding: 9px 12px;
-  border: none;
-  border-radius: 8px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   text-align: left;
   cursor: pointer;
   font-size: 13px;
+  font-weight: 500;
+  transition: var(--transition);
 }
 .navItem:hover {
-  background: var(--surface-2);
+  background: var(--surface-hover);
   color: var(--text);
 }
-.active {
+.navItem.active {
   background: var(--primary-soft);
   color: var(--primary);
-  font-weight: 600;
+  font-weight: 650;
+  border-color: color-mix(in srgb, var(--primary) 18%, transparent);
 }
 
 .navIcon {
-  width: 16px;
-  text-align: center;
-  font-size: 14px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  font-size: 15px;
+}
+
+.navLabelText {
+  flex: 1;
 }
 
 .count {
-  margin-left: auto;
   font-size: 11px;
+  font-weight: 600;
   color: var(--text-faint);
   background: var(--surface-2);
-  padding: 1px 7px;
-  border-radius: 10px;
+  padding: 1px 8px;
+  border-radius: 20px;
+  min-width: 24px;
+  text-align: center;
 }
 .active .count {
   background: var(--surface);
   color: var(--primary);
 }
 
-.navLabel {
-  padding: 16px 12px 6px;
+.navHeading {
+  padding: 20px 12px 8px;
   font-size: 11px;
+  font-weight: 600;
   color: var(--text-faint);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.1em;
 }
 
 .sidebarFoot {
   margin-top: auto;
-  padding: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.footBadge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 11px;
+  font-weight: 600;
+}
+.footVersion {
+  padding: 10px 12px 0;
   font-size: 11px;
   color: var(--text-faint);
-  border-top: 1px solid var(--border);
+}
+
+.overlay {
+  display: none;
 }
 
 .main {
   flex: 1;
   min-width: 0;
-  padding: 32px 40px 64px;
+  padding: 40px 48px 80px;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
+  .menuBtn {
+    display: grid;
+    place-items: center;
+  }
   .sidebar {
-    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    z-index: 90;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebarOpen {
+    transform: translateX(0);
+  }
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 64px 0 0;
+    z-index: 80;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
   }
   .main {
-    padding: 24px 18px 48px;
+    padding: 28px 20px 60px;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbarInner {
+    padding: 0 14px;
+    gap: 10px;
   }
   .brandTag {
+    display: none;
+  }
+  .searchHint {
+    display: none !important;
+  }
+  .iconBtn:last-child {
     display: none;
   }
 }

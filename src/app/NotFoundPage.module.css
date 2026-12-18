@@ -1,26 +1,72 @@
 .wrap {
-  max-width: 400px;
-  margin: 80px auto;
+  max-width: 460px;
+  margin: 10vh auto;
   text-align: center;
+  padding: 0 20px;
 }
 
+.illustration {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 12px;
+}
 .code {
-  font-size: 64px;
-  font-weight: 700;
-  color: var(--border-strong);
+  font-size: 100px;
+  font-weight: 800;
   line-height: 1;
+  letter-spacing: -0.06em;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0.9;
+}
+.icon {
+  position: absolute;
+  right: -6px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  margin: 8px 0 6px;
 }
 
 .text {
   color: var(--text-muted);
-  margin: 16px 0 24px;
+  margin: 0 0 28px;
+  font-size: 14px;
 }
 
 .link {
-  display: inline-block;
-  padding: 8px 18px;
-  background: var(--primary);
-  color: #fff;
-  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  color: var(--primary-contrast);
+  border-radius: 10px;
   font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px -3px color-mix(in srgb, var(--primary) 60%, transparent);
+  transition: var(--transition);
+}
+.link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px color-mix(in srgb, var(--primary) 70%, transparent);
+}
+.link svg {
+  font-size: 12px;
 }

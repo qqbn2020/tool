@@ -1,69 +1,85 @@
 .btn {
-  padding: 7px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   cursor: pointer;
   font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
-  transition: background 0.15s, opacity 0.15s;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: var(--transition);
   white-space: nowrap;
 }
-
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn svg {
+  font-size: 13px;
+}
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
 .primary {
-  background: var(--primary);
-  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  color: var(--primary-contrast);
+  box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--primary) 60%, transparent);
 }
 .primary:hover:not(:disabled) {
-  background: var(--primary-hover);
+  box-shadow: 0 4px 14px -2px color-mix(in srgb, var(--primary) 70%, transparent);
+  transform: translateY(-1px);
 }
 
 .ghost {
   background: var(--surface);
-  color: var(--text);
+  color: var(--text-secondary);
   border-color: var(--border-strong);
 }
 .ghost:hover:not(:disabled) {
-  background: var(--surface-2);
+  background: var(--surface-hover);
+  color: var(--text);
+  border-color: var(--primary);
 }
 
 .danger {
-  background: transparent;
+  background: var(--danger-soft);
   color: var(--danger);
-  border-color: var(--border-strong);
+  border-color: color-mix(in srgb, var(--danger) 25%, transparent);
 }
 .danger:hover:not(:disabled) {
-  background: var(--surface-2);
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  border-color: var(--danger);
 }
 
 .input,
 .result {
   width: 100%;
-  padding: 12px;
+  padding: 13px 14px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.65;
   resize: vertical;
   outline: none;
-  transition: border-color 0.15s;
+  transition: var(--transition);
 }
 
 .input:focus,
 .result:focus {
   border-color: var(--primary);
+  box-shadow: var(--ring);
 }
 
 .result {
   background: var(--surface-2);
+  border-color: var(--border);
 }
 
 .input::placeholder,

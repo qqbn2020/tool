@@ -29,9 +29,29 @@ npm run preview  # 预览构建产物
 
 站点地址：`https://qqbn2020.github.io/tool/`
 
+### 方式一：GitHub Actions（自动，推荐）
+
 1. 在 GitHub 仓库 **Settings → Pages → Build and deployment** 中，Source 选择 **GitHub Actions**。
 2. 将代码推送到 `main` 或 `master` 分支。
 3. `.github/workflows/deploy.yml` 会自动构建、发布，并在页面生效后向 IndexNow 推送 URL。
+
+### 方式二：gh-pages 分支（最稳，无需 Actions）
+
+`gh-pages` 分支存放已构建好的静态产物（`dist/` 内容），Pages 直接从该分支发布，不依赖 Actions：
+
+1. **Settings → Pages → Build and deployment**，Source 选择 **Deploy from a branch**。
+2. 分支选 **`gh-pages`**，目录选 **`/ (root)`**，保存。
+3. 每次更新站点后，重新生成并推送产物：
+   ```bash
+   npm run build
+   # 将 dist/ 内容提交到 gh-pages 分支根目录后 push
+   ```
+
+> ⚠️ 两种方式二选一即可，但 **Source 必须与产物来源对应**：
+> - Source = GitHub Actions → 发布 Actions 上传的 `dist`
+> - Source = Deploy from a branch → 发布该分支内容（本项目为 `gh-pages`）
+>
+> 如果 Source 指向 `main` 分支根目录，站点会发布源码（`src/main.tsx` 无法在浏览器运行），导致**页面空白**。这是最常见的部署错误。
 
 使用相对资源路径（`base: './'`）+ HashRouter；SEO 落地页使用站点绝对 URL，二者互不冲突。
 

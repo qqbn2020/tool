@@ -1,0 +1,127 @@
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.pickerRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pickerRow > :last-child {
+  flex: 1;
+}
+
+.picker {
+  width: 46px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  cursor: pointer;
+}
+
+.swapRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.swapRow button {
+  cursor: pointer;
+}
+
+.ratioRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.ratio {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.ok,
+.bad {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12.5px;
+}
+
+.ok {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.bad {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.preview {
+  margin-top: 16px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.previewLarge {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.previewText {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.previewSmall {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.checkItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 12.5px;
+}
+
+.pass {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.fail {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.error {
+  padding: 12px 15px;
+  border: 1px solid color-mix(in srgb, var(--danger) 28%, var(--border));
+  border-radius: var(--radius-md);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 12.5px;
+}

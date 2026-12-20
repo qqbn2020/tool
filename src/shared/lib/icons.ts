@@ -100,6 +100,7 @@ export function icon(name: string): IconDefinition {
 /** 分类图标映射 */
 export const categoryIcons: Record<string, string> = {
   文本: 'font',
+  数学: 'calculator',
   编码: 'code',
   开发: 'terminal',
   图片: 'image',
@@ -111,6 +112,7 @@ export const categoryIcons: Record<string, string> = {
 /** 分类主题色 */
 export const categoryColors: Record<string, string> = {
   文本: '#0ea5e9',
+  数学: '#6366f1',
   编码: '#8b5cf6',
   开发: '#06b6d4',
   图片: '#f43f5e',

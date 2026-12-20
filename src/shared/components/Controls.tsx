@@ -93,7 +93,7 @@ export function Input({
   value: string
   onChange: (value: string) => void
   placeholder?: string
-  type?: 'text' | 'number' | 'password' | 'date'
+  type?: 'text' | 'number' | 'password' | 'date' | 'time'
   min?: number
   max?: number
   step?: number

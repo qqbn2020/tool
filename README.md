@@ -2,18 +2,18 @@
 
 基于 **React + TypeScript + Vite** 的纯前端在线工具站，部署在 GitHub Pages。所有工具在浏览器本地运行，数据不上传服务器。
 
-## 内置工具（307 个）
+## 内置工具（321 个）
 
 | 分类 | 工具 |
 |------|------|
 | 文本（28） | 文本统计、文本大小写转换、CSV ↔ JSON、占位文本生成、文本行处理（去重/排序/前后缀）、Markdown 排版预览、全角 / 半角转换、中文数字转换、文本模板填充、中英混排加空格、罗马数字转换、词频统计、文本摘要、Markdown 目录生成、NATO 音标字母、数字格式化、URL 别名生成（slug）、数字转英文单词、文本倒序、按宽度折行、阅读与演讲时长、HTML 转纯文本、文本朗读 TTS、平台字数校验、逐词文本对比、文本相似度、批量文件重命名、CSV 按主键对比 |
 | 数学（41） | 科学计算器、分数计算器、最大公约数与最小公倍数、质数工具、模运算计算器、排列组合与阶乘、统计基础计算器、矩阵计算器、函数绘图、几何计算器、复数计算器、概率分布计算器、三角形求解器、向量计算器、三角函数表、数列生成器、求和与连乘、随机数与抽样、对数与指数、方程求解、箱线图与描述统计、相关性矩阵、置信区间与样本量、A/B 实验计算、贝叶斯计算器、数学符号速查、极坐标与参数方程绘图、行列式与逆矩阵、分数与小数互转、组合数学进阶、质因数分解、大整数计算器、矩阵特征值、对数坐标绘图、数列识别、t 检验、位运算计算器、布尔真值表、百分比计算器、二进制小数转换、百分位与分位数 |
-| 编码（26） | Base64 编解码、URL 编解码、图片转 Base64、HTML 实体编解码、Unicode 转义/还原、图片压缩、GBK / UTF-8 编码转换、Base32 / Base58 / Base85、ASCII 码表、文本 gzip 压缩、盲文转换、汉明码、Punycode 域名转换、Base45 编解码、条码校验位、UTF-7 编解码、Base91 编解码、十六进制查看器、Base62 编解码、Emoji 码点拆解、Unicode 归一化、ISBN / ISSN 校验、Crockford Base32、Base58Check 校验、Bech32 地址解析、字符编码详情 |
-| 开发（119） | JSON 格式化、正则测试、UUID 生成、颜色格式转换、文本对比、JSON 转 TypeScript、SQL 格式化、URL 解析、进制转换、JSON 转实体类（PHP/Java/Go）、CSS 单位换算、Mock 数据生成、HTML/CSS/JS 压缩美化、JSON Schema 生成与校验、curl 转代码、IP / 子网计算、JSON 结构对比、正则批量提取、CSS 渐变生成器、HTTP 状态码速查、MIME 类型速查、颜色对比度检查、颜色调配生成器、CSS 背景图案、占位图生成器、JSON 路径查询、.gitignore 生成器、UA 解析、正则速查表、校验和与 CRC、颜色名速查、CSS 变量生成、Flex 与 Grid 速查、HTTP 头速查、存储与带宽换算、色盲模拟、IEEE 754 浮点拆解、HTML 转 Markdown、SVG 路径工具、暗色主题生成器、时间格式速查、XML 格式化与校验、CSV 转 SQL、clamp 流体字号、IPv6 地址解析、ULID 生成与解析、IPv4 格式转换、chmod 权限计算、语义化版本比较、.env 解析、INI / Properties 转 JSON、JSON ↔ YAML、JSON 键排序、颜色插值与渐变、NanoID 生成、UUID v7 生成与解析、JSON 扁平化与还原、转义工具集、URL 查询参数构造、宽高比计算、IP 段合并与展开、CSV 转 Markdown / HTML 表格、配色方案生成、值列表转 SQL、JSON 深度合并、常用端口速查、Git 命令速查、CSS 阴影生成器、CSS 圆角生成器、JWT 生成与签名、OAuth PKCE 生成器、SVG 压缩、HTML 无障碍检查、Nginx 配置生成、README 徽章生成、UUID v5（命名空间）、屏幕与视口信息、键盘键码对照、社交卡片 Meta 生成、SVG 雪碧图合并、JSON 转 .env、提交信息生成器、CSS 滤镜生成器、缓动曲线编辑器、Excel 列号互转、URL 清理与规范化、UTM 推广链接生成、Dockerfile 生成、CSS Grid 生成器、CSV 排序筛选、SVG 转 Data URI、CSS 三角形生成、htaccess 配置生成、Cron 转 systemd Timer、CSS 关键帧生成、字体栈生成、环形进度 SVG、web.config 生成、clip-path 多边形生成、HTTP 缓存头生成、CSS 选择器权重计算、色温与 RGB 换算、SVG 波浪分隔线、docker-compose 生成、sitemap 与 robots 生成、Git 分支命名生成、cursor 光标速查、HTML 邮件模板生成、US 键盘按键对照、Kubernetes 清单生成、Nginx 日志格式生成、开源许可证生成、Prettier 配置生成、Tailwind 间距对照、.editorconfig 生成、tsconfig.json 生成、CSS 过渡生成器、中英文字体配对、HTML 表格生成 |
-| 图片（8） | 图片缩放 / 旋转、图片加水印、图片转字符画、网站图标（favicon）生成器、图片取色 / 主色提取、图片 EXIF 读取、图片网格拼图、图片格式转换 |
+| 编码（27） | Base64 编解码、URL 编解码、图片转 Base64、HTML 实体编解码、Unicode 转义/还原、图片压缩、GBK / UTF-8 编码转换、Base32 / Base58 / Base85、ASCII 码表、文本 gzip 压缩、盲文转换、汉明码、Punycode 域名转换、Base45 编解码、条码校验位、UTF-7 编解码、Base91 编解码、十六进制查看器、Base62 编解码、Emoji 码点拆解、Unicode 归一化、ISBN / ISSN 校验、Crockford Base32、Base58Check 校验、Bech32 地址解析、字符编码详情、乱码猜编码 |
+| 开发（126） | JSON 格式化、正则测试、UUID 生成、颜色格式转换、文本对比、JSON 转 TypeScript、SQL 格式化、URL 解析、进制转换、JSON 转实体类（PHP/Java/Go）、CSS 单位换算、Mock 数据生成、HTML/CSS/JS 压缩美化、JSON Schema 生成与校验、curl 转代码、IP / 子网计算、JSON 结构对比、正则批量提取、CSS 渐变生成器、HTTP 状态码速查、MIME 类型速查、颜色对比度检查、颜色调配生成器、CSS 背景图案、占位图生成器、JSON 路径查询、.gitignore 生成器、UA 解析、正则速查表、校验和与 CRC、颜色名速查、CSS 变量生成、Flex 与 Grid 速查、HTTP 头速查、存储与带宽换算、色盲模拟、IEEE 754 浮点拆解、HTML 转 Markdown、SVG 路径工具、暗色主题生成器、时间格式速查、XML 格式化与校验、CSV 转 SQL、clamp 流体字号、IPv6 地址解析、ULID 生成与解析、IPv4 格式转换、chmod 权限计算、语义化版本比较、.env 解析、INI / Properties 转 JSON、JSON ↔ YAML、JSON 键排序、颜色插值与渐变、NanoID 生成、UUID v7 生成与解析、JSON 扁平化与还原、转义工具集、URL 查询参数构造、宽高比计算、IP 段合并与展开、CSV 转 Markdown / HTML 表格、配色方案生成、值列表转 SQL、JSON 深度合并、常用端口速查、Git 命令速查、CSS 阴影生成器、CSS 圆角生成器、JWT 生成与签名、OAuth PKCE 生成器、SVG 压缩、HTML 无障碍检查、Nginx 配置生成、README 徽章生成、UUID v5（命名空间）、屏幕与视口信息、键盘键码对照、社交卡片 Meta 生成、SVG 雪碧图合并、JSON 转 .env、提交信息生成器、CSS 滤镜生成器、缓动曲线编辑器、Excel 列号互转、URL 清理与规范化、UTM 推广链接生成、Dockerfile 生成、CSS Grid 生成器、CSV 排序筛选、SVG 转 Data URI、CSS 三角形生成、htaccess 配置生成、Cron 转 systemd Timer、CSS 关键帧生成、字体栈生成、环形进度 SVG、web.config 生成、clip-path 多边形生成、HTTP 缓存头生成、CSS 选择器权重计算、色温与 RGB 换算、SVG 波浪分隔线、docker-compose 生成、sitemap 与 robots 生成、Git 分支命名生成、cursor 光标速查、HTML 邮件模板生成、US 键盘按键对照、Kubernetes 清单生成、Nginx 日志格式生成、开源许可证生成、Prettier 配置生成、Tailwind 间距对照、.editorconfig 生成、tsconfig.json 生成、CSS 过渡生成器、中英文字体配对、HTML 表格生成、CSS 加载动画、package.json 生成、Git Hooks 配置生成、TOML ↔ JSON 转换、字号阶梯生成、视频码率估算、PWA Manifest 生成 |
+| 图片（9） | 图片缩放 / 旋转、图片加水印、图片转字符画、网站图标（favicon）生成器、图片取色 / 主色提取、图片 EXIF 读取、图片网格拼图、图片格式转换、图片切片（九宫格） |
 | 时间（18） | 时间戳转换、Cron 表达式解析、日期计算器、时区转换、年龄与生日计算、工作日与周数、时长换算、倒计时与纪念日、时间戳批量转换、ISO 周数与月历、跨时区会议时段、字幕时间轴偏移、番茄钟计时、时钟夹角计算、月相计算、BPM 与延迟换算、二进制时钟、时区缩写速查 |
-| 生活（32） | 房贷 / 贷款计算、单位换算、人民币金额大写、复利 / 收益计算、健康指标计算、星座与生肖、IRR 与回收期、纸张尺寸换算、工资个税计算、账单分账与小费、心率区间计算、基础代谢与每日消耗、电器耗电与电费、涂料用量计算、鞋码换算、烘焙计量换算、随机分组抽签、油耗与油费计算、轮胎规格换算、像素与打印尺寸、音名与频率换算、骰子概率模拟、每日饮水量、睡眠周期计算、GPA 计算、小数与分数英寸换算、呼吸训练引导、运动消耗热量计算、数独生成与求解、跑步配速计算、瓷砖用量计算、预产期与孕周计算 |
-| 安全（35） | 随机密码生成器、AES 加解密、哈希计算（MD5/SHA 系列）、RSA 签名验签、JWT 解析、文件加密保险箱、文本脱敏、身份证 / 银行卡校验、凯撒密码、维吉尼亚密码、摩斯电码转换、零宽字符隐写、TOTP 动态验证码、字母频率分析、培根密码、栅栏密码、密码强度评估、仿射密码、普莱费尔密码、XOR 加解密、ROT 位移密码、埃特巴什密码、恩尼格玛机、波利比奥斯方阵、列置换密码、Hill 密码、HMAC 签名、文件哈希校验、密钥泄漏扫描、IBAN 校验与解析、SWIFT BIC 解析、CSP 策略生成、Tap Code 敲击码、哈希类型识别、摩斯电码发声 |
+| 生活（34） | 房贷 / 贷款计算、单位换算、人民币金额大写、复利 / 收益计算、健康指标计算、星座与生肖、IRR 与回收期、纸张尺寸换算、工资个税计算、账单分账与小费、心率区间计算、基础代谢与每日消耗、电器耗电与电费、涂料用量计算、鞋码换算、烘焙计量换算、随机分组抽签、油耗与油费计算、轮胎规格换算、像素与打印尺寸、音名与频率换算、骰子概率模拟、每日饮水量、睡眠周期计算、GPA 计算、小数与分数英寸换算、呼吸训练引导、运动消耗热量计算、数独生成与求解、跑步配速计算、瓷砖用量计算、预产期与孕周计算、血压分级判读、服装尺码对照 |
+| 安全（38） | 随机密码生成器、AES 加解密、哈希计算（MD5/SHA 系列）、RSA 签名验签、JWT 解析、文件加密保险箱、文本脱敏、身份证 / 银行卡校验、凯撒密码、维吉尼亚密码、摩斯电码转换、零宽字符隐写、TOTP 动态验证码、字母频率分析、培根密码、栅栏密码、密码强度评估、仿射密码、普莱费尔密码、XOR 加解密、ROT 位移密码、埃特巴什密码、恩尼格玛机、波利比奥斯方阵、列置换密码、Hill 密码、HMAC 签名、文件哈希校验、密钥泄漏扫描、IBAN 校验与解析、SWIFT BIC 解析、CSP 策略生成、Tap Code 敲击码、哈希类型识别、摩斯电码发声、摩斯电码听辨、OTP 验证器链接、SSH 公钥指纹 |
 
 > 加解密与哈希均在本地完成。文本 AES 采用 AES-256-GCM，口令经 PBKDF2（10 万次）派生密钥。
 > RSA 支持 PSS 与 PKCS#1 v1.5，密钥以 PEM 格式导入导出，私钥签名/公钥验签。
@@ -227,6 +227,21 @@
 > 字符编码详情逐字符给出码点、UTF-8 字节、UTF-16 单元、HTML 实体与 JS 转义、是否在 BMP 内，汇总字符数、字节数、不可见字符与非 BMP 计数，并生成纯文本报表。
 > HTML 表格生成把 CSV 或 Tab 分隔文本转成全内联样式的表格 HTML，表头 th、斑马纹、强调色、边框色、对齐、圆角、宽度与紧凑模式可调，单元格内容自动转义，行不齐自动补空。
 
+> CSS 加载动画提供 10 种纯 CSS spinner（圆环、双环、三点、脉冲、柱状、翻转、九宫格、声波、进度条、环形进度），主色与速度用 CSS 变量驱动，预览实时缩放，可分别复制 CSS 与 HTML。
+> package.json 生成按项目类型（Vite / Node CLI / npm 库）拼装 scripts、main、types、engines 与依赖清单，并检查 name 规则、semver、devDependencies 放错等常见问题。
+> Git Hooks 配置生成输出 `.husky/pre-commit`、`.husky/commit-msg`、`.husky/pre-push`、`.lintstagedrc.json`、`commitlint.config.js` 与安装命令，可选最简 lint 或全量 eslint。
+> TOML ↔ JSON 转换自带解析器，支持表、表数组、内联表、点号键、多行字符串、各进制整数与日期字符串，JSON 转 TOML 时对象数组输出为 `[[table]]`。
+> 字号阶梯生成按基准字号与模块化比例（1.125–1.618）算出六级字号，输出 CSS 变量与 px / rem 对照，并真实渲染预览。
+> 视频码率与体积估算支持「已知码率估体积」与「已知体积求码率」双向计算，给出每小时占用、上传耗时与每像素比特数，并按 H.264 / H.265 / AV1 判断码率是否合理。
+> PWA Manifest 生成输出可安装应用的 `manifest.json` 与 head 片段，图标按尺寸矩阵展开并追加 maskable 版本，附安装条件逐条检查。
+> 摩斯电码听辨练习随机出题并用 Web Audio 播放电码，可调 WPM、音调与音量，输入答案后即时判对错，统计正确率与连对纪录。
+> OTP 验证器链接生成拼装与解析 `otpauth://totp` 链接，可设发行方、账号、密钥、位数、周期与算法，并校验 Base32 字符集与 issuer 一致性。
+> SSH 公钥指纹计算解析 OpenSSH 公钥 blob，用 Web Crypto 算 SHA256 与 SHA1、内置 MD5 实现算 MD5，给出密钥类型与位长，可直接和 `ssh-keygen -lf` 对照。
+> 乱码猜编码把字节分别用 UTF-8 / GBK / GB18030 / Big5 / Shift_JIS / EUC-KR / Windows-1252 严格解码，统计中日韩字符命中数并给出最可能的编码与 mojibake 提示。
+> 图片切片（九宫格）把图片按 1–5 行 / 列切开，支持块间留白与 PNG / JPEG 输出，逐块预览与下载，适合发朋友圈九宫格。
+> 血压分级判读按中国高血压指南把数值归入正常、正常高值、1–3 级、低血压，另算平均动脉压与脉压，识别单纯收缩期高血压并给出复测与生活方式建议。
+> 服装尺码对照打通中国号型、国际码、美码与欧码，覆盖男女上衣、裤装与鞋码，并按身高体重胸围给出选码建议。
+
 ## 界面与交互
 
 - **顶栏分类标签**：全部 / 文本 / 数学 / 编码 / 开发 / 图片 / 时间 / 生活 / 安全，实时显示各分类工具数量。
@@ -319,7 +334,7 @@ export const meta: ToolMeta = {
   keywords: ['md5', '哈希', 'hash'],
   icon: 'hashtag',              // 见 shared/lib/icons.ts 的图标名
   color: '#0ea5e9',             // 卡片与工具页主题色
-  order: 308,                   // 排序序号
+  order: 322,                   // 排序序号
 }
 ```
 

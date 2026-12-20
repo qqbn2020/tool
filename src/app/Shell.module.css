@@ -273,6 +273,28 @@
   }
 }
 
+@media (max-width: 1440px) {
+  .tab {
+    padding: 0 9px;
+    gap: 5px;
+  }
+  .tabCount {
+    display: none;
+  }
+  .tabActive .tabCount {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 1180px) {
+  .tab {
+    padding: 0 8px;
+  }
+  .tabIcon {
+    display: none;
+  }
+}
+
 @media (max-width: 860px) {
   .headerInner {
     gap: 12px;

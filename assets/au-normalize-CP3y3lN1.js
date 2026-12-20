@@ -1,0 +1,1 @@
+import{t as e}from"./AudioFxTool-1lIqrz_V.js";import{o as t}from"./audioLib-B1NAkjFP.js";import{i as n}from"./index-CbXG_JFM.js";var r=n(),i=[{key:`target`,label:`目标峰值（0 ~ 1）`,type:`range`,def:`0.95`,min:.1,max:1,step:.05}],a=(e,n,r)=>t(n,e,Number(r.target)||.95);function o(){return r.jsx(e,{description:`把音频峰值提升到统一响度，避免忽大忽小。`,controls:i,process:a})}export{o as default};

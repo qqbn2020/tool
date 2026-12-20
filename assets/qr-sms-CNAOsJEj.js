@@ -1,0 +1,1 @@
+import{t as e}from"./QrTool-D2l7EEU0.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`tel`,label:`手机号`,def:``},{key:`body`,label:`短信内容`,def:``}],i=e=>`SMSTO:`+e.tel+`:`+e.body;function a(){return n.jsx(e,{description:`生成短信二维码，扫码预填号码与内容。`,fields:r,build:i})}export{a as default};

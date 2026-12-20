@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>e.split(/\r?\n/).map(e=>e.replace(/^\||\|$/g,``).split(`|`).map(e=>e.trim()).join(`	`)).filter(e=>!/^-{2,}/.test(e.replace(/\t/g,``))).join(`
+`);function a(){return n.jsx(e,{description:`把 Markdown 或 CSV 表格转成纯文本行。`,fields:r,transform:i})}export{a as default};

@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`n`,label:`显示前 N 个`,def:`30`}],i=(e,t)=>{let n={};for(let t of e.replace(/\s/g,``))n[t]=(n[t]||0)+1;let r=Object.entries(n).sort((e,t)=>t[1]-e[1]).slice(0,Number(t.n)||30),i=r.length?r[0][1]:1;return r.map(([e,t])=>`${e} │${`█`.repeat(Math.max(1,Math.round(t/i*30)))} ${t}`).join(`
+`)};function a(){return n.jsx(e,{description:`用柱状图展示各字符出现频率。`,fields:r,transform:i})}export{a as default};

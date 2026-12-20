@@ -1,0 +1,1 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>e.replace(/([\u4e00-\u9fa5])([a-zA-Z0-9])/g,`$1 $2`).replace(/([a-zA-Z0-9])([\u4e00-\u9fa5])/g,`$1 $2`);function a(){return n.jsx(e,{description:`在中英文之间自动加空格。`,fields:r,transform:i})}export{a as default};

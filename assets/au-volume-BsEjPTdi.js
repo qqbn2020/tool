@@ -1,0 +1,1 @@
+import{t as e}from"./AudioFxTool-1lIqrz_V.js";import{a as t}from"./audioLib-B1NAkjFP.js";import{i as n}from"./index-CbXG_JFM.js";var r=n(),i=[{key:`g`,label:`音量倍数（1 为原音量）`,type:`range`,def:`1.5`,min:0,max:4,step:.1}],a=(e,n,r)=>t(n,e,Number(r.g)||1);function o(){return r.jsx(e,{description:`调整音频整体音量，可放大或降低。`,controls:i,process:a})}export{o as default};

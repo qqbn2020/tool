@@ -1,0 +1,1 @@
+import{t as e}from"./VideoFxTool-CVXBBvTC.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`w`,label:`目标宽度（-2 为自动）`,type:`number`,def:`720`}],i=(e,t,n)=>[`-i`,e,`-vf`,`scale=`+n.w+`:-2`,`-c:v`,`libx264`,`-c:a`,`aac`,t];function a(){return n.jsx(e,{description:`按比例缩放视频分辨率。`,controls:r,args:i,outExt:`mp4`,outMime:`video/mp4`})}export{a as default};

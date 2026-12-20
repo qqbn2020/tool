@@ -1,0 +1,1 @@
+import{t as e}from"./VideoFxTool-CVXBBvTC.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>[`-i`,e,`-c:v`,`libvpx-vp9`,`-b:v`,`1M`,`-c:a`,`libopus`,t];function a(){return n.jsx(e,{description:`把视频转换为 WebM（VP9）格式。`,controls:r,args:i,outExt:`webm`,outMime:`video/webm`})}export{a as default};

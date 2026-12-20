@@ -1,0 +1,3 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>{let n={朱红:`#FF4C00`,胭脂:`#9D2933`,绛紫:`#8C4356`,秋香:`#D9B611`,藤黄:`#FFB61E`,竹青:`#789262`,松花:`#BCE672`,天青:`#2E5C6E`,靛蓝:`#177CB0`,月白:`#D6ECF0`,象牙:`#FFFFF0`,玄色:`#622A1D`},r=e.trim();return r?r.split(/[\s,]+/).map(e=>`${e}	${n[e]||`未收录`}`).join(`
+`):Object.entries(n).map(([e,t])=>`${e}	${t}`).join(`
+`)};function a(){return n.jsx(e,{description:`查询常见中国传统色的色值。`,fields:r,transform:i})}export{a as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./VideoFxTool-CVXBBvTC.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`ss`,label:`时间点（秒）`,type:`number`,def:`5`}],i=(e,t,n)=>[`-ss`,n.ss||`0`,`-i`,e,`-frames:v`,`1`,t];function a(){return n.jsx(e,{description:`截取视频中指定时间点的画面为 PNG 图片。`,controls:r,args:i,outExt:`png`,outMime:`image/png`})}export{a as default};

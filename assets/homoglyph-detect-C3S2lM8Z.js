@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>{let n={а:`拉丁 a`,е:`拉丁 e`,о:`拉丁 o`,р:`拉丁 p`,с:`拉丁 c`,х:`拉丁 x`,І:`拉丁 I`,0:`字母 O`,1:`字母 l`,ｌ:`字母 l`},r=[...e].map((e,t)=>n[e]?`位置${t}: 「${e}」疑似${n[e]}`:null).filter(Boolean);return r.length?r.join(`
+`):`未发现可疑同形字符`};function a(){return n.jsx(e,{description:`找出文本里易混淆的同形字符。`,fields:r,transform:i})}export{a as default};

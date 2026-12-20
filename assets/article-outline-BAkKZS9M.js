@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>e.split(/\r?\n/).map(e=>{let t=e.match(/^(#{1,6})\s+(.+)$/);return t?`  `.repeat(t[1].length-1)+`- `+t[2]:null}).filter(Boolean).join(`
+`)||`未发现 Markdown 标题（用 # 开头）`;function a(){return n.jsx(e,{description:`从文章标题行提取大纲结构。`,fields:r,transform:i})}export{a as default};

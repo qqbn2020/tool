@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`sep`,label:`分隔符`,def:`,`}],i=(e,t)=>{let n=e.split(/\r?\n/).filter(e=>e.trim()).map(e=>e.split(t.sep));if(!n.length)return``;let r=Math.max(...n.map(e=>e.length)),i=[];for(let e=0;e<r;e++)i.push(n.map(t=>(t[e]||``).trim()).join(t.sep));return i.join(`
+`)};function a(){return n.jsx(e,{description:`把表格的行列互换。`,fields:r,transform:i})}export{a as default};

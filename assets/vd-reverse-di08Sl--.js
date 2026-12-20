@@ -1,0 +1,1 @@
+import{t as e}from"./VideoFxTool-CVXBBvTC.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>[`-i`,e,`-vf`,`reverse`,`-an`,`-c:v`,`libx264`,t];function a(){return n.jsx(e,{description:`把视频画面倒序播放。`,controls:r,args:i,outExt:`mp4`,outMime:`video/mp4`,notes:`倒放处理较慢，建议使用较短视频。`})}export{a as default};

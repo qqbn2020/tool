@@ -1,0 +1,1 @@
+import{t as e}from"./ImageFxTool-DWfo12_i.js";import{n as t}from"./imageLib-CIk_4DOq.js";import{i as n}from"./index-CbXG_JFM.js";var r=n(),i=[],a=(e,n,r,i)=>{t(e,n,r,[-1,0,1,-2,0,2,-1,0,1])};function o(){return r.jsx(e,{description:`用 Sobel 算子检测图片边缘。`,controls:i,process:a})}export{o as default};

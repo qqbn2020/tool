@@ -1,0 +1,3 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>`${e.replace(/(utm_source|utm_medium|utm_campaign|utm_term|utm_content|fbclid|gclid)=[^&\s]+&?/g,``).replace(/[\u200B-\u200F\u2060\uFEFF]/g,``).replace(/[?&]$/,``)}
+
+[已移除 UTM/fbclid/gclid 等追踪参数与隐藏字符]`;function a(){return n.jsx(e,{description:`清除复制内容中的隐藏格式与追踪参数。`,fields:r,transform:i})}export{a as default};

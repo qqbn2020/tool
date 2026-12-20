@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>{let n=e.split(/\r?\n/);for(let e=n.length-1;e>0;e--){let t=Math.floor(Math.random()*(e+1));[n[e],n[t]]=[n[t],n[e]]}return n.join(`
+`)};function a(){return n.jsx(e,{description:`随机打乱文本各行的顺序。`,fields:r,transform:i})}export{a as default};

@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`prefix`,label:`路径前缀`,def:`/api`}],i=(e,t)=>e.split(/\r?\n/).filter(e=>e.trim()).map(e=>{let[n,r=`GET`]=e.split(/\s+/);return`  { method: '${r.toUpperCase()}', path: '${t.prefix}${n}', handler: ${n.replace(/[^a-zA-Z0-9]/g,``)||`handler`} }`}).join(`,
+`);function a(){return n.jsx(e,{description:`由路径列表生成路由定义代码。`,fields:r,transform:i})}export{a as default};

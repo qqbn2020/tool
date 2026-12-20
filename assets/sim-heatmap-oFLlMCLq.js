@@ -1,0 +1,4 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>{let n=e.split(/\r?\n/).filter(e=>e.trim()).slice(0,12),r=n.map(e=>{let t=new Set;for(let n=0;n<e.length-1;n++)t.add(e.slice(n,n+2));return t}),i=[`      `+n.map((e,t)=>String(t+1).padStart(5)).join(``)];for(let e=0;e<n.length;e++){let t=String(e+1).padStart(5)+` `;for(let i=0;i<n.length;i++){let n=0;for(let t of r[e])r[i].has(t)&&n++;let a=r[e].size+r[i].size?2*n/(r[e].size+r[i].size):1;t+=String(Math.round(a*100)).padStart(5)}i.push(t)}return i.join(`
+`)+`
+
+(数值为相似度百分比，行号对应输入行)`};function a(){return n.jsx(e,{description:`计算多段文本两两相似度矩阵。`,fields:r,transform:i})}export{a as default};

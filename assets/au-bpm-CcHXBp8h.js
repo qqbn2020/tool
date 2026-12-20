@@ -1,0 +1,1 @@
+import{t as e}from"./AudioFxTool-1lIqrz_V.js";import{n as t}from"./audioLib-B1NAkjFP.js";import{i as n}from"./index-CbXG_JFM.js";var r=n(),i=[],a=(e,n,r)=>t(n,e);function o(){return r.jsx(e,{description:`估算音频的节拍速度（BPM）。`,controls:i,process:a,notes:`处理后在下方时长信息旁可查看大致结果；下载的是原音频。`})}export{o as default};

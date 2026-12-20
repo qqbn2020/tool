@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>e.split(/\r?\n/).map(e=>e.replace(/^[\s\uFEFF]+|[\s\uFEFF]+$/g,``)).filter(e=>e).join(`
+`);function a(){return n.jsx(e,{description:`去除空行、首尾空格与不可见字符。`,fields:r,transform:i})}export{a as default};

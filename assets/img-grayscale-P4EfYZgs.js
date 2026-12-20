@@ -1,0 +1,1 @@
+import{t as e}from"./ImageFxTool-DWfo12_i.js";import{a as t,o as n}from"./imageLib-CIk_4DOq.js";import{i as r}from"./index-CbXG_JFM.js";var i=r(),a=[],o=(e,r,i,a)=>{n(e,r,i,(e,n,r,i)=>{let a=t(e,n,r);return[a,a,a,i]})};function s(){return i.jsx(e,{description:`把彩色图片转换为灰度黑白效果。`,controls:a,process:o})}export{s as default};

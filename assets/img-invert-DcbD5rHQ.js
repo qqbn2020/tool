@@ -1,0 +1,1 @@
+import{t as e}from"./ImageFxTool-DWfo12_i.js";import{o as t}from"./imageLib-CIk_4DOq.js";import{i as n}from"./index-CbXG_JFM.js";var r=n(),i=[],a=(e,n,r,i)=>{t(e,n,r,(e,t,n,r)=>[255-e,255-t,255-n,r])};function o(){return r.jsx(e,{description:`生成图片的负片反色效果。`,controls:i,process:a})}export{o as default};

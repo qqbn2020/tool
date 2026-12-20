@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`col`,label:`列序号(从1)`,def:`2`},{key:`sep`,label:`列分隔符`,def:`,`},{key:`split`,label:`拆分符`,def:` `}],i=(e,t)=>{let n=Number(t.col)-1;return e.split(/\r?\n/).map(e=>{let r=e.split(t.sep);return r[n]!==void 0&&r.splice(n,1,...r[n].split(t.split).map(e=>e.trim())),r.join(t.sep)}).join(`
+`)};function a(){return n.jsx(e,{description:`按分隔符把某列拆成多列。`,fields:r,transform:i})}export{a as default};

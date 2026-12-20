@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`w`,label:`宽度`,def:`40`}],i=(e,t)=>{let n=Number(t.w);return e.split(/\r?\n/).map(e=>{let t=Math.max(0,Math.floor((n-e.length)/2));return` `.repeat(t)+e}).join(`
+`)};function a(){return n.jsx(e,{description:`把每行文字按指定宽度居中。`,fields:r,transform:i})}export{a as default};

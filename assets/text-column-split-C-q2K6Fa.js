@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`sep`,label:`分隔符`,def:` `}],i=(e,t)=>e.split(/\r?\n/).map(e=>e.split(t.sep).map(e=>e.trim()).join(`	`)).join(`
+`);function a(){return n.jsx(e,{description:`按关键词或位置把文本列切开。`,fields:r,transform:i})}export{a as default};

@@ -1,0 +1,3 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>{let n=5381,r=52711;for(let t=0;t<e.length;t++){let i=e.charCodeAt(t);n=n*33+i>>>0,r=r*33+i>>>0}return`DJB2:    ${n.toString(16).padStart(8,`0`)}
+DJB2-b:  ${r.toString(16).padStart(8,`0`)}
+长度:    ${e.length} 字符`};function a(){return n.jsx(e,{description:`用简单哈希算法生成文本指纹。`,fields:r,transform:i})}export{a as default};

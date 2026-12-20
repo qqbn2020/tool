@@ -1,0 +1,1 @@
+import{t as e}from"./QrTool-D2l7EEU0.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`tel`,label:`电话号码`,def:``}],i=e=>`tel:`+e.tel;function a(){return n.jsx(e,{description:`生成一键拨号二维码。`,fields:r,build:i})}export{a as default};

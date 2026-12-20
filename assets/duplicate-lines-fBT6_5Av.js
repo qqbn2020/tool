@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>{let n={};for(let t of e.split(/\r?\n/))t.trim()&&(n[t]=(n[t]||0)+1);let r=Object.entries(n).filter(([,e])=>e>1).sort((e,t)=>t[1]-e[1]);return r.length?r.map(([e,t])=>`${t} 次	${e}`).join(`
+`):`没有重复的行`};function a(){return n.jsx(e,{description:`找出文本中重复出现的行及次数。`,fields:r,transform:i})}export{a as default};

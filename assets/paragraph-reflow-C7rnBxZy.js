@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`n`,label:`每行字数`,def:`40`}],i=(e,t)=>{let n=Number(t.n)||40,r=e.replace(/\s+/g,` `).trim().split(` `),i=[],a=``;for(let e of r)(a+` `+e).trim().length>n&&a?(i.push(a),a=e):a=(a+` `+e).trim();return a&&i.push(a),i.join(`
+`)};function a(){return n.jsx(e,{description:`按目标宽度重排段落文字。`,fields:r,transform:i})}export{a as default};

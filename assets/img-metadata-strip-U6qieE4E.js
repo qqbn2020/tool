@@ -1,0 +1,1 @@
+import{t as e}from"./ImageFxTool-DWfo12_i.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t,n,r)=>{let i=e.getImageData(0,0,t,n);e.putImageData(i,0,0)};function a(){return n.jsx(e,{description:`通过重绘画布清除图片中的 EXIF、GPS 等元数据，保护隐私。`,controls:r,process:i,notes:`重绘会丢弃原图的所有元数据（EXIF/GPS/软件信息等），仅保留像素内容。`})}export{a as default};

@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`prefix`,label:`前缀`,def:`ORD`},{key:`n`,label:`数量`,def:`20`},{key:`len`,label:`数字位数`,def:`6`}],i=(e,t)=>{let n=[];for(let e=1;e<=Math.min(Number(t.n),1e3);e++)n.push(`${t.prefix}${String(e).padStart(Number(t.len)||6,`0`)}`);return n.join(`
+`)};function a(){return n.jsx(e,{description:`按规则批量生成序列号或订单号。`,fields:r,transform:i})}export{a as default};

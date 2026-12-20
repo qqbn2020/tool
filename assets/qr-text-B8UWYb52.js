@@ -1,0 +1,1 @@
+import{t as e}from"./QrTool-D2l7EEU0.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`text`,label:`文本或网址`,def:`https://github.com/qqbn2020/qqbn2020.github.io`,placeholder:`输入要编码的内容`}],i=e=>e.text||``;function a(){return n.jsx(e,{description:`把任意文本或网址生成二维码图片。`,fields:r,build:i})}export{a as default};

@@ -1,0 +1,3 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`target`,label:`目标换行符`,def:`lf`,options:[{value:`lf`,label:`LF (Unix)`},{value:`crlf`,label:`CRLF (Windows)`},{value:`cr`,label:`CR (Mac)`}]}],i=(e,t)=>{let n=e.replace(/\r\n|\r|\n/g,`
+`);return t.target===`crlf`?n.replace(/\n/g,`\r
+`):t.target===`cr`?n.replace(/\n/g,`\r`):n};function a(){return n.jsx(e,{description:`统一 CRLF / LF / CR 换行符。`,fields:r,transform:i})}export{a as default};

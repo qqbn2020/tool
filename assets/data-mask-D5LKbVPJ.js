@@ -1,0 +1,1 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>e.replace(/(\d{3})\d{4}(\d{4})/g,`$1****$2`).replace(/([\w.+-]+)@([\w-]+)\./g,(e,t)=>t.slice(0,2)+`***@`).replace(/(\d{6})\d{8}(\d{4})/g,`$1********$2`);function a(){return n.jsx(e,{description:`把手机号、邮箱、身份证等敏感信息打码。`,fields:r,transform:i})}export{a as default};

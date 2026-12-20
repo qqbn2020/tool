@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>e.split(/\r?\n/).reverse().join(`
+`);function a(){return n.jsx(e,{description:`把文本各行的顺序整体颠倒。`,fields:r,transform:i})}export{a as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./AudioFxTool-1lIqrz_V.js";import{a as t,c as n}from"./audioLib-B1NAkjFP.js";import{i as r}from"./index-CbXG_JFM.js";var i=r(),a=[],o=(e,r,i)=>t(r,e,Math.max(.01,Math.min(2,n(e)*5)));function s(){return i.jsx(e,{description:`计算音频的 RMS 与峰值信息，输出为可复制的文本摘要。`,controls:a,process:o,notes:`处理后可下载音频；分析值已按 RMS 归一化到输出中。`})}export{s as default};

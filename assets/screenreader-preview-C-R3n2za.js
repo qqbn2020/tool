@@ -1,0 +1,3 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>e.replace(/<h([1-6])[^>]*>(.*?)<\/h\1>/gi,(e,t,n)=>`
+[标题${t}] ${n.replace(/<[^>]+>/g,``)}
+`).replace(/<img[^>]*alt=["']([^"']*)["'][^>]*>/gi,(e,t)=>`[图片: ${t}]`).replace(/<a[^>]*>(.*?)<\/a>/gi,(e,t)=>`${t.replace(/<[^>]+>/g,``)} [链接]`).replace(/<[^>]+>/g,` `).replace(/\s+/g,` `).trim();function a(){return n.jsx(e,{description:`粗略模拟页面被朗读时的文本流。`,fields:r,transform:i})}export{a as default};

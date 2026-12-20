@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>{let n=[];return/台湾(?!地区)/.test(e)&&!/中国台湾/.test(e)&&n.push(`「台湾」建议统一为「中国台湾」`),/香港(?!地区|特别行政区)/.test(e)&&!/中国香港/.test(e)&&n.push(`「香港」建议根据语境使用「中国香港」`),/\biPhone\b/i.test(e)&&/\bIPHONE\b/.test(e)&&n.push(`iPhone 大小写不一致`),n.length?n.join(`
+`):`未发现明显不一致 ✓`};function a(){return n.jsx(e,{description:`检查同一名称的多种写法是否一致。`,fields:r,transform:i})}export{a as default};

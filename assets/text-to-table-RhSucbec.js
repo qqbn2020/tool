@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`sep`,label:`分隔符`,def:`,`}],i=(e,t)=>{let n=e.split(/\r?\n/).filter(e=>e.trim()).map(e=>e.split(t.sep).map(e=>e.trim()));if(!n.length)return``;let r=Math.max(...n.map(e=>e.length)),i=e=>{let t=[...e];for(;t.length<r;)t.push(``);return`| `+t.join(` | `)+` |`};return[i(n[0]),`|`+Array(r).fill(`---`).join(`|`)+`|`,...n.slice(1).map(i)].join(`
+`)};function a(){return n.jsx(e,{description:`按分隔符把文本转成 Markdown 表格。`,fields:r,transform:i})}export{a as default};

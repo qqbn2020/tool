@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`brand`,label:`品牌/产品名`,def:`XX`},{key:`n`,label:`生成数量`,def:`10`}],i=(e,t)=>{let n=[`{b}，让生活更美好`,`选择{b}，选择品质`,`{b}——你的不二之选`,`因为{b}，所以不同`,`{b}，每一次超越`,`专注{b}二十年`,`{b}，为热爱而生`,`一用{b}，便知不同`,`{b}， redefine 可能`,`好品质，认准{b}`];return n.slice(0,Math.min(Number(t.n),n.length)).map((e,n)=>`${n+1}. ${e.replace(/{b}/g,t.brand)}`).join(`
+`)};function a(){return n.jsx(e,{description:`按模板生成广告语文案。`,fields:r,transform:i})}export{a as default};

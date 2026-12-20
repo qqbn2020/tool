@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>{try{let t=JSON.parse(e),n={},r=(e,t)=>{if(e&&typeof e==`object`&&!Array.isArray(e))for(let[n,i]of Object.entries(e))r(i,t?t+`.`+n:n);else n[t]=e};return r(t,``),Object.entries(n).map(([e,t])=>`${e} = ${JSON.stringify(t)}`).join(`
+`)}catch{return`JSON 解析失败，请检查格式`}};function a(){return n.jsx(e,{description:`把嵌套 JSON 压平成点号路径的键值。`,fields:r,transform:i})}export{a as default};

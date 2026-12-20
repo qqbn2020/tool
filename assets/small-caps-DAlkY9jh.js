@@ -1,0 +1,1 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>[...e].map(e=>{let t=e.charCodeAt(0);return t>=97&&t<=122?String.fromCharCode(t-32):e}).join(``);function a(){return n.jsx(e,{description:`把小写字母转成小型大写 Unicode 字符。`,fields:r,transform:i})}export{a as default};

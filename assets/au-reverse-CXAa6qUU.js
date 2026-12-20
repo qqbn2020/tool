@@ -1,0 +1,1 @@
+import{t as e}from"./AudioFxTool-1lIqrz_V.js";import{s as t}from"./audioLib-B1NAkjFP.js";import{i as n}from"./index-CbXG_JFM.js";var r=n(),i=[],a=(e,n,r)=>t(n,e);function o(){return r.jsx(e,{description:`把音频从头到尾倒序播放。`,controls:i,process:a})}export{o as default};

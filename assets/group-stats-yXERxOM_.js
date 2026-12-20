@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`col`,label:`分组列序号(从1)`,def:`1`},{key:`sep`,label:`分隔符`,def:`,`}],i=(e,t)=>{let n=Number(t.col)-1,r={};for(let i of e.split(/\r?\n/).filter(e=>e.trim())){let e=(i.split(t.sep)[n]||``).trim();r[e]=(r[e]||0)+1}return Object.entries(r).sort((e,t)=>t[1]-e[1]).map(([e,t])=>`${e}	${t}`).join(`
+`)};function a(){return n.jsx(e,{description:`按某列分组并统计数量。`,fields:r,transform:i})}export{a as default};

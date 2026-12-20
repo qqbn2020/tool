@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>{let n=e.split(/\r?\n/).filter(e=>e.trim()),r=[];for(let e=1;e<n.length;e++)n[e].trim()[0]!==n[e-1].trim().slice(-1)&&r.push(`第${e+1}行「${n[e]}」未接上`);return r.length?r.join(`
+`):`共 ${n.length} 行，全部首尾相接 ✓`};function a(){return n.jsx(e,{description:`检查多行词语是否首尾字相接。`,fields:r,transform:i})}export{a as default};

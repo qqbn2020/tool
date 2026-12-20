@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`n`,label:`每行字数`,def:`40`}],i=(e,t)=>{let n=Number(t.n)||40,r=[];for(let t of e.split(/\r?\n/))for(let e=0;e<t.length;e+=n)r.push(t.slice(e,e+n));return r.join(`
+`)};function a(){return n.jsx(e,{description:`按指定字符数强制折行。`,fields:r,transform:i})}export{a as default};

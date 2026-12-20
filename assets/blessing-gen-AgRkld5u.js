@@ -1,0 +1,3 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`festival`,label:`节日`,def:`新年`,options:[{value:`新年`,label:`新年`},{value:`春节`,label:`春节`},{value:`生日`,label:`生日`},{value:`中秋`,label:`中秋`}]},{key:`who`,label:`称呼`,def:`朋友`}],i=(e,t)=>{let n={新年:[`亲爱的${t.who}，新年快乐！愿你所愿皆成真，所行皆坦途。`,`祝${t.who}新年大吉，身体健康，万事如意！`],春节:[`新春佳节，祝${t.who}阖家幸福，万事顺遂，岁岁平安！`,`给${t.who}拜年啦！祝你新年好运连连，笑口常开。`],生日:[`祝${t.who}生日快乐！愿你永远年轻，永远热泪盈眶。`,` happy birthday to ${t.who}！新的一岁，愿所有美好如约而至。`],中秋:[`中秋佳节，祝${t.who}月圆人圆事事圆，花好灯好大家好！`,`亲爱的${t.who}，中秋快乐，阖家团圆，幸福美满。`]};return(n[t.festival]||n.新年).join(`
+
+`)};function a(){return n.jsx(e,{description:`按节日与对象生成祝福语。`,fields:r,transform:i})}export{a as default};

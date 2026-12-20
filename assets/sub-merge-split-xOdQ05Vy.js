@@ -1,0 +1,9 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=e=>{let t=e.trim().match(/(\d{1,3}):(\d{2}):(\d{2})[,.](\d{1,3})/);return t?t[1]*3600+t[2]*60+ +t[3]+ +t[4]/10**t[4].length:0},i=(e,t=`,`)=>{(!Number.isFinite(e)||e<0)&&(e=0);let n=Math.floor(e/3600),r=Math.floor(e%3600/60),i=Math.floor(e%60),a=Math.round((e-Math.floor(e))*1e3);return String(n).padStart(2,`0`)+`:`+String(r).padStart(2,`0`)+`:`+String(i).padStart(2,`0`)+t+String(a).padStart(3,`0`)},a=e=>{let t=e.replace(/\r/g,``).replace(/^WEBVTT[^\n]*\n?/,``).split(/\n\s*\n/).filter(e=>e.trim()),n=[],i=0;for(let e of t){let t=e.split(`
+`).filter(e=>e.trim()!==``);if(!t.length)continue;let a=t.findIndex(e=>e.includes(`-->`));if(a<0)continue;let o=t[a].split(`-->`);o.length<2||(i++,n.push({index:i,start:r(o[0]),end:r(o[1].trim().split(/\s/)[0]),text:t.slice(a+1).join(`
+`)}))}return n},o=e=>e.map((e,t)=>t+1+`
+`+i(e.start)+` --> `+i(e.end)+`
+`+e.text).join(`
+
+`),s=[{key:`mode`,label:`处理方式`,def:`merge`,options:[{value:`merge`,label:`合并相邻`},{value:`split`,label:`拆分过长`}]},{key:`n`,label:`阈值（合并间隔秒/拆分最大秒）`,def:`0.5`}],c=(e,t)=>{let n=a(e);if(!n.length)return`未识别到字幕内容`;let r=Number(t.n)||.5;if(t.mode===`merge`){let e=[];for(let t of n){let n=e[e.length-1];n&&t.start-n.end<=r?(n.end=t.end,n.text+=`
+`+t.text):e.push({...t})}return o(e)}let i=[];for(let e of n){let t=e.end-e.start;if(t<=r){i.push(e);continue}let n=Math.ceil(t/r),a=t/n,o=e.text.split(`
+`);for(let t=0;t<n;t++)i.push({index:0,start:e.start+t*a,end:e.start+(t+1)*a,text:o[t]||o[o.length-1]||e.text})}return o(i)};function l(){return n.jsx(e,{description:`把相邻短字幕合并，或把过长字幕按时长拆分。`,placeholder:`粘贴 SRT 字幕内容…`,fields:s,transform:c})}export{l as default};

@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`pre`,label:`前缀`,def:``},{key:`suf`,label:`后缀`,def:``}],i=(e,t)=>e.split(/\r?\n/).map(e=>`${t.pre}${e}${t.suf}`).join(`
+`);function a(){return n.jsx(e,{description:`批量给每行添加前缀和后缀。`,fields:r,transform:i})}export{a as default};

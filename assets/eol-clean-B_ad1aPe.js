@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>e.replace(/[ \t]+$/gm,``).replace(/\r\n|\r/g,`
+`);function a(){return n.jsx(e,{description:`清除行尾多余空格与统一换行符。`,fields:r,transform:i})}export{a as default};

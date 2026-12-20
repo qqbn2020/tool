@@ -1,0 +1,1 @@
+import{t as e}from"./ImageFxTool-DWfo12_i.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t,n,r)=>{};function a(){return n.jsx(e,{description:`在图片上叠加提示文字，用于配合浏览器查看 Data URI。`,controls:r,process:i,notes:`完整 Data URI 需在浏览器控制台导出。此工具预览图片，可用下载功能保存。`})}export{a as default};

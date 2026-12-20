@@ -1,0 +1,1 @@
+import{t as e}from"./AudioFxTool-1lIqrz_V.js";import{t}from"./audioLib-B1NAkjFP.js";import{i as n}from"./index-CbXG_JFM.js";var r=n(),i=[{key:`rate`,label:`速度倍率（0.5 ~ 2）`,type:`range`,def:`1.5`,min:.5,max:2,step:.1}],a=(e,n,r)=>t(n,e,Number(r.rate)||1);function o(){return r.jsx(e,{description:`改变音频播放速度（会同步改变音高）。`,controls:i,process:a})}export{o as default};

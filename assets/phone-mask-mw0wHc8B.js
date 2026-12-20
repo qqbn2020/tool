@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>e.split(/\r?\n/).filter(e=>e.trim()).map(e=>{if(/^1\d{10}$/.test(e.trim()))return`${e.slice(0,3)}****${e.slice(7)} (手机号)`;if(/@/.test(e)){let[t,n]=e.split(`@`);return`${t.slice(0,2)}***@${n} (邮箱)`}return/^\d{15,18}$/.test(e.trim())?`${e.slice(0,6)}********${e.slice(-4)} (证件号)`:e+` (未识别)`}).join(`
+`);function a(){return n.jsx(e,{description:`把手机号与邮箱转成可公开显示的掩码。`,fields:r,transform:i})}export{a as default};

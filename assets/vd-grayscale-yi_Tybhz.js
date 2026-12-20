@@ -1,0 +1,1 @@
+import{t as e}from"./VideoFxTool-CVXBBvTC.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>[`-i`,e,`-vf`,`format=gray`,`-c:v`,`libx264`,`-c:a`,`aac`,t];function a(){return n.jsx(e,{description:`把视频转换为黑白灰度效果。`,controls:r,args:i,outExt:`mp4`,outMime:`video/mp4`})}export{a as default};

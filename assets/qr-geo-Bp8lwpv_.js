@@ -1,0 +1,1 @@
+import{t as e}from"./QrTool-D2l7EEU0.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`lat`,label:`纬度`,def:`39.9042`},{key:`lng`,label:`经度`,def:`116.4074`}],i=e=>`geo:`+e.lat+`,`+e.lng;function a(){return n.jsx(e,{description:`生成地理位置二维码，扫码打开地图定位。`,fields:r,build:i})}export{a as default};

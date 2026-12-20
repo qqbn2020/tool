@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>e.split(/\r?\n/).map(e=>e.trim()).join(`
+`);function a(){return n.jsx(e,{description:`去除每行首尾的空白字符。`,fields:r,transform:i})}export{a as default};

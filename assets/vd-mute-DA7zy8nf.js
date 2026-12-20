@@ -1,0 +1,1 @@
+import{t as e}from"./VideoFxTool-CVXBBvTC.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>[`-i`,e,`-an`,`-c:v`,`copy`,t];function a(){return n.jsx(e,{description:`移除视频中的音频轨道。`,controls:r,args:i,outExt:`mp4`,outMime:`video/mp4`})}export{a as default};

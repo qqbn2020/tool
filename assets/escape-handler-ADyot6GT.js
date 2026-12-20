@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`mode`,label:`方向`,def:`decode`,options:[{value:`decode`,label:`转义→真实`},{value:`encode`,label:`真实→转义`}]}],i=(e,t)=>t.mode===`decode`?e.replace(/\\n/g,`
+`).replace(/\\t/g,`	`).replace(/\\r/g,`\r`).replace(/\\\\/g,`\\`):e.replace(/\\/g,`\\\\`).replace(/\n/g,`\\n`).replace(/\t/g,`\\t`).replace(/\r/g,`\\r`);function a(){return n.jsx(e,{description:`在 \\n \\t 等转义字符与真实字符间互转。`,fields:r,transform:i})}export{a as default};

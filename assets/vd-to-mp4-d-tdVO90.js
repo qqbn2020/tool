@@ -1,0 +1,1 @@
+import{t as e}from"./VideoFxTool-CVXBBvTC.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>[`-i`,e,`-c:v`,`libx264`,`-c:a`,`aac`,`-movflags`,`+faststart`,t];function a(){return n.jsx(e,{description:`把各种视频格式统一转换为 MP4（H.264）。`,controls:r,args:i,outExt:`mp4`,outMime:`video/mp4`})}export{a as default};

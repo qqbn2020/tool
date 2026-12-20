@@ -1,0 +1,1 @@
+import{t as e}from"./ImageFxTool-DWfo12_i.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t,n,r)=>{};function a(){return n.jsx(e,{description:`把图片转换为 WebP 格式，加载更快体积更小。`,controls:r,process:i,ext:`webp`,notes:`点击「下载图片」即可保存为 WebP 格式。WebP 通常比 JPG 小 25-35%。`})}export{a as default};

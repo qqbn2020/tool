@@ -1,0 +1,1 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`target`,label:`统一为`,def:`——`,options:[{value:`——`,label:`中文破折号 ——`},{value:`—`,label:`短破折号 —`},{value:`--`,label:`双连字符 --`}]}],i=(e,t)=>e.replace(/——|—+|--+|–+/g,t.target);function a(){return n.jsx(e,{description:`统一各种破折号与连字符。`,fields:r,transform:i})}export{a as default};

@@ -1,0 +1,5 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=(e,t=`,`)=>{(!Number.isFinite(e)||e<0)&&(e=0);let n=Math.floor(e/3600),r=Math.floor(e%3600/60),i=Math.floor(e%60),a=Math.round((e-Math.floor(e))*1e3);return String(n).padStart(2,`0`)+`:`+String(r).padStart(2,`0`)+`:`+String(i).padStart(2,`0`)+t+String(a).padStart(3,`0`)},i=e=>e.map((e,t)=>t+1+`
+`+r(e.start)+` --> `+r(e.end)+`
+`+e.text).join(`
+
+`),a=[{key:`dur`,label:`每句时长（秒）`,def:`3`},{key:`gap`,label:`句间间隔（秒）`,def:`0.3`}],o=(e,t)=>{let n=e.split(/\r?\n/).map(e=>e.trim()).filter(e=>e);if(!n.length)return`未输入文本`;let r=Number(t.dur)||3,a=Number(t.gap)||0,o=0,s=[];for(let e of n)s.push({index:0,start:o,end:o+r,text:e}),o+=r+a;return i(s)};function s(){return n.jsx(e,{description:`把逐行文本按固定时长生成 SRT 字幕。`,placeholder:`每行一句台词…`,fields:a,transform:o})}export{s as default};

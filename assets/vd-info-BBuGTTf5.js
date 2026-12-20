@@ -1,0 +1,1 @@
+import{t as e}from"./VideoFxTool-CVXBBvTC.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>[`-i`,e,`-t`,`1`,`-c`,`copy`,t];function a(){return n.jsx(e,{description:`通过重新封装读取视频基本信息（输出一个短片段用于确认可解析）。`,controls:r,args:i,outExt:`mp4`,outMime:`video/mp4`,notes:`完整元数据建议使用本地播放器查看。此工具输出前 1 秒片段用于验证。`})}export{a as default};

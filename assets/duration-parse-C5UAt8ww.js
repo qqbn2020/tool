@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>e.split(/\r?\n/).filter(e=>e.trim()).map(e=>{let t=0,n,r=/(\d+(?:\.\d+)?)\s*(d|h|m|s|天|小时|分|秒)/g;for(;n=r.exec(e);){let e=Number(n[1]),r=n[2];t+=r.startsWith(`d`)||r===`天`?e*86400:r.startsWith(`h`)||r===`小时`?e*3600:r.startsWith(`m`)||r===`分`?e*60:e}return`${e.trim()} → ${t} 秒 (${(t/60).toFixed(2)} 分)`}).join(`
+`);function a(){return n.jsx(e,{description:`解析 "1h30m" 之类时长为秒数。`,fields:r,transform:i})}export{a as default};

@@ -1,0 +1,3 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>{let n=e.split(/\n\s*\n/).map(e=>e.trim()).filter(e=>e),r={};for(let e of n)r[e]=(r[e]||0)+1;let i=Object.entries(r).filter(([,e])=>e>1);return i.length?i.map(([e,t])=>`[${t}次] ${e.slice(0,60)}`).join(`
+
+`):`没有重复段落`};function a(){return n.jsx(e,{description:`找出文本中重复的段落。`,fields:r,transform:i})}export{a as default};

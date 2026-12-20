@@ -1,0 +1,4 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>{let n={中国:[`北京`,`CNY`,`UTC+8`],日本:[`东京`,`JPY`,`UTC+9`],美国:[`华盛顿`,`USD`,`UTC-5~8`],英国:[`伦敦`,`GBP`,`UTC+0`],法国:[`巴黎`,`EUR`,`UTC+1`],德国:[`柏林`,`EUR`,`UTC+1`],韩国:[`首尔`,`KRW`,`UTC+9`],新加坡:[`新加坡`,`SGD`,`UTC+8`],印度:[`新德里`,`INR`,`UTC+5:30`],澳大利亚:[`堪培拉`,`AUD`,`UTC+10`]},r=e.trim();return r?r.split(/[\s,]+/).map(e=>n[e]?`${e}	${n[e].join(`	`)}`:`${e}	未收录`).join(`
+`):`国家/地区	首都	货币	时区
+`+Object.entries(n).map(([e,t])=>`${e}	${t.join(`	`)}`).join(`
+`)};function a(){return n.jsx(e,{description:`查询常见国家与地区的首都、货币、时区。`,fields:r,transform:i})}export{a as default};

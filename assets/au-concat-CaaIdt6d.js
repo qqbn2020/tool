@@ -1,0 +1,1 @@
+import{t as e}from"./AudioFxTool-1lIqrz_V.js";import{n as t}from"./audioLib-B1NAkjFP.js";import{i as n}from"./index-CbXG_JFM.js";var r=n(),i=[],a=(e,n,r)=>t(n,e);function o(){return r.jsx(e,{description:`提示：本工具逐个载入并追加片段（用相同工具多次处理）。`,controls:i,process:a,notes:`完整的多文件合并需在专业软件完成。此工具对一个文件做直通处理，便于确认格式。`})}export{o as default};

@@ -1,0 +1,3 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>{let n={20:`FTP-DATA`,21:`FTP`,22:`SSH`,23:`Telnet`,25:`SMTP`,53:`DNS`,80:`HTTP`,110:`POP3`,143:`IMAP`,443:`HTTPS`,3306:`MySQL`,3389:`RDP`,5432:`PostgreSQL`,6379:`Redis`,8080:`HTTP-Alt`,27017:`MongoDB`},r=e.trim();return r?r.split(/[\s,]+/).map(e=>`${e}	${n[e]||`未知服务`}`).join(`
+`):Object.entries(n).map(([e,t])=>`${e}	${t}`).join(`
+`)};function a(){return n.jsx(e,{description:`查询常见端口号对应的服务。`,fields:r,transform:i})}export{a as default};

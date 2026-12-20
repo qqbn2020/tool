@@ -1,0 +1,1 @@
+import{t as e}from"./QrTool-D2l7EEU0.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`json`,label:`JSON 内容`,def:`{"key":"value"}`}],i=e=>e.json||``;function a(){return n.jsx(e,{description:`把一段 JSON 数据编码成二维码。`,fields:r,build:i})}export{a as default};

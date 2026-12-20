@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`from`,label:`原分隔符`,def:`,`,options:[{value:`,`,label:`逗号`},{value:`	`,label:`Tab`},{value:`;`,label:`分号`},{value:`|`,label:`竖线`}]},{key:`to`,label:`目标分隔符`,def:`	`,options:[{value:`,`,label:`逗号`},{value:`	`,label:`Tab`},{value:`;`,label:`分号`},{value:`|`,label:`竖线`}]}],i=(e,t)=>e.split(/\r?\n/).map(e=>e.split(t.from).join(t.to)).join(`
+`);function a(){return n.jsx(e,{description:`在逗号、制表符、分号等分隔符之间转换 CSV。`,fields:r,transform:i})}export{a as default};

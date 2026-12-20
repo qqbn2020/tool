@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`sep`,label:`分隔符`,def:`,`}],i=(e,t)=>e.split(t.sep).map(e=>e.trim()).filter(e=>e).join(`
+`);function a(){return n.jsx(e,{description:`按指定分隔符把一行拆成多行。`,fields:r,transform:i})}export{a as default};

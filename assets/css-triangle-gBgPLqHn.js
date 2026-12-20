@@ -1,0 +1,24 @@
+import{a as e,i as t,o as n,t as r}from"./index-CbXG_JFM.js";import{n as i,t as a}from"./Panel-BjYxnMol.js";import{a as o,n as s,o as c,r as l,t as u}from"./Controls-CrYw3FbF.js";import{t as d}from"./clipboard-CKY9DLfy.js";var f=n(e(),1),p=t();function m(){let[e,t]=f.useState(`up`),[n,m]=f.useState(`16`),[h,g]=f.useState(`12`),[_,v]=f.useState(`#0f766e`),[y,b]=f.useState(`off`),x=r(),S=Math.max(1,Number(n)||16),C=Math.max(1,Number(h)||12),w=f.useMemo(()=>{let t=`transparent`,n;switch(e){case`up`:n=`border-left: ${S}px solid ${t};
+  border-right: ${S}px solid ${t};
+  border-bottom: ${C}px solid ${_};`;break;case`down`:n=`border-left: ${S}px solid ${t};
+  border-right: ${S}px solid ${t};
+  border-top: ${C}px solid ${_};`;break;case`left`:n=`border-top: ${C}px solid ${t};
+  border-bottom: ${C}px solid ${t};
+  border-right: ${S}px solid ${_};`;break;case`right`:n=`border-top: ${C}px solid ${t};
+  border-bottom: ${C}px solid ${t};
+  border-left: ${S}px solid ${_};`;break;case`tl`:n=`border-top: ${C}px solid ${_};
+  border-right: ${S}px solid ${t};`;break;case`tr`:n=`border-top: ${C}px solid ${_};
+  border-left: ${S}px solid ${t};`;break;case`bl`:n=`border-bottom: ${C}px solid ${_};
+  border-right: ${S}px solid ${t};`;break;default:n=`border-bottom: ${C}px solid ${_};
+  border-left: ${S}px solid ${t};`}let r=`.triangle {
+  width: 0;
+  height: 0;
+  ${n}
+}`,i=`${S}px solid transparent`,a=`${C}px solid transparent`;return{css:r,style:{width:0,height:0,...{up:{borderLeft:i,borderRight:i,borderBottom:`${C}px solid ${_}`},down:{borderLeft:i,borderRight:i,borderTop:`${C}px solid ${_}`},left:{borderTop:a,borderBottom:a,borderRight:`${S}px solid ${_}`},right:{borderTop:a,borderBottom:a,borderLeft:`${S}px solid ${_}`},tl:{borderTop:`${C}px solid ${_}`,borderRight:`${S}px solid transparent`},tr:{borderTop:`${C}px solid ${_}`,borderLeft:`${S}px solid transparent`},bl:{borderBottom:`${C}px solid ${_}`,borderRight:`${S}px solid transparent`},br:{borderBottom:`${C}px solid ${_}`,borderLeft:`${S}px solid transparent`}}[e]}}},[e,S,C,_]),T=f.useMemo(()=>`.arrow {
+  display: inline-block;
+  width: ${S}px;
+  height: ${S}px;
+  border-top: 2px solid ${_};
+  border-right: 2px solid ${_};
+  transform: rotate(${{up:-45,right:45,down:135,left:-135,tl:-90,tr:0,br:90,bl:180}[e]}deg);
+}`,[e,S,_]);return p.jsxs(i,{title:`CSS 三角形生成`,description:`不用图片、不用 SVG，三个 border 就能画出实心三角与箭头`,children:[p.jsx(a,{title:`形状`,action:p.jsx(c,{value:e,onChange:e=>t(e),options:[{value:`up`,label:`朝上`},{value:`down`,label:`朝下`},{value:`left`,label:`朝左`},{value:`right`,label:`朝右`}]}),children:p.jsxs(`div`,{className:`row`,style:{gap:12,flexWrap:`wrap`,alignItems:`flex-end`},children:[p.jsx(s,{label:`底边 / 高（px）`,inline:!0,children:p.jsx(l,{value:n,onChange:m,type:`number`,min:1,step:2,ariaLabel:`宽`,style:{width:90}})}),p.jsx(s,{label:`高度（px）`,inline:!0,children:p.jsx(l,{value:h,onChange:g,type:`number`,min:1,step:2,ariaLabel:`高`,style:{width:90}})}),p.jsx(s,{label:`颜色`,inline:!0,children:p.jsx(l,{value:_,onChange:v,ariaLabel:`颜色`,style:{width:120}})}),p.jsx(`input`,{type:`color`,value:_,onChange:e=>v(e.target.value),"aria-label":`取色`,style:{width:44,height:34,border:`none`,background:`none`}}),p.jsx(c,{value:y,onChange:e=>b(e),options:[{value:`off`,label:`单独三角`},{value:`on`,label:`气泡尖角`}]}),p.jsx(c,{value:e,onChange:e=>t(e),options:[{value:`tl`,label:`左上角`},{value:`tr`,label:`右上角`},{value:`bl`,label:`左下角`},{value:`br`,label:`右下角`}]})]})}),p.jsxs(a,{title:`预览`,children:[p.jsx(`div`,{style:{background:`var(--surface-2)`,borderRadius:`var(--radius-md)`,padding:28,display:`flex`,justifyContent:`center`},children:y===`on`?p.jsxs(`div`,{style:{position:`relative`,background:_,color:`#fff`,padding:`12px 18px`,borderRadius:10,fontSize:14},children:[`这是一段提示气泡`,p.jsx(`span`,{style:{position:`absolute`,width:0,height:0,top:`100%`,left:24,borderLeft:`${S}px solid transparent`,borderRight:`${S}px solid transparent`,borderTop:`${C}px solid ${_}`}})]}):p.jsx(`div`,{style:{padding:20},children:p.jsx(`div`,{style:{transform:`scale(4)`,...w.style}})})}),p.jsx(`p`,{className:`faint`,style:{margin:`8px 0 0`},children:y===`on`?`气泡尖角按实际尺寸显示`:`预览放大 4 倍，实际尺寸 ${S} × ${C}px`})]}),p.jsx(a,{title:`三角形代码`,action:p.jsx(u,{variant:`ghost`,onClick:()=>d(w.css).then(e=>x(e?`已复制`:`复制失败`,e?`success`:`error`)),children:`复制`}),children:p.jsx(o,{value:w.css,rows:8})}),p.jsxs(a,{title:`箭头（旋转半个方框）`,action:p.jsx(u,{variant:`ghost`,onClick:()=>d(T).then(e=>x(e?`已复制`:`复制失败`,e?`success`:`error`)),children:`复制`}),children:[p.jsx(o,{value:T,rows:10}),p.jsxs(`p`,{className:`faint`,style:{marginTop:10,lineHeight:1.8},children:[`三角形靠「宽高为 0 + 三边 border」实现，撑出形状的是有颜色的那条边。 箭头则是只留两条相邻边再旋转 45°，比三角形更细、更适合做下拉箭头。 想改颜色渐变或加阴影，建议直接用 SVG 或 `,p.jsx(`code`,{className:`mono`,children:`clip-path`}),`。`]})]})]})}export{m as default};

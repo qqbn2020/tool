@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`n`,label:`提取个数`,def:`20`}],i=(e,t)=>{let n=e.toLowerCase().match(/[a-z\u4e00-\u9fa5]{2,}/g)||[],r=new Set([`的`,`了`,`是`,`在`,`和`,`the`,`and`,`for`,`with`,`this`,`that`]),i={};for(let e of n)r.has(e)||(i[e]=(i[e]||0)+1);return Object.entries(i).sort((e,t)=>t[1]-e[1]).slice(0,Number(t.n)||20).map(([e,t])=>`${e}	${t}`).join(`
+`)};function a(){return n.jsx(e,{description:`按词频提取文本中的高频词。`,fields:r,transform:i})}export{a as default};

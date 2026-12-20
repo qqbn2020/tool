@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>{let n=e.split(/\r?\n/),r=[];return n.forEach((e,t)=>{let n=e.match(/(TODO|FIXME|HACK|NOTE|XXX)[:\s]*(.*)/i);n&&r.push(`第${t+1}行 [${n[1].toUpperCase()}] ${n[2]}`)}),r.length?r.join(`
+`):`未发现 TODO/FIXME 标记`};function a(){return n.jsx(e,{description:`从代码中提取 TODO、FIXME、HACK 标记。`,fields:r,transform:i})}export{a as default};

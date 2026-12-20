@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`start`,label:`起始编号`,def:`1`},{key:`sep`,label:`分隔符`,def:`. `}],i=(e,t)=>e.split(/\r?\n/).map((e,n)=>`${Number(t.start)+n}${t.sep}${e}`).join(`
+`);function a(){return n.jsx(e,{description:`给每行添加行号，可设置起始与分隔符。`,fields:r,transform:i})}export{a as default};

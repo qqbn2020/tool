@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>{let n=[];return/[，。！？][，。！？]/.test(e)&&n.push(`存在连续重复标点`),/[\u4e00-\u9fa5][a-zA-Z]/.test(e)&&n.push(`中文与英文之间建议加空格`),/ {2,}/.test(e)&&n.push(`存在连续空格`),/,,/.test(e)&&n.push(`英文逗号重复`),/[。！？.!?]$/.test(e.trim())||n.push(`结尾缺少句号`),n.length?n.map((e,t)=>`${t+1}. ${e}`).join(`
+`):`未发现常见标点问题 ✓`};function a(){return n.jsx(e,{description:`检查常见标点与格式问题。`,fields:r,transform:i})}export{a as default};

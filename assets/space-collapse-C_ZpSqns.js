@@ -1,0 +1,1 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>e.replace(/[ \t]{2,}/g,` `);function a(){return n.jsx(e,{description:`把连续多个空格压缩成一个。`,fields:r,transform:i})}export{a as default};

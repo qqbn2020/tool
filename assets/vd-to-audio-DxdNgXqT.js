@@ -1,0 +1,1 @@
+import{t as e}from"./VideoFxTool-CVXBBvTC.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[],i=(e,t)=>[`-i`,e,`-vn`,`-c:a`,`libmp3lame`,`-b:a`,`192k`,t];function a(){return n.jsx(e,{description:`提取视频中的音频并保存为 MP3。`,controls:r,args:i,outExt:`mp3`,outMime:`audio/mpeg`})}export{a as default};

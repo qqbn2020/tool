@@ -1,0 +1,2 @@
+import{t as e}from"./TextTool-tTyv5Dbd.js";import{i as t}from"./index-CbXG_JFM.js";var n=t(),r=[{key:`cols`,label:`列序号(如 3,1,2)`,def:`1,2`},{key:`sep`,label:`分隔符`,def:`,`}],i=(e,t)=>{let n=t.cols.split(`,`).map(e=>Number(e.trim())-1).filter(e=>e>=0);return e.split(/\r?\n/).map(e=>n.map(n=>(e.split(t.sep)[n]||``).trim()).join(t.sep)).join(`
+`)};function a(){return n.jsx(e,{description:`按指定列序号选择并重新排列表格列。`,fields:r,transform:i})}export{a as default};

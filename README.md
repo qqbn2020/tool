@@ -2,19 +2,29 @@
 
 基于 **React + TypeScript + Vite** 的纯前端在线工具站，部署在 GitHub Pages。所有工具在浏览器本地运行，数据不上传服务器。
 
-## 内置工具
+## 内置工具（28 个）
 
 | 分类 | 工具 |
 |------|------|
-| 文本 | 文本统计、文本大小写转换 |
-| 编码 | Base64 编解码、URL 编解码、图片转 Base64 |
-| 开发 | JSON 格式化、正则测试、UUID 生成、颜色格式转换 |
+| 文本 | 文本统计、文本大小写转换、CSV ↔ JSON、占位文本生成 |
+| 编码 | Base64 编解码、URL 编解码、图片转 Base64、HTML 实体编解码、Unicode 转义/还原、图片压缩 |
+| 开发 | JSON 格式化、正则测试、UUID 生成、颜色格式转换、文本对比、JSON 转 TypeScript、SQL 格式化、URL 解析、进制转换 |
 | 时间 | 时间戳转换 |
-| 安全 | 随机密码生成器、AES 加解密、哈希计算（MD5/SHA 系列）、RSA 签名验签、文件加密保险箱 |
+| 生活 | 房贷 / 贷款计算、单位换算 |
+| 安全 | 随机密码生成器、AES 加解密、哈希计算（MD5/SHA 系列）、RSA 签名验签、JWT 解析、文件加密保险箱 |
 
 > 加解密与哈希均在本地完成。文本 AES 采用 AES-256-GCM，口令经 PBKDF2（10 万次）派生密钥。
 > RSA 支持 PSS 与 PKCS#1 v1.5，密钥以 PEM 格式导入导出，私钥签名/公钥验签。
+> JWT 解析支持 HS256/384/512 签名校验。
 > 文件加密保险箱为 AES-256-GCM（AEAD）认证加密，PBKDF2 15 万次派生密钥，文件名等元数据经 AAD 绑定防篡改，输出 `.enc` 容器；口令遗失无法恢复。
+
+## 界面与交互
+
+- **顶栏分类标签**：全部 / 文本 / 编码 / 开发 / 时间 / 生活 / 安全，实时显示各分类工具数量。
+- **命令面板**：`⌘K` / `Ctrl+K`（或 `/`）唤起，按名称、关键词、描述打分排序，支持上下键选择与回车跳转。
+- **收藏与最近使用**：星标收藏、访问记录均保存在本机 `localStorage`，不上传。
+- **工具页**：面包屑、收藏按钮、同分类上一个 / 下一个切换、同分类相关工具推荐。
+- **亮色 / 暗色主题**：跟随系统偏好，可手动切换并持久化；不依赖外部字体，国内访问无网络等待。
 
 ## 本地开发
 
@@ -95,11 +105,12 @@ import type { ToolMeta } from '../../shared/types'
 export const meta: ToolMeta = {
   id: 'md5',                    // 唯一标识，对应路由 /tool/md5
   name: 'MD5 计算',
-  category: '编码',             // 文本 / 编码 / 开发 / 时间 / 生活
+  category: '安全',             // 文本 / 编码 / 开发 / 时间 / 生活 / 安全
   description: '计算文本的 MD5 摘要',
   keywords: ['md5', '哈希', 'hash'],
-  icon: '#',                    // emoji 或短字符
-  order: 7,                     // 排序序号
+  icon: 'hashtag',              // 见 shared/lib/icons.ts 的图标名
+  color: '#0ea5e9',             // 卡片与工具页主题色
+  order: 29,                    // 排序序号
 }
 ```
 
@@ -127,32 +138,37 @@ export default function Md5Tool() {
 
 ### 4. 完成
 
-提交推送即可。工具会自动出现在首页、侧边栏分类、全局搜索中。组件通过 `React.lazy` 按需加载，不影响首屏速度。
+提交推送即可。工具会自动出现在首页分类区块、顶栏分类计数、命令面板搜索与同分类推荐中。组件通过 `React.lazy` 按需加载，不影响首屏速度。
 
 ## 项目结构
 
 ```
 src/
-├── app/          # 应用外壳：布局、路由、搜索、主题
-├── shared/       # 共享组件与工具函数
-│   ├── components/  # ToolLayout / Panel / Controls / Toast
-│   ├── hooks/       # useTheme
-│   └── lib/         # clipboard 等
+├── app/          # 应用外壳：顶栏分类、路由、首页、工具页、404
+├── shared/
+│   ├── components/  # ToolLayout / Panel / Controls / ToolCard / CommandPalette / Toast
+│   ├── hooks/       # useTheme、useToolMemory（收藏与最近使用）
+│   └── lib/         # clipboard、crypto、pem、file-crypto、icons、search
 ├── tools/        # 插件式工具目录（一个工具一个目录）
 │   ├── registry.ts  # 自动注册，无需改动
 │   └── <tool>/
 │       ├── meta.ts
-│       └── index.tsx
-└── styles/       # 全局样式与主题变量
+│       ├── index.tsx
+│       └── *.module.css（可选）
+└── styles/       # 全局样式、主题变量与通用工具类
 ```
 
 ## 共享能力
 
 | 能力 | 位置 | 用途 |
 |------|------|------|
-| `ToolLayout` | shared/components | 工具页统一标题 + 说明容器 |
+| `ToolLayout` | shared/components | 工具页统一说明条 + 内容容器 |
 | `Panel` | shared/components | 带标题和操作的卡片 |
-| `Button` / `TextBox` / `ResultBox` | shared/components | 统一表单控件 |
+| `Button` / `TextBox` / `ResultBox` / `Input` / `Select` / `Field` / `Range` / `Segmented` | shared/components | 统一表单控件 |
+| `ToolCard` | shared/components | 工具卡片（含收藏星标） |
+| `CommandPalette` | shared/components | ⌘K 全局搜索面板 |
 | `useToast` | shared/components | 轻提示（success/error/info） |
 | `copyText` | shared/lib | 剪贴板复制（含降级方案） |
+| `searchTools` | shared/lib | 名称 / 关键词 / 描述打分搜索 |
+| `useToolMemory` | shared/hooks | 收藏与最近使用（localStorage 持久化） |
 | `useTheme` | shared/hooks | 亮色/暗色主题切换与持久化 |

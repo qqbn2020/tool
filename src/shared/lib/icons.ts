@@ -6,6 +6,11 @@ import {
   faCheck, faCopy, faRotate, faTrash, faUpload, faDownload,
   faCircleCheck, faCircleXmark, faCircleInfo, faTriangleExclamation,
   faHeart, faWrench, faStar, faBolt, faGear, faRightToBracket,
+  faBars, faHouse, faClockRotateLeft, faChevronRight, faChevronLeft,
+  faXmark, faKeyboard, faTurnDown, faPlus, faPenToSquare,
+  faArrowRightArrowLeft, faArrowsUpDown, faWandMagicSparkles, faDatabase,
+  faTableCells, faCalculator, faFileLines, faQuoteLeft, faListUl,
+  faBuildingColumns, faRulerCombined, faCompress, faSitemap, faCodeCompare,
   type IconDefinition,
 } from '@fortawesome/free-solid-svg-icons'
 
@@ -52,6 +57,34 @@ const registry: Record<string, IconDefinition> = {
   bolt: faBolt,
   gear: faGear,
   enter: faRightToBracket,
+
+  /* 导航与界面 */
+  bars: faBars,
+  home: faHouse,
+  history: faClockRotateLeft,
+  chevronRight: faChevronRight,
+  chevronLeft: faChevronLeft,
+  close: faXmark,
+  command: faKeyboard,
+  enterKey: faTurnDown,
+  plus: faPlus,
+  edit: faPenToSquare,
+
+  /* 新增工具用 */
+  diff: faCodeCompare,
+  exchange: faArrowRightArrowLeft,
+  arrowsUpDown: faArrowsUpDown,
+  wand: faWandMagicSparkles,
+  database: faDatabase,
+  table: faTableCells,
+  calculator: faCalculator,
+  file: faFileLines,
+  quote: faQuoteLeft,
+  list: faListUl,
+  bank: faBuildingColumns,
+  ruler: faRulerCombined,
+  compress: faCompress,
+  sitemap: faSitemap,
 }
 
 /** 按名称取图标，未注册时回退到扳手，避免渲染报错 */

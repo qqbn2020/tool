@@ -3,13 +3,13 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 9px 16px;
+  padding: 8px 15px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.5;
   transition: var(--transition);
   white-space: nowrap;
 }
@@ -17,7 +17,7 @@
   transform: translateY(1px);
 }
 .btn svg {
-  font-size: 13px;
+  font-size: 12px;
 }
 .btn:disabled {
   opacity: 0.5;
@@ -25,12 +25,12 @@
 }
 
 .primary {
-  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  background: linear-gradient(140deg, var(--primary), var(--primary-hover));
   color: var(--primary-contrast);
-  box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--primary) 60%, transparent);
+  box-shadow: 0 2px 8px -4px color-mix(in srgb, var(--primary) 80%, transparent);
 }
 .primary:hover:not(:disabled) {
-  box-shadow: 0 4px 14px -2px color-mix(in srgb, var(--primary) 70%, transparent);
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--primary) 90%, transparent);
   transform: translateY(-1px);
 }
 
@@ -42,7 +42,7 @@
 .ghost:hover:not(:disabled) {
   background: var(--surface-hover);
   color: var(--text);
-  border-color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
 }
 
 .danger {
@@ -51,28 +51,34 @@
   border-color: color-mix(in srgb, var(--danger) 25%, transparent);
 }
 .danger:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
   border-color: var(--danger);
 }
 
+/* ===== 输入 ===== */
 .input,
-.result {
+.result,
+.line {
   width: 100%;
-  padding: 13px 14px;
+  padding: 11px 13px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 13px;
-  line-height: 1.65;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
   resize: vertical;
   outline: none;
   transition: var(--transition);
 }
 
+.sans {
+  font-family: inherit;
+}
+
 .input:focus,
-.result:focus {
+.result:focus,
+.line:focus {
   border-color: var(--primary);
   box-shadow: var(--ring);
 }
@@ -80,9 +86,148 @@
 .result {
   background: var(--surface-2);
   border-color: var(--border);
+  color: var(--text-secondary);
 }
 
 .input::placeholder,
-.result::placeholder {
+.result::placeholder,
+.line::placeholder {
   color: var(--text-faint);
+}
+
+.line {
+  height: 36px;
+  padding: 0 11px;
+}
+
+/* ===== 下拉 ===== */
+.select {
+  height: 36px;
+  padding: 0 30px 0 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-faint) 50%),
+    linear-gradient(135deg, var(--text-faint) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-size: 12.5px;
+  cursor: pointer;
+  outline: none;
+  transition: var(--transition);
+  appearance: none;
+  -webkit-appearance: none;
+}
+.select:hover {
+  border-color: var(--text-faint);
+}
+.select:focus {
+  border-color: var(--primary);
+  box-shadow: var(--ring);
+}
+
+.growSelect {
+  width: 100%;
+}
+
+/* ===== 字段 ===== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fieldInline {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fieldInline .fieldControl {
+  flex-shrink: 0;
+}
+
+.fieldLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.fieldControl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fieldHint {
+  font-size: 11.5px;
+  color: var(--text-faint);
+}
+
+/* ===== 滑块 ===== */
+.range {
+  width: 100%;
+  height: 4px;
+  margin: 8px 0;
+  border-radius: 4px;
+  background: var(--surface-3);
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  cursor: pointer;
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+  cursor: pointer;
+}
+.range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+}
+
+/* ===== 分段控制 ===== */
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-2);
+}
+
+.segBtn {
+  border: none;
+  border-radius: 6px;
+  padding: 5px 12px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.segBtn:hover {
+  color: var(--text);
+}
+.segActive {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
 }

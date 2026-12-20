@@ -1,29 +1,30 @@
 .wrap {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .description {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 12px 16px;
+  gap: 9px;
+  padding: 10px 14px;
   border-radius: var(--radius-md);
   background: var(--primary-soft);
-  border: 1px solid color-mix(in srgb, var(--primary) 15%, transparent);
-  color: var(--primary);
-  font-size: 13px;
-  line-height: 1.6;
+  border: 1px solid color-mix(in srgb, var(--primary) 14%, transparent);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.65;
 }
 .description svg {
   margin-top: 3px;
-  font-size: 13px;
+  font-size: 12px;
   flex-shrink: 0;
+  color: var(--primary);
 }
 
 .body {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
 }

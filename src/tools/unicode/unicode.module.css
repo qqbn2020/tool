@@ -1,0 +1,26 @@
+.styleRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tableWrap {
+  max-height: 340px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.char {
+  font-size: 16px;
+  text-align: center;
+  color: var(--text);
+  width: 70px;
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--text-faint);
+}

@@ -11,6 +11,7 @@ import {
   faArrowRightArrowLeft, faArrowsUpDown, faWandMagicSparkles, faDatabase,
   faTableCells, faCalculator, faFileLines, faQuoteLeft, faListUl,
   faBuildingColumns, faRulerCombined, faCompress, faSitemap, faCodeCompare,
+  faCalendarDays, faCoins, faFilter, faLayerGroup,
   type IconDefinition,
 } from '@fortawesome/free-solid-svg-icons'
 
@@ -85,6 +86,10 @@ const registry: Record<string, IconDefinition> = {
   ruler: faRulerCombined,
   compress: faCompress,
   sitemap: faSitemap,
+  calendar: faCalendarDays,
+  coins: faCoins,
+  filter: faFilter,
+  layers: faLayerGroup,
 }
 
 /** 按名称取图标，未注册时回退到扳手，避免渲染报错 */

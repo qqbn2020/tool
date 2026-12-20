@@ -2,17 +2,17 @@
 
 基于 **React + TypeScript + Vite** 的纯前端在线工具站，部署在 GitHub Pages。所有工具在浏览器本地运行，数据不上传服务器。
 
-## 内置工具（335 个）
+## 内置工具（349 个）
 
 | 分类 | 工具 |
 |------|------|
-| 文本（28） | 文本统计、文本大小写转换、CSV ↔ JSON、占位文本生成、文本行处理（去重/排序/前后缀）、Markdown 排版预览、全角 / 半角转换、中文数字转换、文本模板填充、中英混排加空格、罗马数字转换、词频统计、文本摘要、Markdown 目录生成、NATO 音标字母、数字格式化、URL 别名生成（slug）、数字转英文单词、文本倒序、按宽度折行、阅读与演讲时长、HTML 转纯文本、文本朗读 TTS、平台字数校验、逐词文本对比、文本相似度、批量文件重命名、CSV 按主键对比 |
-| 数学（42） | 科学计算器、分数计算器、最大公约数与最小公倍数、质数工具、模运算计算器、排列组合与阶乘、统计基础计算器、矩阵计算器、函数绘图、几何计算器、复数计算器、概率分布计算器、三角形求解器、向量计算器、三角函数表、数列生成器、求和与连乘、随机数与抽样、对数与指数、方程求解、箱线图与描述统计、相关性矩阵、置信区间与样本量、A/B 实验计算、贝叶斯计算器、数学符号速查、极坐标与参数方程绘图、行列式与逆矩阵、分数与小数互转、组合数学进阶、质因数分解、大整数计算器、矩阵特征值、对数坐标绘图、数列识别、t 检验、位运算计算器、布尔真值表、百分比计算器、二进制小数转换、百分位与分位数、正态分布计算 |
+| 文本（29） | 文本统计、文本大小写转换、CSV ↔ JSON、占位文本生成、文本行处理（去重/排序/前后缀）、Markdown 排版预览、全角 / 半角转换、中文数字转换、文本模板填充、中英混排加空格、罗马数字转换、词频统计、文本摘要、Markdown 目录生成、NATO 音标字母、数字格式化、URL 别名生成（slug）、数字转英文单词、文本倒序、按宽度折行、阅读与演讲时长、HTML 转纯文本、文本朗读 TTS、平台字数校验、逐词文本对比、文本相似度、批量文件重命名、CSV 按主键对比、统一 diff 生成 |
+| 数学（45） | 科学计算器、分数计算器、最大公约数与最小公倍数、质数工具、模运算计算器、排列组合与阶乘、统计基础计算器、矩阵计算器、函数绘图、几何计算器、复数计算器、概率分布计算器、三角形求解器、向量计算器、三角函数表、数列生成器、求和与连乘、随机数与抽样、对数与指数、方程求解、箱线图与描述统计、相关性矩阵、置信区间与样本量、A/B 实验计算、贝叶斯计算器、数学符号速查、极坐标与参数方程绘图、行列式与逆矩阵、分数与小数互转、组合数学进阶、质因数分解、大整数计算器、矩阵特征值、对数坐标绘图、数列识别、t 检验、位运算计算器、布尔真值表、百分比计算器、二进制小数转换、百分位与分位数、正态分布计算、卡方检验、单因素方差分析、多项式运算 |
 | 编码（27） | Base64 编解码、URL 编解码、图片转 Base64、HTML 实体编解码、Unicode 转义/还原、图片压缩、GBK / UTF-8 编码转换、Base32 / Base58 / Base85、ASCII 码表、文本 gzip 压缩、盲文转换、汉明码、Punycode 域名转换、Base45 编解码、条码校验位、UTF-7 编解码、Base91 编解码、十六进制查看器、Base62 编解码、Emoji 码点拆解、Unicode 归一化、ISBN / ISSN 校验、Crockford Base32、Base58Check 校验、Bech32 地址解析、字符编码详情、乱码猜编码 |
-| 开发（134） | JSON 格式化、正则测试、UUID 生成、颜色格式转换、文本对比、JSON 转 TypeScript、SQL 格式化、URL 解析、进制转换、JSON 转实体类（PHP/Java/Go）、CSS 单位换算、Mock 数据生成、HTML/CSS/JS 压缩美化、JSON Schema 生成与校验、curl 转代码、IP / 子网计算、JSON 结构对比、正则批量提取、CSS 渐变生成器、HTTP 状态码速查、MIME 类型速查、颜色对比度检查、颜色调配生成器、CSS 背景图案、占位图生成器、JSON 路径查询、.gitignore 生成器、UA 解析、正则速查表、校验和与 CRC、颜色名速查、CSS 变量生成、Flex 与 Grid 速查、HTTP 头速查、存储与带宽换算、色盲模拟、IEEE 754 浮点拆解、HTML 转 Markdown、SVG 路径工具、暗色主题生成器、时间格式速查、XML 格式化与校验、CSV 转 SQL、clamp 流体字号、IPv6 地址解析、ULID 生成与解析、IPv4 格式转换、chmod 权限计算、语义化版本比较、.env 解析、INI / Properties 转 JSON、JSON ↔ YAML、JSON 键排序、颜色插值与渐变、NanoID 生成、UUID v7 生成与解析、JSON 扁平化与还原、转义工具集、URL 查询参数构造、宽高比计算、IP 段合并与展开、CSV 转 Markdown / HTML 表格、配色方案生成、值列表转 SQL、JSON 深度合并、常用端口速查、Git 命令速查、CSS 阴影生成器、CSS 圆角生成器、JWT 生成与签名、OAuth PKCE 生成器、SVG 压缩、HTML 无障碍检查、Nginx 配置生成、README 徽章生成、UUID v5（命名空间）、屏幕与视口信息、键盘键码对照、社交卡片 Meta 生成、SVG 雪碧图合并、JSON 转 .env、提交信息生成器、CSS 滤镜生成器、缓动曲线编辑器、Excel 列号互转、URL 清理与规范化、UTM 推广链接生成、Dockerfile 生成、CSS Grid 生成器、CSV 排序筛选、SVG 转 Data URI、CSS 三角形生成、htaccess 配置生成、Cron 转 systemd Timer、CSS 关键帧生成、字体栈生成、环形进度 SVG、web.config 生成、clip-path 多边形生成、HTTP 缓存头生成、CSS 选择器权重计算、色温与 RGB 换算、SVG 波浪分隔线、docker-compose 生成、sitemap 与 robots 生成、Git 分支命名生成、cursor 光标速查、HTML 邮件模板生成、US 键盘按键对照、Kubernetes 清单生成、Nginx 日志格式生成、开源许可证生成、Prettier 配置生成、Tailwind 间距对照、.editorconfig 生成、tsconfig.json 生成、CSS 过渡生成器、中英文字体配对、HTML 表格生成、CSS 加载动画、package.json 生成、Git Hooks 配置生成、TOML ↔ JSON 转换、字号阶梯生成、视频码率估算、PWA Manifest 生成、ESLint Flat Config 生成、Vite 配置生成、.npmrc 生成、Makefile 生成、php.ini 建议、MySQL 配置建议、redis.conf 建议、Laravel .env 生成 |
+| 开发（140） | JSON 格式化、正则测试、UUID 生成、颜色格式转换、文本对比、JSON 转 TypeScript、SQL 格式化、URL 解析、进制转换、JSON 转实体类（PHP/Java/Go）、CSS 单位换算、Mock 数据生成、HTML/CSS/JS 压缩美化、JSON Schema 生成与校验、curl 转代码、IP / 子网计算、JSON 结构对比、正则批量提取、CSS 渐变生成器、HTTP 状态码速查、MIME 类型速查、颜色对比度检查、颜色调配生成器、CSS 背景图案、占位图生成器、JSON 路径查询、.gitignore 生成器、UA 解析、正则速查表、校验和与 CRC、颜色名速查、CSS 变量生成、Flex 与 Grid 速查、HTTP 头速查、存储与带宽换算、色盲模拟、IEEE 754 浮点拆解、HTML 转 Markdown、SVG 路径工具、暗色主题生成器、时间格式速查、XML 格式化与校验、CSV 转 SQL、clamp 流体字号、IPv6 地址解析、ULID 生成与解析、IPv4 格式转换、chmod 权限计算、语义化版本比较、.env 解析、INI / Properties 转 JSON、JSON ↔ YAML、JSON 键排序、颜色插值与渐变、NanoID 生成、UUID v7 生成与解析、JSON 扁平化与还原、转义工具集、URL 查询参数构造、宽高比计算、IP 段合并与展开、CSV 转 Markdown / HTML 表格、配色方案生成、值列表转 SQL、JSON 深度合并、常用端口速查、Git 命令速查、CSS 阴影生成器、CSS 圆角生成器、JWT 生成与签名、OAuth PKCE 生成器、SVG 压缩、HTML 无障碍检查、Nginx 配置生成、README 徽章生成、UUID v5（命名空间）、屏幕与视口信息、键盘键码对照、社交卡片 Meta 生成、SVG 雪碧图合并、JSON 转 .env、提交信息生成器、CSS 滤镜生成器、缓动曲线编辑器、Excel 列号互转、URL 清理与规范化、UTM 推广链接生成、Dockerfile 生成、CSS Grid 生成器、CSV 排序筛选、SVG 转 Data URI、CSS 三角形生成、htaccess 配置生成、Cron 转 systemd Timer、CSS 关键帧生成、字体栈生成、环形进度 SVG、web.config 生成、clip-path 多边形生成、HTTP 缓存头生成、CSS 选择器权重计算、色温与 RGB 换算、SVG 波浪分隔线、docker-compose 生成、sitemap 与 robots 生成、Git 分支命名生成、cursor 光标速查、HTML 邮件模板生成、US 键盘按键对照、Kubernetes 清单生成、Nginx 日志格式生成、开源许可证生成、Prettier 配置生成、Tailwind 间距对照、.editorconfig 生成、tsconfig.json 生成、CSS 过渡生成器、中英文字体配对、HTML 表格生成、CSS 加载动画、package.json 生成、Git Hooks 配置生成、TOML ↔ JSON 转换、字号阶梯生成、视频码率估算、PWA Manifest 生成、ESLint Flat Config 生成、Vite 配置生成、.npmrc 生成、Makefile 生成、php.ini 建议、MySQL 配置建议、redis.conf 建议、Laravel .env 生成、.dockerignore 生成、PM2 配置生成、Supervisor 配置、logrotate 配置、SSH config 生成、browserslist 生成 |
 | 图片（10） | 图片缩放 / 旋转、图片加水印、图片转字符画、网站图标（favicon）生成器、图片取色 / 主色提取、图片 EXIF 读取、图片网格拼图、图片格式转换、图片切片（九宫格）、头像裁剪 |
-| 时间（18） | 时间戳转换、Cron 表达式解析、日期计算器、时区转换、年龄与生日计算、工作日与周数、时长换算、倒计时与纪念日、时间戳批量转换、ISO 周数与月历、跨时区会议时段、字幕时间轴偏移、番茄钟计时、时钟夹角计算、月相计算、BPM 与延迟换算、二进制时钟、时区缩写速查 |
-| 生活（38） | 房贷 / 贷款计算、单位换算、人民币金额大写、复利 / 收益计算、健康指标计算、星座与生肖、IRR 与回收期、纸张尺寸换算、工资个税计算、账单分账与小费、心率区间计算、基础代谢与每日消耗、电器耗电与电费、涂料用量计算、鞋码换算、烘焙计量换算、随机分组抽签、油耗与油费计算、轮胎规格换算、像素与打印尺寸、音名与频率换算、骰子概率模拟、每日饮水量、睡眠周期计算、GPA 计算、小数与分数英寸换算、呼吸训练引导、运动消耗热量计算、数独生成与求解、跑步配速计算、瓷砖用量计算、预产期与孕周计算、血压分级判读、服装尺码对照、猫狗年龄换算、戒指手寸对照、电视尺寸与观看距离、食物热量换算 |
+| 时间（19） | 时间戳转换、Cron 表达式解析、日期计算器、时区转换、年龄与生日计算、工作日与周数、时长换算、倒计时与纪念日、时间戳批量转换、ISO 周数与月历、跨时区会议时段、字幕时间轴偏移、番茄钟计时、时钟夹角计算、月相计算、BPM 与延迟换算、二进制时钟、时区缩写速查、ISO 8601 时长转换 |
+| 生活（41） | 房贷 / 贷款计算、单位换算、人民币金额大写、复利 / 收益计算、健康指标计算、星座与生肖、IRR 与回收期、纸张尺寸换算、工资个税计算、账单分账与小费、心率区间计算、基础代谢与每日消耗、电器耗电与电费、涂料用量计算、鞋码换算、烘焙计量换算、随机分组抽签、油耗与油费计算、轮胎规格换算、像素与打印尺寸、音名与频率换算、骰子概率模拟、每日饮水量、睡眠周期计算、GPA 计算、小数与分数英寸换算、呼吸训练引导、运动消耗热量计算、数独生成与求解、跑步配速计算、瓷砖用量计算、预产期与孕周计算、血压分级判读、服装尺码对照、猫狗年龄换算、戒指手寸对照、电视尺寸与观看距离、食物热量换算、体脂率计算、酒精代谢估算、烤箱温度换算 |
 | 安全（38） | 随机密码生成器、AES 加解密、哈希计算（MD5/SHA 系列）、RSA 签名验签、JWT 解析、文件加密保险箱、文本脱敏、身份证 / 银行卡校验、凯撒密码、维吉尼亚密码、摩斯电码转换、零宽字符隐写、TOTP 动态验证码、字母频率分析、培根密码、栅栏密码、密码强度评估、仿射密码、普莱费尔密码、XOR 加解密、ROT 位移密码、埃特巴什密码、恩尼格玛机、波利比奥斯方阵、列置换密码、Hill 密码、HMAC 签名、文件哈希校验、密钥泄漏扫描、IBAN 校验与解析、SWIFT BIC 解析、CSP 策略生成、Tap Code 敲击码、哈希类型识别、摩斯电码发声、摩斯电码听辨、OTP 验证器链接、SSH 公钥指纹 |
 
 > 加解密与哈希均在本地完成。文本 AES 采用 AES-256-GCM，口令经 PBKDF2（10 万次）派生密钥。
@@ -255,6 +255,20 @@
 > 电视尺寸与观看距离按 16:9 算实际宽高与 PPI，用 40° / 30° 视场角算沉浸与舒适距离，用 1 角分像素极限算「看不出像素」的距离，并按视距反推 4K / 1080p 的建议尺寸。
 > 食物热量换算内置 46 种常见食物的每 100g 热量与常见份量，按克数折算总热量、米饭碗数、慢跑分钟数，表格点行即可切换对象。
 > 正态分布计算用 Abramowitz–Stegun 误差函数算 CDF、Acklam 有理近似反查分位数，输出 Z 值、密度、区间概率与 1/2/3σ 法则，并绘制密度曲线标出查询点。
+> .dockerignore 生成按 Node / PHP / Python / Go / Java 五套依赖目录组合规则，可独立开关 .git、dist、测试、文档、编辑器、环境变量与 Docker 自身文件，并统计生效规则条数。
+> PM2 配置生成输出 ecosystem.config.cjs，含 cluster 实例数、exec_mode、watch 与 ignore_watch、max_memory_restart、日志路径与多行 KEY=VALUE 环境变量，另一栏给 pm2 save / startup / reload 的上线命令。
+> Supervisor 配置生成 /etc/supervisor/conf.d 片段，含 numprocs 与 process_name 模板、startretries、stopwaitsecs、stopasgroup/killasgroup 与日志切割参数，并给出 reread/update 的部署流程。
+> logrotate 配置支持 daily/weekly/monthly 与 maxsize 双重触发，可选 compress、delaycompress、missingok、notifempty，切割后按 Nginx（USR1）/ PHP-FPM / copytruncate 三种方式重新打开日志，并附 dry-run 验证命令。
+> SSH config 生成 Host 块，含 HostName / User / Port / IdentityFile、ProxyJump 跳板机、LocalForward 端口转发、ServerAliveInterval 保活与 IdentitiesOnly，另一栏给 ssh-keygen 与 ssh-copy-id 用法。
+> browserslist 生成提供现代、ESM、广覆盖、兼容 IE11、移动端优先五个预设，可追加自定义查询，并按 package.json / .browserslistrc / JS 三种格式输出。
+> 卡方检验自写 Lanczos logGamma 与不完全伽马函数（级数 + 连分式）算 p 值，输出 χ²、自由度与逐项 (O−E)²/E 贡献，期望频数留空时按均匀分布处理，填比例会自动按总数缩放。
+> 单因素方差分析按各行一组计算 SSB / SSW / F，用不完全贝塔函数求 F 分布 p 值，输出方差分析表与各组均值、方差、范围的偏离情况。
+> 多项式运算把 3x^2 - 2x + 1 这类写法解析成系数数组，用数组卷积做乘法、循环带余除法做除法，并支持合并同类项、求值与一阶求导。
+> ISO 8601 时长转换解析 P1Y2M3DT4H5M6S / P2W 等写法并按 365 天年、30 天月折算总秒数，反向把秒数还原成 ISO 时长与中文可读文本。
+> 体脂率计算实现美国海军围度公式（男用腰围−颈围，女用腰围+臀围−颈围），输出体脂率、脂肪量、瘦体重、目标体脂对应体重与 ACE 评级区间。
+> 酒精代谢估算按 Widmark 公式（纯酒精克数 ÷ 体重 × r × 吸收系数）算峰值与当前血液酒精浓度，按 0.15 g/L/小时代谢速率推算降至 20mg/100ml 与完全代谢所需时间，并对照酒驾/醉驾标准。
+> 烤箱温度换算在摄氏、华氏、气标记（Gas Mark 1–9）与风炉间互转，附气标记对照表与九类常见烘焙的温度时间参考。
+> 统一 diff 生成用行级 LCS 做回溯比较，按上下文行数切 @@ 块并正确计算块头行号与行数，输出可直接 git apply 的补丁。
 
 ## 界面与交互
 
@@ -348,7 +362,7 @@ export const meta: ToolMeta = {
   keywords: ['md5', '哈希', 'hash'],
   icon: 'hashtag',              // 见 shared/lib/icons.ts 的图标名
   color: '#0ea5e9',             // 卡片与工具页主题色
-  order: 336,                   // 排序序号
+  order: 350,                   // 排序序号
 }
 ```
 

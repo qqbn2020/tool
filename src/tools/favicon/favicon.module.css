@@ -1,0 +1,126 @@
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 30px 20px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dropzone:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface-2));
+}
+
+.dropIcon {
+  font-size: 22px;
+  color: var(--text-faint);
+}
+
+.dropText {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.dropHint {
+  font-size: 11.5px;
+  color: var(--text-faint);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+.origin {
+  display: flex;
+  align-items: center;
+  height: 38px;
+}
+
+.origin img {
+  max-height: 38px;
+  max-width: 120px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 10px;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.cell:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background:
+    linear-gradient(45deg, var(--surface-3) 25%, transparent 25%) 0 0 / 12px 12px,
+    linear-gradient(-45deg, var(--surface-3) 25%, transparent 25%) 0 6px / 12px 12px,
+    linear-gradient(45deg, transparent 75%, var(--surface-3) 75%) 6px -6px / 12px 12px,
+    linear-gradient(-45deg, transparent 75%, var(--surface-3) 75%) -6px 0 / 12px 12px;
+  border-radius: 6px;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.cellLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cellSize {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.note {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  color: var(--text-faint);
+  line-height: 1.7;
+}
+
+.error {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border: 1px solid color-mix(in srgb, var(--danger) 28%, var(--border));
+  border-radius: var(--radius-md);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 12.5px;
+}

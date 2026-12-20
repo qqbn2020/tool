@@ -4,7 +4,7 @@ import { icon } from '../lib/icons'
 import styles from './ToolLayout.module.css'
 
 interface ToolLayoutProps {
-  title: string
+  title?: string
   description: string
   children: ReactNode
 }

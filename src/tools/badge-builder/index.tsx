@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Button, Field, Input, ResultBox, Segmented } from '../../shared/components/Controls'
+import { Button, ResultBox, Segmented, Field, Input } from '../../shared/components/Controls'
 import { copyText } from '../../shared/lib/clipboard'
 import { useToast } from '../../shared/components/Toast'
 

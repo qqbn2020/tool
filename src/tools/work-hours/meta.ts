@@ -2,11 +2,11 @@ import type { ToolMeta } from '../../shared/types'
 
 export const meta: ToolMeta = {
   id: 'work-hours',
-  name: '工时与加班计算',
+  name: '加班工时计算器',
   category: '时间',
-  description: '按上下班时间扣除午休算出当日工时，超额部分按时段倍率算加班费',
-  keywords: ['工时', '加班', '考勤', '工资'],
+  description: '由上下班打卡时间算实际工时与加班。',
+  keywords: ["工时","加班","打卡","工作时间"],
   icon: 'clock',
-  color: '#4338ca',
-  order: 427,
+  color: '#f59e0b',
+  order: 648,
 }

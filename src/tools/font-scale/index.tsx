@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Button, Field, Input, ResultBox, Select } from '../../shared/components/Controls'
-import { copyText } from '../../shared/lib/clipboard'
 import { useToast } from '../../shared/components/Toast'
+import { Field, ResultBox, Button, Input, Select } from '../../shared/components/Controls'
+import { copyText } from '../../shared/lib/clipboard'
 
 const UP_NAMES = ['base', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', '6xl', '7xl', '8xl']
 const DOWN_NAMES = ['base', 'sm', 'xs', '2xs', '3xs', '4xs', '5xs', '6xs']

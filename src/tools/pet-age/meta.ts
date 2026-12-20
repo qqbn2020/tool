@@ -2,11 +2,11 @@ import type { ToolMeta } from '../../shared/types'
 
 export const meta: ToolMeta = {
   id: 'pet-age',
-  name: '猫狗年龄换算',
+  name: '猫狗年龄换算器',
   category: '生活',
-  description: '按品种体型把猫狗年龄换算成人类年龄，附生命阶段与各阶段养护重点',
-  keywords: ['宠物', '猫', '狗', '年龄', '换算'],
+  description: '把宠物年龄换算成人类的等效年龄。',
+  keywords: ["猫","狗","年龄","宠物"],
   icon: 'heart',
-  color: '#ea580c',
-  order: 331,
+  color: '#ec4899',
+  order: 660,
 }

@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Button, Field, Input, ResultBox, Select, TextBox } from '../../shared/components/Controls'
-import { copyText } from '../../shared/lib/clipboard'
 import { useToast } from '../../shared/components/Toast'
+import { Field, TextBox, Button, ResultBox, Select, Input } from '../../shared/components/Controls'
+import { copyText } from '../../shared/lib/clipboard'
 
 const TYPES = [
   ['feat', '新功能'],

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Button, Field, Input, ResultBox, TextBox } from '../../shared/components/Controls'
+import { ResultBox, Button, Field, TextBox, Input } from '../../shared/components/Controls'
 
 const PRESETS: { name: string; points: string }[] = [
   { name: '三角形', points: '50% 0%, 100% 100%, 0% 100%' },

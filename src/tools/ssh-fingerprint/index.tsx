@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Button, ResultBox, TextBox } from '../../shared/components/Controls'
-import { copyText } from '../../shared/lib/clipboard'
 import { useToast } from '../../shared/components/Toast'
+import { TextBox, Button, ResultBox } from '../../shared/components/Controls'
+import { copyText } from '../../shared/lib/clipboard'
 
 const SAMPLE = 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ8Yl9m0o3lqk0Gk4mYw7wJ0h8vQ1r2sT3uV4wX5yZ6a user@example.com'
 

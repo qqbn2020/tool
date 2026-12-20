@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Button, Field, Input, Segmented } from '../../shared/components/Controls'
 import { useToast } from '../../shared/components/Toast'
-import { copyText } from '../../shared/lib/clipboard'
 import styles from './placeholder.module.css'
+import { Segmented, Field, Button, Input } from '../../shared/components/Controls'
+import { copyText } from '../../shared/lib/clipboard'
 
 const escapeXml = (value: string): string =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')

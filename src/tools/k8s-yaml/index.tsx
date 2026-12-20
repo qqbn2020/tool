@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Field, Input, ResultBox, Select, TextBox } from '../../shared/components/Controls'
+import { Field, TextBox, ResultBox, Input, Select } from '../../shared/components/Controls'
 
 const SLUG = /^[a-z0-9]([-a-z0-9]*[a-z0-9])?$/
 

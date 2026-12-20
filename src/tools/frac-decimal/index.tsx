@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Field, Input, Segmented } from '../../shared/components/Controls'
+import { Segmented, Field, Input } from '../../shared/components/Controls'
 
 const gcdBig = (a: bigint, b: bigint): bigint => {
   let x = a < 0n ? -a : a

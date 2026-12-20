@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Button, Field, Input, ResultBox, Segmented } from '../../shared/components/Controls'
-import { copyText } from '../../shared/lib/clipboard'
+import { ResultBox, Segmented, Field, Button, Input } from '../../shared/components/Controls'
 import { useToast } from '../../shared/components/Toast'
+import { copyText } from '../../shared/lib/clipboard'
 
 const parseHex = (raw: string): [number, number, number] => {
   let text = raw.trim().replace(/^#/, '')

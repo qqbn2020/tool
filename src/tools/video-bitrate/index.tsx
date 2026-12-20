@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Field, Input, ResultBox, Select, Segmented } from '../../shared/components/Controls'
+import { ResultBox, Segmented, Field, Select, Input } from '../../shared/components/Controls'
 
 const RESOLUTIONS = [
   { value: '7680x4320', label: '8K 7680×4320' },

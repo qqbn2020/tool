@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Button, Field, Input, ResultBox, Segmented, Select, TextBox } from '../../shared/components/Controls'
-import { copyText } from '../../shared/lib/clipboard'
 import { useToast } from '../../shared/components/Toast'
+import { Segmented, Field, ResultBox, Button, TextBox, Input, Select } from '../../shared/components/Controls'
+import { copyText } from '../../shared/lib/clipboard'
 
 const BASE32 = /^[A-Z2-7]+$/
 

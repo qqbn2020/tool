@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Button, Input, ResultBox, Select, TextBox } from '../../shared/components/Controls'
 import { useToast } from '../../shared/components/Toast'
-import { copyText } from '../../shared/lib/clipboard'
 import styles from './extract.module.css'
+import { Button, TextBox, ResultBox, Select, Input } from '../../shared/components/Controls'
+import { copyText } from '../../shared/lib/clipboard'
 
 interface Preset {
   value: string

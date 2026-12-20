@@ -1,0 +1,570 @@
+base64|Base64 编码 / 解码|编码|1
+json-format|JSON 格式化 / 压缩|开发|2
+url-encode|URL 编码 / 解码|编码|3
+timestamp|时间戳转换|时间|4
+regex-test|正则表达式测试|开发|5
+text-stats|文本统计|文本|6
+password|随机密码生成器|安全|7
+aes|AES 加解密|安全|8
+hash|哈希计算|安全|9
+uuid|UUID 生成器|开发|10
+color|颜色格式转换|开发|11
+case|文本大小写转换|文本|12
+image-base64|图片转 Base64|编码|13
+rsa-sign|RSA 签名验签|安全|14
+file-vault|文件加密保险箱|安全|15
+diff|文本对比|开发|16
+jwt|JWT 解析|安全|17
+json-to-ts|JSON 转 TypeScript|开发|18
+sql-format|SQL 格式化|开发|19
+url-parser|URL 解析|开发|20
+csv-json|CSV ↔ JSON|文本|21
+number-base|进制转换|开发|22
+html-entity|HTML 实体编解码|编码|23
+unicode|Unicode 转义 / 还原|编码|24
+lorem|占位文本生成|文本|25
+loan|房贷 / 贷款计算|生活|26
+unit|单位换算|生活|27
+image-compress|图片压缩|编码|28
+cron|Cron 表达式解析|时间|29
+date-calc|日期计算器|时间|30
+text-lines|文本行处理|文本|31
+charset|GBK / UTF-8 编码转换|编码|32
+rmb|人民币金额大写|生活|33
+css-units|CSS 单位换算|开发|34
+json-to-class|JSON 转实体类|开发|35
+mock|Mock 数据生成|开发|36
+markdown|Markdown 排版预览|文本|37
+minify|HTML / CSS / JS 压缩美化|开发|38
+json-schema|JSON Schema 生成与校验|开发|39
+curl|curl 转代码|开发|40
+cidr|IP / 子网计算|开发|41
+mask|文本脱敏|安全|42
+id-check|身份证 / 银行卡校验|安全|43
+cjk|全角 / 半角转换|文本|44
+timezone|时区转换|时间|45
+compound|复利 / 收益计算|生活|46
+chn-num|中文数字转换|文本|47
+template|文本模板填充|文本|48
+cjk-space|中英混排加空格|文本|49
+base-more|Base32 / Base58 / Base85|编码|50
+json-diff|JSON 结构对比|开发|51
+extract|正则批量提取|开发|52
+css-gradient|CSS 渐变生成器|开发|53
+image-resize|图片缩放 / 旋转|图片|54
+image-watermark|图片加水印|图片|55
+ascii-art|图片转字符画|图片|56
+favicon|网站图标生成器|图片|57
+palette|图片取色 / 主色提取|图片|58
+sci-calc|科学计算器|数学|59
+frac-calc|分数计算器|数学|60
+gcd-lcm|最大公约数与最小公倍数|数学|61
+prime|质数工具|数学|62
+mod-calc|模运算计算器|数学|63
+perm-comb|排列组合与阶乘|数学|64
+stats-basic|统计基础计算器|数学|65
+matrix|矩阵计算器|数学|66
+caesar|凯撒密码|安全|67
+vigenere|维吉尼亚密码|安全|68
+morse|摩斯电码转换|安全|69
+zwsp|零宽字符隐写|安全|70
+totp|TOTP 动态验证码|安全|71
+http-status|HTTP 状态码速查|开发|72
+mime|MIME 类型速查|开发|73
+contrast|颜色对比度检查|开发|74
+shade|颜色调配生成器|开发|75
+age|年龄与生日计算|时间|76
+roman|罗马数字转换|文本|77
+graph|函数绘图|数学|78
+geometry|几何计算器|数学|79
+complex|复数计算器|数学|80
+prob-dist|概率分布计算器|数学|81
+triangle|三角形求解器|数学|82
+freq|字母频率分析|安全|83
+bacon|培根密码|安全|84
+railfence|栅栏密码|安全|85
+pwd-strength|密码强度评估|安全|86
+css-pattern|CSS 背景图案|开发|87
+placeholder|占位图生成器|开发|88
+json-path|JSON 路径查询|开发|89
+gitignore|.gitignore 生成器|开发|90
+workday|工作日与周数|时间|91
+vector|向量计算器|数学|92
+trig-table|三角函数表|数学|93
+sequence|数列生成器|数学|94
+sum-prod|求和与连乘|数学|95
+affine|仿射密码|安全|96
+playfair|普莱费尔密码|安全|97
+xor-cipher|XOR 加解密|安全|98
+ascii-table|ASCII 码表|编码|99
+gzip|文本 gzip 压缩|编码|100
+ua-parse|UA 解析|开发|101
+regex-cheatsheet|正则速查表|开发|102
+duration|时长换算|时间|103
+bmi|健康指标计算|生活|104
+random|随机数与抽样|数学|105
+log-exp|对数与指数|数学|106
+eq-solve|方程求解|数学|107
+boxplot|箱线图与描述统计|数学|108
+correlation|相关性矩阵|数学|109
+ci-calc|置信区间与样本量|数学|110
+ab-test|A/B 实验计算|数学|111
+bayes|贝叶斯计算器|数学|112
+crc|校验和与 CRC|开发|113
+color-names|颜色名速查|开发|114
+css-vars|CSS 变量生成|开发|115
+countdown|倒计时与纪念日|时间|116
+braille|盲文转换|编码|117
+math-symbols|数学符号速查|数学|118
+polar-plot|极坐标与参数方程绘图|数学|119
+rot13|ROT 位移密码|安全|120
+atbash|埃特巴什密码|安全|121
+enigma|恩尼格玛机|安全|122
+matrix-det|行列式与逆矩阵|数学|123
+frac-decimal|分数与小数互转|数学|124
+combinatorics|组合数学进阶|数学|125
+factorize|质因数分解|数学|126
+flex-grid|Flex 与 Grid 速查|开发|127
+http-headers|HTTP 头速查|开发|128
+timestamp-batch|时间戳批量转换|时间|129
+data-size|存储与带宽换算|开发|130
+color-blind|色盲模拟|开发|131
+wordfreq|词频统计|文本|132
+exif|图片 EXIF 读取|图片|133
+float-ieee|IEEE 754 浮点拆解|开发|134
+big-calc|大整数计算器|数学|135
+eigen|矩阵特征值|数学|136
+log-plot|对数坐标绘图|数学|137
+hamming|汉明码|编码|138
+polybius|波利比奥斯方阵|安全|139
+columnar|列置换密码|安全|140
+iso-week|ISO 周数与月历|时间|141
+text-summary|文本摘要|文本|142
+html-markdown|HTML 转 Markdown|开发|143
+svg-path|SVG 路径工具|开发|144
+css-theme|暗色主题生成器|开发|145
+zodiac|星座与生肖|生活|146
+strftime|时间格式速查|开发|147
+markdown-toc|Markdown 目录生成|文本|148
+sequence-id|数列识别|数学|149
+t-test|t 检验|数学|150
+punycode|Punycode 域名转换|编码|151
+base45|Base45 编解码|编码|152
+barcode|条码校验位|编码|153
+ulid|ULID 生成与解析|开发|154
+xml-format|XML 格式化与校验|开发|155
+csv-insert|CSV 转 SQL|开发|156
+clamp-calc|clamp 流体字号|开发|157
+ipv6|IPv6 地址解析|开发|158
+hill|Hill 密码|安全|159
+hmac|HMAC 签名|安全|160
+irr|IRR 与回收期|生活|161
+nato|NATO 音标字母|文本|162
+utf7|UTF-7 编解码|编码|163
+base91|Base91 编解码|编码|164
+ipv4-convert|IPv4 格式转换|开发|165
+chmod|chmod 权限计算|开发|166
+semver|语义化版本比较|开发|167
+dotenv|.env 解析|开发|168
+ini-json|INI / Properties 转 JSON|开发|169
+json-yaml|JSON ↔ YAML|开发|170
+json-sort|JSON 键排序|开发|171
+color-mix|颜色插值与渐变|开发|172
+nanoid|NanoID 生成|开发|173
+bitwise|位运算计算器|数学|174
+truth-table|布尔真值表|数学|175
+uuid-v7|UUID v7 生成与解析|开发|176
+json-flatten|JSON 扁平化与还原|开发|177
+js-escape|转义工具集|开发|178
+url-builder|URL 查询参数构造|开发|179
+aspect-ratio|宽高比计算|开发|180
+cidr-merge|IP 段合并与展开|开发|181
+table-convert|CSV 转 Markdown / HTML 表格|开发|182
+color-harmony|配色方案生成|开发|183
+num-format|数字格式化|文本|184
+sql-values|值列表转 SQL|开发|185
+file-hash|文件哈希校验|安全|186
+json-merge|JSON 深度合并|开发|187
+port-lookup|常用端口速查|开发|188
+git-cheatsheet|Git 命令速查|开发|189
+percent-calc|百分比计算器|数学|190
+binary-fraction|二进制小数转换|数学|191
+paper-size|纸张尺寸换算|生活|192
+salary-tax|工资个税计算|生活|193
+bill-split|账单分账与小费|生活|194
+heart-zone|心率区间计算|生活|195
+tdee-calc|基础代谢与每日消耗|生活|196
+slugify|URL 别名生成|文本|197
+num-to-words|数字转英文单词|文本|198
+css-shadow|CSS 阴影生成器|开发|199
+border-radius|CSS 圆角生成器|开发|200
+hex-dump|十六进制查看器|编码|201
+base62|Base62 编解码|编码|202
+timezone-meeting|跨时区会议时段|时间|203
+jwt-build|JWT 生成与签名|开发|204
+oauth-pkce|OAuth PKCE 生成器|开发|205
+svg-minify|SVG 压缩|开发|206
+a11y-check|HTML 无障碍检查|开发|207
+nginx-conf|Nginx 配置生成|开发|208
+badge-builder|README 徽章生成|开发|209
+secret-scan|密钥泄漏扫描|安全|210
+uuid-v5|UUID v5（命名空间）|开发|211
+emoji-codepoint|Emoji 码点拆解|编码|212
+text-reverse|文本倒序|文本|213
+text-wrap|按宽度折行|文本|214
+reading-time|阅读与演讲时长|文本|215
+electricity-cost|电器耗电与电费|生活|216
+paint-calc|涂料用量计算|生活|217
+viewport-info|屏幕与视口信息|开发|218
+keycode|键盘键码对照|开发|219
+html-meta|社交卡片 Meta 生成|开发|220
+svg-sprite|SVG 雪碧图合并|开发|221
+json-to-env|JSON 转 .env|开发|222
+commit-msg|提交信息生成器|开发|223
+css-filter|CSS 滤镜生成器|开发|224
+cubic-bezier|缓动曲线编辑器|开发|225
+unicode-normalize|Unicode 归一化|编码|226
+srt-shift|字幕时间轴偏移|时间|227
+iban|IBAN 校验与解析|安全|228
+shoe-size|鞋码换算|生活|229
+cooking-unit|烘焙计量换算|生活|230
+isbn|ISBN / ISSN 校验|编码|231
+excel-column|Excel 列号互转|开发|232
+url-normalize|URL 清理与规范化|开发|233
+utm-builder|UTM 推广链接生成|开发|234
+dockerfile-gen|Dockerfile 生成|开发|235
+grid-gen|CSS Grid 生成器|开发|236
+html-to-text|HTML 转纯文本|文本|237
+table-sort|CSV 排序筛选|开发|238
+crockford32|Crockford Base32|编码|239
+random-team|随机分组抽签|生活|240
+pomodoro|番茄钟计时|时间|241
+tts|文本朗读 TTS|文本|242
+svg-dataurl|SVG 转 Data URI|开发|243
+css-triangle|CSS 三角形生成|开发|244
+word-limits|平台字数校验|文本|245
+htaccess-gen|.htaccess 规则生成|开发|246
+systemd-timer|Cron 转 systemd Timer|开发|247
+swift-bic|SWIFT / BIC 解析|安全|248
+css-anim|CSS 关键帧生成|开发|249
+font-stack|字体栈生成|开发|250
+svg-ring|SVG 环形进度|开发|251
+percentile|百分位与排名|数学|252
+clock-angle|时钟夹角计算|时间|253
+moon-phase|月相计算|时间|254
+fuel-cost|油耗与油费计算|生活|255
+tire-size|轮胎规格换算|生活|256
+photo-dpi|像素与打印尺寸|生活|257
+note-freq|音名与频率换算|生活|258
+dice-roll|骰子概率模拟|生活|259
+web-config|web.config 生成|开发|260
+bpm-ms|BPM 与延迟换算|时间|261
+css-clip-path|clip-path 多边形生成|开发|262
+http-cache|HTTP 缓存头生成|开发|263
+csp-gen|CSP 内容安全策略生成|安全|264
+tap-code|敲击码（Tap Code）|安全|265
+water-intake|每日饮水量计算|生活|266
+sleep-cycle|睡眠周期计算|生活|267
+gpa-calc|GPA / 加权平均分|生活|268
+text-diff-word|逐词文本对比|文本|269
+binary-clock|二进制时钟|时间|270
+css-specificity|CSS 选择器权重计算|开发|271
+color-temperature|色温与 RGB 换算|开发|272
+inch-fraction|小数与分数英寸换算|生活|273
+text-similarity|文本相似度|文本|274
+file-rename-batch|批量重命名规则|文本|275
+base58check|Base58Check 校验|编码|276
+bech32|Bech32 地址解码|编码|277
+svg-wave|SVG 波浪分隔线|开发|278
+compose-gen|docker-compose 生成|开发|279
+sitemap-gen|sitemap 与 robots 生成|开发|280
+hash-identify|哈希类型识别|安全|281
+breathing-guide|呼吸训练引导|生活|282
+git-branch-name|Git 分支名生成|开发|283
+css-cursor|cursor 光标速查|开发|284
+html-email|HTML 邮件模板生成|开发|285
+keyboard-us|US 键盘按键对照|开发|286
+timezone-abbr|时区缩写速查|时间|287
+csv-diff|CSV 按主键对比|文本|288
+k8s-yaml|Kubernetes 清单生成|开发|289
+nginx-log|Nginx 日志格式生成|开发|290
+calorie-burn|运动消耗热量计算|生活|291
+morse-audio|摩斯电码发声|安全|292
+license-gen|开源许可证生成|开发|293
+prettier-config|Prettier 配置生成|开发|294
+tailwind-spacing|Tailwind 间距对照|开发|295
+sudoku|数独生成与求解|生活|296
+image-collage|图片网格拼图|图片|297
+editorconfig-gen|.editorconfig 生成|开发|298
+tsconfig-gen|tsconfig.json 生成|开发|299
+css-transition|CSS 过渡生成器|开发|300
+font-pair|中英文字体配对|开发|301
+pace-calc|跑步配速计算|生活|302
+tile-calc|瓷砖用量计算|生活|303
+due-date|预产期与孕周计算|生活|304
+image-convert|图片格式转换|图片|305
+unicode-char|字符编码详情|编码|306
+html-table|HTML 表格生成|开发|307
+css-loaders|CSS 加载动画|开发|308
+package-json|package.json 生成|开发|309
+husky-hooks|Git Hooks 配置生成|开发|310
+toml-json|TOML ↔ JSON 转换|开发|311
+font-scale|字号阶梯生成|开发|312
+video-bitrate|视频码率与体积估算|开发|313
+pwa-manifest|PWA Manifest 生成|开发|314
+morse-practice|摩斯电码听辨练习|安全|315
+otpauth-uri|OTP 验证器链接生成|安全|316
+ssh-fingerprint|SSH 公钥指纹计算|安全|317
+charset-guess|乱码猜编码|编码|318
+image-slice|图片切片（九宫格）|图片|319
+blood-pressure|血压分级判读|生活|320
+clothing-size|服装尺码对照|生活|321
+eslint-config|ESLint Flat Config 生成|开发|322
+vite-config|vite.config 生成|开发|323
+npmrc-gen|.npmrc 配置生成|开发|324
+makefile-gen|Makefile 生成|开发|325
+php-ini|php.ini 调优片段|开发|326
+mysql-config|my.cnf 参数建议|开发|327
+redis-config|redis.conf 建议|开发|328
+laravel-env|Laravel .env 生成|开发|329
+avatar-crop|头像裁剪|图片|330
+pet-age|猫狗年龄换算|生活|331
+ring-size|戒指手寸对照|生活|332
+tv-distance|电视尺寸与观看距离|生活|333
+food-calorie|食物热量换算|生活|334
+normal-dist|正态分布计算|数学|335
+dockerignore-gen|.dockerignore 生成|开发|336
+pm2-config|PM2 配置生成|开发|337
+supervisor-conf|Supervisor 配置|开发|338
+logrotate-conf|logrotate 配置|开发|339
+ssh-config|SSH config 生成|开发|340
+browserslist-gen|browserslist 生成|开发|341
+chi-square|卡方检验|数学|342
+anova|单因素方差分析|数学|343
+polynomial|多项式运算|数学|344
+iso-duration|ISO 8601 时长转换|时间|345
+body-fat|体脂率计算|生活|346
+alcohol-metab|酒精代谢估算|生活|347
+oven-temp|烤箱温度换算|生活|348
+unified-diff|统一 diff 生成|文本|349
+base64url|Base64 变体转换|编码|350
+utf16-convert|UTF-16 / 码点转义|编码|351
+quoted-printable|Quoted-Printable 编解码|编码|352
+bit-view|字节与二进制位视图|编码|353
+color-scale|色阶生成器|开发|354
+regex-explain|正则拆解解释|开发|355
+regression|一元线性回归|数学|356
+z-test|单样本 Z 检验|数学|357
+pbkdf2|PBKDF2 派生密钥|安全|358
+hkdf|HKDF 密钥派生|安全|359
+solar-term|二十四节气日期|时间|360
+readability|中文可读性分析|文本|361
+care-label|衣物洗护标签速查|生活|362
+pet-food|宠物喂食量计算|生活|363
+cookie-parse|Cookie 解析与生成|开发|364
+ansi-color|ANSI 终端配色|开发|365
+sri-hash|SRI 完整性哈希|开发|366
+caddyfile|Caddyfile 生成|开发|367
+integral|数值积分|数学|368
+derivative|数值求导与切线|数学|369
+citation|参考文献格式化|文本|370
+replace-rules|批量查找替换|文本|371
+sun-times|日出日落计算|时间|372
+rsa-keygen|RSA 密钥对生成|安全|373
+shamir-split|Shamir 秘密分享|安全|374
+coffee-ratio|咖啡冲煮比例|生活|375
+recipe-scale|食谱份量换算|生活|376
+image-adjust|图片明暗调整|图片|377
+jq-cheatsheet|jq 命令速查|开发|378
+chrome-manifest-gen|浏览器扩展 manifest 生成|开发|379
+html-form-gen|HTML 表单生成器|开发|380
+docker-run-gen|docker run 命令生成|开发|381
+solid-geometry|立体几何计算器|数学|382
+linear-system|线性方程组求解|数学|383
+title-case|英文标题大小写|文本|384
+text-clean|文本清洗|文本|385
+world-clock|世界时钟|时间|386
+bread-hydration|面团含水量计算|生活|387
+bike-gear|自行车齿比与速度|生活|388
+rsa-encrypt|RSA 公钥加密|安全|389
+hash-batch|批量文本哈希|安全|390
+image-round|图片圆角与边框|图片|391
+regex-generator|常用正则生成器|开发|392
+css-container-query|容器查询生成器|开发|393
+svg-filter-gen|SVG 滤镜生成器|开发|394
+css-logical-props|CSS 逻辑属性对照|开发|395
+bionic-reading|仿生阅读加粗|文本|396
+smart-quotes|引号与标点排版|文本|397
+set-operations|集合运算|数学|398
+binomial-expand|二项式展开|数学|399
+jet-lag-planner|时差倒时差计划|时间|400
+caffeine-curve|咖啡因代谢曲线|生活|401
+boil-altitude|海拔沸点与煮食|生活|402
+ed25519-keygen|Ed25519 密钥与签名|安全|403
+wpa-psk|WPA 密码转 PSK|安全|404
+image-pixelate|图片马赛克|图片|405
+css-print-style|打印样式生成|开发|406
+html-video-embed|视频标签生成|开发|407
+iframe-embed-gen|网页嵌入代码生成|开发|408
+storage-inspector|本地存储查看器|开发|409
+vertical-text|竖排文本生成|文本|410
+indent-fix|代码缩进整理|文本|411
+modular-inverse|模逆与扩展欧几里得|数学|412
+continued-fraction|连分数与有理逼近|数学|413
+planetary-hours|行星时计算|时间|414
+pizza-size|披萨尺寸性价比|生活|415
+unit-price|单价比较|生活|416
+signed-url|签名 URL 生成|安全|417
+dns-email-records|邮件 DNS 记录生成|安全|418
+image-sharpen|图片锐化与柔化|图片|419
+password-batch|批量密码生成|安全|420
+jsonld-gen|JSON-LD 结构化数据|开发|421
+srcset-gen|响应式图片 srcset|开发|422
+font-face-gen|font-face 生成|开发|423
+text-line-number|代码行号增删|文本|424
+text-highlight|关键词高亮|文本|425
+uuencode|UUencode 编解码|编码|426
+work-hours|工时与加班计算|时间|427
+interpolation|插值计算|数学|428
+bezier-curve|贝塞尔曲线求值|数学|429
+step-distance|步数与距离换算|生活|430
+cake-pan|烤盘尺寸换算|生活|431
+random-hex-key|随机密钥生成|安全|432
+password-policy|口令策略生成与校验|安全|433
+image-halftone|图片半调网点|图片|434
+image-duotone|图片双色调|图片|435
+image-posterize|图片色彩分级|图片|436
+image-grain|图片胶片颗粒|图片|437
+text-join|多行合并与拆分|文本|438
+text-column-align|文本列对齐|文本|439
+base64-wrap|Base64 折行处理|编码|440
+text-bom|BOM 检测与增删|编码|441
+duration-sum|多段时长求和|时间|442
+easter-date|复活节与相关节日|时间|443
+sqrt-newton|开方与牛顿迭代|数学|444
+pythagorean-triples|勾股数生成|数学|445
+rent-ratio|房租收入比|生活|446
+meat-thaw|肉类解冻时间|生活|447
+csrf-token|CSRF Token 生成|安全|448
+auth-header|认证头构造与解析|安全|449
+openapi-gen|OpenAPI 骨架生成|开发|450
+latlon-dms|经纬度度分秒互转|生活|451
+haversine-distance|经纬度球面距离|生活|452
+geo-coord-convert|坐标系互转与纠偏|开发|453
+polar-day|极昼极夜查询|时间|454
+solar-panel-angle|太阳能板倾角计算|生活|455
+ohms-law|欧姆定律与电功率|数学|456
+led-resistor|LED 限流电阻计算|数学|457
+battery-life|电池续航估算|生活|458
+resistor-color|电阻色环解读|生活|459
+lens-imaging|薄透镜成像计算|数学|460
+critical-angle|折射临界角计算|数学|461
+decibel-convert|分贝与功率换算|数学|462
+radioactive-decay|放射性衰变计算|数学|463
+ideal-gas|理想气体状态计算|数学|464
+solution-dilution|溶液浓度与稀释计算|数学|465
+molecular-weight|化学式分子量计算|数学|466
+chemistry-balance|化学方程式配平|数学|467
+gear-ratio|齿轮传动比计算|生活|468
+torque-power|力矩与功率换算|数学|469
+spring-constant|弹簧刚度计算|数学|470
+material-weight|材料重量计算|生活|471
+flow-pipe|流量与管径计算|数学|472
+sound-echo|声速与回声测距|数学|473
+wavelength-frequency|波长与频率换算|数学|474
+antenna-length|天线长度计算|数学|475
+adc-convert|ADC 采样值换算|数学|476
+baud-time|波特率传输时间|数学|477
+study-plan|学习计划生成器|生活|478
+meeting-agenda|会议议程生成器|生活|479
+weekly-report|周报生成器|文本|480
+voltage-divider|分压与分流计算|数学|481
+heat-conduction|热传导计算|数学|482
+thermal-expansion|热膨胀计算|数学|483
+dilution-gradient|稀释梯度生成器|数学|484
+belt-drive|带传动计算|数学|485
+wire-gauge|线径与载流量对照|生活|486
+sm2-review|间隔重复排期|生活|487
+flashcards|单词卡片闪卡|生活|488
+milestone-tracker|项目里程碑追踪|生活|489
+okr-tracker|OKR 进度跟踪|生活|490
+iv-drip|输液速度计算|生活|491
+irregular-verbs|英语不规则动词表|文本|492
+measure-words|中文量词搭配查询|文本|493
+cornell-notes|康奈尔笔记生成|文本|494
+meeting-minutes|会议纪要模板|文本|495
+pressure-convert|压力单位换算|数学|496
+energy-convert|能量单位换算|数学|497
+birthday-paradox|生日悖论概率|数学|498
+projectile-motion|抛体运动计算|数学|499
+element-lookup|元素周期表查询|生活|500
+planet-weight|星球体重换算|生活|501
+fuel-economy-convert|油耗单位换算|生活|502
+tic-tac-toe|井字棋对战|生活|503
+typing-test|打字速度测试|生活|504
+data-rate-convert|带宽速率换算|编码|505
+naming-convert|命名风格转换|文本|506
+comment-strip|代码注释剥离|开发|507
+line-height-calc|行高与垂直节奏|开发|508
+markdown-table-format|Markdown 表格对齐|文本|509
+text-truncate|文本截断工具|文本|510
+rounding-rules|数值修约规则|数学|511
+percentage-change|涨跌幅计算|数学|512
+ratio-simplify|比例化简|数学|513
+scientific-notation|科学计数法与有效数字|数学|514
+angle-convert|角度单位换算|数学|515
+leap-year-calc|闰年与二月天数|时间|516
+date-add-months|按月加减日期|时间|517
+text-dedent|缩进整理|文本|518
+list-numbering|文本转列表|文本|519
+css-to-js|CSS 转 JS 对象|开发|520
+html-to-jsx|HTML 转 JSX|开发|521
+md-to-html|Markdown 转 HTML|开发|522
+coin-change|找零方案计算|生活|523
+shipping-volume-weight|物流体积重计算|生活|524
+base36|Base36 编解码|编码|525
+weighted-average|加权平均计算|数学|526
+polygon-area|多边形面积与周长|数学|527
+factorial-trailing|阶乘位数与尾零|数学|528
+line-equation|直线方程求解|数学|529
+dehyphenate|断行合并修复|文本|530
+acronym|首字母缩写生成|文本|531
+subtitle-clean|字幕文本清洗|文本|532
+lines-to-json|行文本转数组|文本|533
+html-attr-sort|HTML 属性排序|开发|534
+escape-regex|正则转义工具|开发|535
+strftime-convert|strftime 格式转换|开发|536
+string-array-literal|字符串转代码字面量|开发|537
+moving-boxes|搬家纸箱估算|生活|538
+aquarium-calc|水族箱容积与设备|生活|539
+rot47|ROT47 编解码|编码|540
+sqrt-simplify|平方根化简|数学|541
+map-scale|图纸比例尺换算|数学|542
+expected-value|期望值计算|数学|543
+gitattributes-gen|.gitattributes 生成|开发|544
+sql-ddl-gen|CREATE TABLE 生成|开发|545
+css-shorthand|CSS 简写展开|开发|546
+semver-range|semver 区间解析|开发|547
+discount-deal|折扣满减对比|生活|548
+tiered-utility|阶梯水电价计算|生活|549
+name-format|姓名格式转换|文本|550
+natural-sort|自然排序|文本|551
+md-table-to-list|Markdown 表格转列表|文本|552
+game-24|24 点求解器|生活|553
+maze-gen|迷宫生成器|生活|554
+moving-average|移动平均计算|数学|555
+bcd-code|BCD 码转换|编码|556
+gray-code|格雷码与余三码|编码|557
+file-magic|文件头魔数识别|编码|558
+rot-variants|ROT 变体密码|安全|559
+hashcat-mask|hashcat 掩码生成|安全|560
+interval-overlap|时间段重叠检测|时间|561
+billable-hours|计费工时表|时间|562
+pareto-abc|帕累托 ABC 分析|数学|563
+control-chart|控制图上下限|数学|564
+char-histogram|字符频率直方图|文本|565
+text-locator|行列定位查询|文本|566
+shell-escape|Shell 命令转义|开发|567
+route-matcher|路由路径匹配|开发|568
+changelog-gen|CHANGELOG 生成|开发|569
+movie-end-time|电影散场时间|生活|570

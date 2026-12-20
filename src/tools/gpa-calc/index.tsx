@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Field, ResultBox, Segmented, TextBox } from '../../shared/components/Controls'
+import { ResultBox, Segmented, Field, TextBox } from '../../shared/components/Controls'
 
 type Scale = 'gpa4' | 'gpa5' | 'score'
 

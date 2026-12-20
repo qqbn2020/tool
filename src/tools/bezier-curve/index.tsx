@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Button, Field, Range, ResultBox, TextBox } from '../../shared/components/Controls'
-import { copyText } from '../../shared/lib/clipboard'
 import { useToast } from '../../shared/components/Toast'
+import { Field, TextBox, Range, Button, ResultBox } from '../../shared/components/Controls'
+import { copyText } from '../../shared/lib/clipboard'
 
 const parsePoints = (text: string) =>
   text

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Field, Input, ResultBox, Select } from '../../shared/components/Controls'
+import { Field, ResultBox, Select, Input } from '../../shared/components/Controls'
 
 export default function TsconfigGenTool() {
   const [target, setTarget] = useState('ES2022')

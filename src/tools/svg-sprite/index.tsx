@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Button, ResultBox, TextBox } from '../../shared/components/Controls'
-import { copyText } from '../../shared/lib/clipboard'
+import { ResultBox, TextBox, Button } from '../../shared/components/Controls'
 import { useToast } from '../../shared/components/Toast'
+import { copyText } from '../../shared/lib/clipboard'
 
 const SAMPLE_A = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>`
 const SAMPLE_B = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>`

@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Field, Input, ResultBox } from '../../shared/components/Controls'
 import { compile, fmt } from '../../shared/lib/expr'
+import { Field, Input, ResultBox } from '../../shared/components/Controls'
 
 const SAMPLES: Array<[string, string, string]> = [
   ['x^2', '2', '-3'],

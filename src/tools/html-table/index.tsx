@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Field, Input, ResultBox, Select, TextBox } from '../../shared/components/Controls'
+import { TextBox, Field, ResultBox, Select, Input } from '../../shared/components/Controls'
 
 const SAMPLE = `产品,价格,库存,状态
 机械键盘,399,12,在售

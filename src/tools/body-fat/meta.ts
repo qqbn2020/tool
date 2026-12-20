@@ -2,11 +2,11 @@ import type { ToolMeta } from '../../shared/types'
 
 export const meta: ToolMeta = {
   id: 'body-fat',
-  name: '体脂率计算',
+  name: '体脂率估算器',
   category: '生活',
-  description: '按美国海军围度公式估算体脂率，给出脂肪重量、瘦体重与目标体重',
-  keywords: ['体脂率', 'body fat', '围度', '健身', '瘦体重'],
+  description: '用腰围身高估算体脂率(美海军公式)。',
+  keywords: ["体脂率","腰围","估算","身材"],
   icon: 'heart',
-  color: '#db2777',
-  order: 346,
+  color: '#ec4899',
+  order: 659,
 }

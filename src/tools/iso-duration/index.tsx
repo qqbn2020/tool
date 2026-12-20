@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Field, Input, ResultBox } from '../../shared/components/Controls'
+import { Field, ResultBox, Input } from '../../shared/components/Controls'
 
 const YEAR = 365 * 86400
 const MONTH = 30 * 86400

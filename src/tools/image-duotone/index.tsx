@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
-import { Button, Field, Input, Range, ResultBox, Segmented } from '../../shared/components/Controls'
+import { Button, Field, Range, ResultBox, Segmented, Input } from '../../shared/components/Controls'
 import { useToast } from '../../shared/components/Toast'
 
 const hexToRgb = (hex: string): [number, number, number] => {

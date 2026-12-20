@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button, Field, Range, Select } from '../../shared/components/Controls'
-import { useToast } from '../../shared/components/Toast'
 import { copyText } from '../../shared/lib/clipboard'
 import styles from './ascii-art.module.css'
+import { useToast } from '../../shared/components/Toast'
 
 interface Source {
   name: string

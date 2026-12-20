@@ -12,6 +12,8 @@ import {
   faTableCells, faCalculator, faFileLines, faQuoteLeft, faListUl,
   faBuildingColumns, faRulerCombined, faCompress, faSitemap, faCodeCompare,
   faCalendarDays, faCoins, faFilter, faLayerGroup,
+  faMusic, faVideo, faMicrophone, faPlay, faWaveSquare,
+  faShuffle, faArrowsLeftRight, faCube, faChartLine, faDice, faWandSparkles,
   type IconDefinition,
 } from '@fortawesome/free-solid-svg-icons'
 
@@ -90,6 +92,18 @@ const registry: Record<string, IconDefinition> = {
   coins: faCoins,
   filter: faFilter,
   layers: faLayerGroup,
+  music: faMusic,
+  video: faVideo,
+  mic: faMicrophone,
+  play: faPlay,
+  wave: faWaveSquare,
+  hash: faHashtag,
+  shuffle: faShuffle,
+  swap: faArrowsLeftRight,
+  cube: faCube,
+  line: faChartLine,
+  dice: faDice,
+  sparkle: faWandSparkles,
 }
 
 /** 按名称取图标，未注册时回退到扳手，避免渲染报错 */
@@ -104,6 +118,7 @@ export const categoryIcons: Record<string, string> = {
   编码: 'code',
   开发: 'terminal',
   图片: 'image',
+  音视频: 'music',
   时间: 'clock',
   生活: 'heart',
   安全: 'shield',
@@ -116,6 +131,7 @@ export const categoryColors: Record<string, string> = {
   编码: '#8b5cf6',
   开发: '#06b6d4',
   图片: '#f43f5e',
+  音视频: '#8b5cf6',
   时间: '#f59e0b',
   生活: '#ec4899',
   安全: '#10b981',

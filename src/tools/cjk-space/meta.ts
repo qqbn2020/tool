@@ -2,11 +2,11 @@ import type { ToolMeta } from '../../shared/types'
 
 export const meta: ToolMeta = {
   id: 'cjk-space',
-  name: '中英混排加空格',
+  name: '中英混排优化器',
   category: '文本',
-  description: '在中英文、中文与数字之间自动补空格，同时可去掉中文之间多余的空格',
-  keywords: ['加空格', '中英文', '混排', '排版', '盘古之白', 'pangu'],
+  description: '在中英文之间自动加空格。',
+  keywords: ["中英混排","空格","排版","优化"],
   icon: 'font',
-  color: '#0891b2',
-  order: 49,
+  color: '#0ea5e9',
+  order: 708,
 }

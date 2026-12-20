@@ -2,18 +2,18 @@
 
 基于 **React + TypeScript + Vite** 的纯前端在线工具站，部署在 GitHub Pages。所有工具在浏览器本地运行，数据不上传服务器。
 
-## 内置工具（283 个）
+## 内置工具（307 个）
 
 | 分类 | 工具 |
 |------|------|
-| 文本（27） | 文本统计、文本大小写转换、CSV ↔ JSON、占位文本生成、文本行处理（去重/排序/前后缀）、Markdown 排版预览、全角 / 半角转换、中文数字转换、文本模板填充、中英混排加空格、罗马数字转换、词频统计、文本摘要、Markdown 目录生成、NATO 音标字母、数字格式化、URL 别名生成（slug）、数字转英文单词、文本倒序、按宽度折行、阅读与演讲时长、HTML 转纯文本、文本朗读 TTS、平台字数校验、逐词文本对比、文本相似度、批量文件重命名 |
+| 文本（28） | 文本统计、文本大小写转换、CSV ↔ JSON、占位文本生成、文本行处理（去重/排序/前后缀）、Markdown 排版预览、全角 / 半角转换、中文数字转换、文本模板填充、中英混排加空格、罗马数字转换、词频统计、文本摘要、Markdown 目录生成、NATO 音标字母、数字格式化、URL 别名生成（slug）、数字转英文单词、文本倒序、按宽度折行、阅读与演讲时长、HTML 转纯文本、文本朗读 TTS、平台字数校验、逐词文本对比、文本相似度、批量文件重命名、CSV 按主键对比 |
 | 数学（41） | 科学计算器、分数计算器、最大公约数与最小公倍数、质数工具、模运算计算器、排列组合与阶乘、统计基础计算器、矩阵计算器、函数绘图、几何计算器、复数计算器、概率分布计算器、三角形求解器、向量计算器、三角函数表、数列生成器、求和与连乘、随机数与抽样、对数与指数、方程求解、箱线图与描述统计、相关性矩阵、置信区间与样本量、A/B 实验计算、贝叶斯计算器、数学符号速查、极坐标与参数方程绘图、行列式与逆矩阵、分数与小数互转、组合数学进阶、质因数分解、大整数计算器、矩阵特征值、对数坐标绘图、数列识别、t 检验、位运算计算器、布尔真值表、百分比计算器、二进制小数转换、百分位与分位数 |
-| 编码（25） | Base64 编解码、URL 编解码、图片转 Base64、HTML 实体编解码、Unicode 转义/还原、图片压缩、GBK / UTF-8 编码转换、Base32 / Base58 / Base85、ASCII 码表、文本 gzip 压缩、盲文转换、汉明码、Punycode 域名转换、Base45 编解码、条码校验位、UTF-7 编解码、Base91 编解码、十六进制查看器、Base62 编解码、Emoji 码点拆解、Unicode 归一化、ISBN / ISSN 校验、Crockford Base32、Base58Check 校验、Bech32 地址解析 |
-| 开发（106） | JSON 格式化、正则测试、UUID 生成、颜色格式转换、文本对比、JSON 转 TypeScript、SQL 格式化、URL 解析、进制转换、JSON 转实体类（PHP/Java/Go）、CSS 单位换算、Mock 数据生成、HTML/CSS/JS 压缩美化、JSON Schema 生成与校验、curl 转代码、IP / 子网计算、JSON 结构对比、正则批量提取、CSS 渐变生成器、HTTP 状态码速查、MIME 类型速查、颜色对比度检查、颜色调配生成器、CSS 背景图案、占位图生成器、JSON 路径查询、.gitignore 生成器、UA 解析、正则速查表、校验和与 CRC、颜色名速查、CSS 变量生成、Flex 与 Grid 速查、HTTP 头速查、存储与带宽换算、色盲模拟、IEEE 754 浮点拆解、HTML 转 Markdown、SVG 路径工具、暗色主题生成器、时间格式速查、XML 格式化与校验、CSV 转 SQL、clamp 流体字号、IPv6 地址解析、ULID 生成与解析、IPv4 格式转换、chmod 权限计算、语义化版本比较、.env 解析、INI / Properties 转 JSON、JSON ↔ YAML、JSON 键排序、颜色插值与渐变、NanoID 生成、UUID v7 生成与解析、JSON 扁平化与还原、转义工具集、URL 查询参数构造、宽高比计算、IP 段合并与展开、CSV 转 Markdown / HTML 表格、配色方案生成、值列表转 SQL、JSON 深度合并、常用端口速查、Git 命令速查、CSS 阴影生成器、CSS 圆角生成器、JWT 生成与签名、OAuth PKCE 生成器、SVG 压缩、HTML 无障碍检查、Nginx 配置生成、README 徽章生成、UUID v5（命名空间）、屏幕与视口信息、键盘键码对照、社交卡片 Meta 生成、SVG 雪碧图合并、JSON 转 .env、提交信息生成器、CSS 滤镜生成器、缓动曲线编辑器、Excel 列号互转、URL 清理与规范化、UTM 推广链接生成、Dockerfile 生成、CSS Grid 生成器、CSV 排序筛选、SVG 转 Data URI、CSS 三角形生成、htaccess 配置生成、Cron 转 systemd Timer、CSS 关键帧生成、字体栈生成、环形进度 SVG、web.config 生成、clip-path 多边形生成、HTTP 缓存头生成、CSS 选择器权重计算、色温与 RGB 换算、SVG 波浪分隔线、docker-compose 生成、sitemap 与 robots 生成、Git 分支命名生成 |
-| 图片（6） | 图片缩放 / 旋转、图片加水印、图片转字符画、网站图标（favicon）生成器、图片取色 / 主色提取、图片 EXIF 读取 |
-| 时间（17） | 时间戳转换、Cron 表达式解析、日期计算器、时区转换、年龄与生日计算、工作日与周数、时长换算、倒计时与纪念日、时间戳批量转换、ISO 周数与月历、跨时区会议时段、字幕时间轴偏移、番茄钟计时、时钟夹角计算、月相计算、BPM 与延迟换算、二进制时钟 |
-| 生活（27） | 房贷 / 贷款计算、单位换算、人民币金额大写、复利 / 收益计算、健康指标计算、星座与生肖、IRR 与回收期、纸张尺寸换算、工资个税计算、账单分账与小费、心率区间计算、基础代谢与每日消耗、电器耗电与电费、涂料用量计算、鞋码换算、烘焙计量换算、随机分组抽签、油耗与油费计算、轮胎规格换算、像素与打印尺寸、音名与频率换算、骰子概率模拟、每日饮水量、睡眠周期计算、GPA 计算、小数与分数英寸换算、呼吸训练引导 |
-| 安全（34） | 随机密码生成器、AES 加解密、哈希计算（MD5/SHA 系列）、RSA 签名验签、JWT 解析、文件加密保险箱、文本脱敏、身份证 / 银行卡校验、凯撒密码、维吉尼亚密码、摩斯电码转换、零宽字符隐写、TOTP 动态验证码、字母频率分析、培根密码、栅栏密码、密码强度评估、仿射密码、普莱费尔密码、XOR 加解密、ROT 位移密码、埃特巴什密码、恩尼格玛机、波利比奥斯方阵、列置换密码、Hill 密码、HMAC 签名、文件哈希校验、密钥泄漏扫描、IBAN 校验与解析、SWIFT BIC 解析、CSP 策略生成、Tap Code 敲击码、哈希类型识别 |
+| 编码（26） | Base64 编解码、URL 编解码、图片转 Base64、HTML 实体编解码、Unicode 转义/还原、图片压缩、GBK / UTF-8 编码转换、Base32 / Base58 / Base85、ASCII 码表、文本 gzip 压缩、盲文转换、汉明码、Punycode 域名转换、Base45 编解码、条码校验位、UTF-7 编解码、Base91 编解码、十六进制查看器、Base62 编解码、Emoji 码点拆解、Unicode 归一化、ISBN / ISSN 校验、Crockford Base32、Base58Check 校验、Bech32 地址解析、字符编码详情 |
+| 开发（119） | JSON 格式化、正则测试、UUID 生成、颜色格式转换、文本对比、JSON 转 TypeScript、SQL 格式化、URL 解析、进制转换、JSON 转实体类（PHP/Java/Go）、CSS 单位换算、Mock 数据生成、HTML/CSS/JS 压缩美化、JSON Schema 生成与校验、curl 转代码、IP / 子网计算、JSON 结构对比、正则批量提取、CSS 渐变生成器、HTTP 状态码速查、MIME 类型速查、颜色对比度检查、颜色调配生成器、CSS 背景图案、占位图生成器、JSON 路径查询、.gitignore 生成器、UA 解析、正则速查表、校验和与 CRC、颜色名速查、CSS 变量生成、Flex 与 Grid 速查、HTTP 头速查、存储与带宽换算、色盲模拟、IEEE 754 浮点拆解、HTML 转 Markdown、SVG 路径工具、暗色主题生成器、时间格式速查、XML 格式化与校验、CSV 转 SQL、clamp 流体字号、IPv6 地址解析、ULID 生成与解析、IPv4 格式转换、chmod 权限计算、语义化版本比较、.env 解析、INI / Properties 转 JSON、JSON ↔ YAML、JSON 键排序、颜色插值与渐变、NanoID 生成、UUID v7 生成与解析、JSON 扁平化与还原、转义工具集、URL 查询参数构造、宽高比计算、IP 段合并与展开、CSV 转 Markdown / HTML 表格、配色方案生成、值列表转 SQL、JSON 深度合并、常用端口速查、Git 命令速查、CSS 阴影生成器、CSS 圆角生成器、JWT 生成与签名、OAuth PKCE 生成器、SVG 压缩、HTML 无障碍检查、Nginx 配置生成、README 徽章生成、UUID v5（命名空间）、屏幕与视口信息、键盘键码对照、社交卡片 Meta 生成、SVG 雪碧图合并、JSON 转 .env、提交信息生成器、CSS 滤镜生成器、缓动曲线编辑器、Excel 列号互转、URL 清理与规范化、UTM 推广链接生成、Dockerfile 生成、CSS Grid 生成器、CSV 排序筛选、SVG 转 Data URI、CSS 三角形生成、htaccess 配置生成、Cron 转 systemd Timer、CSS 关键帧生成、字体栈生成、环形进度 SVG、web.config 生成、clip-path 多边形生成、HTTP 缓存头生成、CSS 选择器权重计算、色温与 RGB 换算、SVG 波浪分隔线、docker-compose 生成、sitemap 与 robots 生成、Git 分支命名生成、cursor 光标速查、HTML 邮件模板生成、US 键盘按键对照、Kubernetes 清单生成、Nginx 日志格式生成、开源许可证生成、Prettier 配置生成、Tailwind 间距对照、.editorconfig 生成、tsconfig.json 生成、CSS 过渡生成器、中英文字体配对、HTML 表格生成 |
+| 图片（8） | 图片缩放 / 旋转、图片加水印、图片转字符画、网站图标（favicon）生成器、图片取色 / 主色提取、图片 EXIF 读取、图片网格拼图、图片格式转换 |
+| 时间（18） | 时间戳转换、Cron 表达式解析、日期计算器、时区转换、年龄与生日计算、工作日与周数、时长换算、倒计时与纪念日、时间戳批量转换、ISO 周数与月历、跨时区会议时段、字幕时间轴偏移、番茄钟计时、时钟夹角计算、月相计算、BPM 与延迟换算、二进制时钟、时区缩写速查 |
+| 生活（32） | 房贷 / 贷款计算、单位换算、人民币金额大写、复利 / 收益计算、健康指标计算、星座与生肖、IRR 与回收期、纸张尺寸换算、工资个税计算、账单分账与小费、心率区间计算、基础代谢与每日消耗、电器耗电与电费、涂料用量计算、鞋码换算、烘焙计量换算、随机分组抽签、油耗与油费计算、轮胎规格换算、像素与打印尺寸、音名与频率换算、骰子概率模拟、每日饮水量、睡眠周期计算、GPA 计算、小数与分数英寸换算、呼吸训练引导、运动消耗热量计算、数独生成与求解、跑步配速计算、瓷砖用量计算、预产期与孕周计算 |
+| 安全（35） | 随机密码生成器、AES 加解密、哈希计算（MD5/SHA 系列）、RSA 签名验签、JWT 解析、文件加密保险箱、文本脱敏、身份证 / 银行卡校验、凯撒密码、维吉尼亚密码、摩斯电码转换、零宽字符隐写、TOTP 动态验证码、字母频率分析、培根密码、栅栏密码、密码强度评估、仿射密码、普莱费尔密码、XOR 加解密、ROT 位移密码、埃特巴什密码、恩尼格玛机、波利比奥斯方阵、列置换密码、Hill 密码、HMAC 签名、文件哈希校验、密钥泄漏扫描、IBAN 校验与解析、SWIFT BIC 解析、CSP 策略生成、Tap Code 敲击码、哈希类型识别、摩斯电码发声 |
 
 > 加解密与哈希均在本地完成。文本 AES 采用 AES-256-GCM，口令经 PBKDF2（10 万次）派生密钥。
 > RSA 支持 PSS 与 PKCS#1 v1.5，密钥以 PEM 格式导入导出，私钥签名/公钥验签。
@@ -202,6 +202,30 @@
 > 哈希类型识别按长度、字符集、前缀（`$2y$`、`$argon2`、`$6$`、`eyJ`）匹配 14 条规则，识别 MD5 / NTLM / SHA 系列 / bcrypt / Argon2 / scrypt / JWT 等，并给出位宽与字符熵。
 > 呼吸训练引导内置 4-7-8、方块 4-4-4-4、深呼 5-5 三套节奏，圆形随相位缩放、显示当前相位倒计时与进度条，可设分钟数与重置。
 > Git 分支命名生成按 `type/TICKET-slug` 规则拼装，校验非法字符、长度、中文与 `.lock` 结尾，输出 `git switch -c` 与 push 命令；标题含中文会保留并提示改用英文 slug。
+> cursor 光标速查把 36 个 `cursor` 取值按通用 / 状态 / 拖拽 / 文本 / 精确 / 缩放六组列出真机预览，点格子即复制 `cursor: x;`，配筛选框与「浏览器不保证渲染」提醒。
+> HTML 邮件模板生成输出 table 布局 + 全内联样式的通知邮件，可设品牌名、标题、逐段正文、按钮文案与链接、主色、宽度、卡片或极简版式、页脚，同时给出纯文本版、iframe 预览与邮件客户端避坑清单。
+> US 键盘按键对照把文本逐字符映射成美式 QWERTY 键位与是否需 Shift，给出按键顺序表、全键位 base / Shift 四行图与各国布局易错键提示。
+> 时区缩写速查覆盖 28 个常用时区，用 `Intl.DateTimeFormat.formatToParts` 反推 UTC 偏移并每秒刷新，标注是否在夏令时、同名缩写歧义（CST / IST / BST）。
+> CSV 按主键对比接收两份 CSV 与主键列，输出新增 / 删除 / 逐字段修改 / 无变化四类差异，自带支持引号内换行与 `""` 转义的解析器，不依赖三方库。
+> Kubernetes 清单生成产出 Deployment（滚动更新 maxSurge 1 / maxUnavailable 0、resources、env、readiness + liveness 探针）、Service（ClusterIP / NodePort / LoadBalancer）与可选 Ingress + TLS，附 kubectl 应用命令。
+> Nginx 日志格式生成给出 combined / perf / json 三种 `log_format` 预设、日志行字段拆解表、变量速查与 awk 统计分析命令。
+> 运动消耗热量计算内置 17 项运动 MET 表，按 `kcal = MET × 3.5 × 体重 ÷ 200 × 分钟` 计算，折算米饭碗数与「消耗目标热量需多久」，并给出静坐基线。
+> 摩斯电码发声把文字转成电码并用 Web Audio 播放，点 1 / 划 3 / 符号内 1 / 符号间 3 / 词间 7 单位，WPM、频率、音量可调，两端加 5ms 渐变防爆音，播放结束关闭 AudioContext。
+> 开源许可证生成内嵌 MIT / BSD-2 / BSD-3 / ISC / 0BSD / Unlicense 全文并注入年份与版权人，附 `package.json` 字段、适用场景与常见许可速览；Apache / GPL 因正文过长只给指引不内嵌。
+> Prettier 配置生成按 semi / quote / printWidth / tabWidth / useTabs / trailingComma / bracketSpacing / arrowParens / endOfLine 等选项输出 `.prettierrc` 与 `.prettierignore`，附命令与踩坑清单。
+> Tailwind 间距对照打通 px ↔ rem ↔ Tailwind 间距类（0…96 共 35 档 0.25rem 步进），支持任意值 `[24px]`、p / m / gap / space-x / w / h 类名与 CSS 等价写法。
+> 数独生成与求解用回溯生成完整解后逐格挖洞，并用「解的个数 ≤ 2」判定保证唯一解（提示数 32–50 可选），求解时最少候选数优先，实时标红行列宫冲突。
+> 图片网格拼图最多 24 张图按 2–6 列拼网格，等比 cover 裁切、单格比例 1:1 / 4:3 / 16:9 / 3:4 / 9:16、间距、圆角、底色与输出宽度均可调，canvas 导出 PNG 并释放 objectURL。
+> `.editorconfig` 生成覆盖 charset / 行尾 / 缩进 / 末尾空行 / 去行尾空格 / 最大行长，并追加 Markdown（保留行尾空格）、Makefile（Tab）、Windows 脚本（CRLF）等分区规则。
+> tsconfig.json 生成按 target / module / moduleResolution / jsx / rootDir / outDir / strict / DOM lib / paths 等选项拼装配置，自动去掉尾逗号，附编译命令与取舍说明。
+> CSS 过渡生成器提供 8 个属性 × 8 条缓动（含自定义 cubic-bezier 的 snap / smooth / spring）与时长、延迟，悬停实时预览并同时输出 `transition` 声明、完整 `.card:hover` 示例与性能提醒。
+> 中英文字体配对给出 6 套中英混排方案（系统默认、Inter + 思源黑体、Charter + 思源宋体、Playfair + 宋体、Geist + 苹方、等宽栈），真实渲染预览 + `font-family` 栈 + 混排要点。
+> 跑步配速计算支持「时间求配速」与「配速求时间」双向换算，内置 5K / 10K / 半马 21.0975 / 全马 42.195 预设，输出 `5'00"/km`、km/h 与分段配速表。
+> 瓷砖用量计算按房间尺寸、砖规格、损耗率、每箱片数与单价给出面积、理论片数、整砖排列行 × 列、含损耗片数与箱数、总价，并提示切砖与备用建议。
+> 预产期与孕周计算按内格勒法则 `LMP + 280 + (周期 − 28)` 给出预产期、当前孕周 / 天、距预产期天数、受孕日估算、早 / 中孕结束与 37 周足月，并列出 9 个产检节点完成状态。
+> 图片格式转换支持 PNG / JPEG / WebP 互转，可调质量、限制最大长边，JPEG 转出前铺白底避免透明变黑，展示前后体积、压缩率与下载按钮，附格式选择表。
+> 字符编码详情逐字符给出码点、UTF-8 字节、UTF-16 单元、HTML 实体与 JS 转义、是否在 BMP 内，汇总字符数、字节数、不可见字符与非 BMP 计数，并生成纯文本报表。
+> HTML 表格生成把 CSV 或 Tab 分隔文本转成全内联样式的表格 HTML，表头 th、斑马纹、强调色、边框色、对齐、圆角、宽度与紧凑模式可调，单元格内容自动转义，行不齐自动补空。
 
 ## 界面与交互
 
@@ -295,7 +319,7 @@ export const meta: ToolMeta = {
   keywords: ['md5', '哈希', 'hash'],
   icon: 'hashtag',              // 见 shared/lib/icons.ts 的图标名
   color: '#0ea5e9',             // 卡片与工具页主题色
-  order: 284,                   // 排序序号
+  order: 308,                   // 排序序号
 }
 ```
 

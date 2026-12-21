@@ -2,6 +2,8 @@ import { useRef, useState } from 'react'
 import ToolLayout from '../components/ToolLayout'
 import Panel from '../components/Panel'
 import { Button, Field, Range, Select, Input } from '../components/Controls'
+import FilePicker from '../components/FilePicker'
+import { formatFileSize } from '../lib/file-size'
 import { useToast } from '../components/Toast'
 
 export interface FxControl {
@@ -85,7 +87,7 @@ export default function VideoFxTool({ description, controls = [], args, inputExt
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
-      a.download = fileName + '-' + outExt + '.' + outExt
+      a.download = fileName.replace(/\.[^.]+$/, '') + '-' + outExt + '.' + outExt
       a.click()
       setTimeout(() => URL.revokeObjectURL(url), 1000)
       await ff.deleteFile(inName).catch(() => {})
@@ -104,14 +106,23 @@ export default function VideoFxTool({ description, controls = [], args, inputExt
   return (
     <ToolLayout description={description}>
       <Panel title="选择视频">
-        <div className="row" style={{ gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-          <input type="file" accept="video/*" onChange={(e) => {
-            const f = e.target.files?.[0]
-            if (f) { fileRef.current = f; setFileName(f.name.replace(/\.[^.]+$/, '')); setDone(false) }
-          }} />
-          {fileRef.current && <span className="faint">已选择：{fileRef.current.name}</span>}
-        </div>
-        <p className="faint" style={{ marginTop: 8, lineHeight: 1.7 }}>
+        <FilePicker
+          accept="video/*"
+          iconName="video"
+          label="选择视频"
+          hint="支持 MP4 / WebM / MOV 等视频，也可直接把文件拖进来"
+          fileName={fileRef.current?.name}
+          fileMeta={fileRef.current ? formatFileSize(fileRef.current.size) : undefined}
+          busy={busy}
+          onFiles={(files) => {
+            const f = files[0]
+            if (!f) return
+            fileRef.current = f
+            setFileName(f.name)
+            setDone(false)
+          }}
+        />
+        <p className="faint" style={{ marginTop: 12, lineHeight: 1.7 }}>
           本工具在浏览器本地调用 ffmpeg 处理视频，文件不会上传到服务器。首次使用需联网下载视频引擎（约 30MB），后续会缓存。
         </p>
       </Panel>

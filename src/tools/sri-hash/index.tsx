@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button, Field, Input, ResultBox, Select, TextBox } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
 import { copyText } from '../../shared/lib/clipboard'
 import { useToast } from '../../shared/components/Toast'
 
@@ -83,24 +84,15 @@ export default function SriHashTool() {
       </Panel>
 
       <Panel title="从文件计算" action={busy ? <span className="chip">计算中…</span> : undefined}>
-        <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
-          <label
-            className="chip"
-            style={{ cursor: 'pointer', padding: '7px 14px', background: 'var(--accent)', color: '#fff', border: 'none' }}
-          >
-            选择脚本或样式文件
-            <input
-              type="file"
-              accept=".js,.mjs,.css,.woff2,.woff"
-              onChange={event => {
-                void pickFile(event.target.files?.[0])
-                event.target.value = ''
-              }}
-              style={{ display: 'none' }}
-            />
-          </label>
-          {fileName && <span className="chip">{fileName}</span>}
-        </div>
+        <FilePicker
+          compact
+          accept=".js,.mjs,.css,.woff2,.woff"
+          iconName="file"
+          label="选择脚本或样式文件"
+          fileName={fileName}
+          busy={busy}
+          onFiles={(files) => { void pickFile(files[0]) }}
+        />
         {error && <div style={{ color: 'var(--danger)', fontSize: 13, marginTop: 8 }}>{error}</div>}
         {fileIntegrity && (
           <>

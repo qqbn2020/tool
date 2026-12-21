@@ -3,6 +3,7 @@ import ToolLayout from '../components/ToolLayout'
 import Panel from '../components/Panel'
 import { useToast } from '../components/Toast'
 import { Button, Field, Range, Select, Input } from '../components/Controls'
+import FilePicker from '../components/FilePicker'
 
 export interface FxControl {
   key: string
@@ -102,11 +103,17 @@ export default function AudioFxTool({ description, controls = [], process, notes
   return (
     <ToolLayout description={description}>
       <Panel title="选择音频">
-        <div className="row" style={{ gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-          <input type="file" accept="audio/*" onChange={(e) => { void onFile(e.target.files?.[0]) }} />
-          {result && <span className="faint">已载入：{fileName}（{result.duration.toFixed(1)}s / {result.sampleRate}Hz / {result.numberOfChannels}声道）</span>}
-        </div>
-        {err && <p className="faint" style={{ color: '#ef4444', marginTop: 8 }}>{err}</p>}
+        <FilePicker
+          accept="audio/*"
+          iconName="music"
+          label="选择音频"
+          hint="支持 MP3 / WAV / OGG 等音频，也可直接把文件拖进来"
+          fileName={result ? fileName : undefined}
+          fileMeta={result ? `${result.duration.toFixed(1)}s · ${result.sampleRate}Hz · ${result.numberOfChannels} 声道` : undefined}
+          busy={busy}
+          onFiles={(files) => { void onFile(files[0]) }}
+        />
+        {err && <p className="faint" style={{ color: 'var(--danger)', marginTop: 10 }}>{err}</p>}
       </Panel>
 
       {controls.length > 0 && (

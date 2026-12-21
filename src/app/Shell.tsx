@@ -149,12 +149,12 @@ export default function Shell() {
               <FontAwesomeIcon icon={icon('bolt')} />
               ToolHub
             </span>
-            <span className={styles.footerText}>纯前端在线工具箱 · 所有计算在浏览器本地完成</span>
+            <span className={styles.footerText}>浏览器工具箱 · 本地优先，按需联网</span>
           </div>
           <div className={styles.footerRight}>
             <span className={styles.footerBadge}>
               <FontAwesomeIcon icon={icon('shield')} />
-              数据不上传
+              隐私透明
             </span>
             <span className={styles.footerText}>{tools.length} 个工具</span>
           </div>

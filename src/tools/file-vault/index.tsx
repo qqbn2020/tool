@@ -1,9 +1,9 @@
-import { useRef, useState } from 'react'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { icon } from '../../shared/lib/icons'
+import { useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
+import { formatFileSize } from '../../shared/lib/file-size'
 import { useToast } from '../../shared/components/Toast'
 import { decryptFile, downloadBlob, encryptFile, ENCRYPTION_ITERATIONS } from '../../shared/lib/file-crypto'
 import styles from './vault.module.css'
@@ -21,8 +21,6 @@ export default function FileVaultTool() {
   const [encOutput, setEncOutput] = useState<{ blob: Blob; name: string } | null>(null)
   const [decOutput, setDecOutput] = useState<{ blob: Blob; name: string } | null>(null)
   const [busy, setBusy] = useState(false)
-  const encRef = useRef<HTMLInputElement>(null)
-  const decRef = useRef<HTMLInputElement>(null)
   const toast = useToast()
 
   const doEncrypt = async () => {
@@ -81,30 +79,18 @@ export default function FileVaultTool() {
 
       <div className={styles.grid}>
         <Panel title="加密文件">
-          <input
-            ref={encRef}
-            type="file"
-            hidden
-            onChange={(e) => {
-              setEncFile(e.target.files?.[0] ?? null)
+          <FilePicker
+            iconName="lock"
+            label="选择要加密的文件"
+            hint="支持任意文件类型，也可直接拖入"
+            fileName={encFile?.name}
+            fileMeta={encFile ? formatFileSize(encFile.size) : undefined}
+            busy={busy}
+            onFiles={(files) => {
+              setEncFile(files[0] ?? null)
               setEncOutput(null)
-              e.target.value = ''
             }}
           />
-          <div className={styles.drop} onClick={() => encRef.current?.click()}>
-            {encFile ? (
-              <div className={styles.fileInfo}>
-                <div className={styles.fileName}>{encFile.name}</div>
-                <div className="muted">{humanSize(encFile.size)} · 点击更换</div>
-              </div>
-            ) : (
-              <div className={styles.hint}>
-                <div className={styles.icon}><FontAwesomeIcon icon={icon('upload')} /></div>
-                <p>点击选择要加密的文件</p>
-                <p className="muted">支持任意文件类型</p>
-              </div>
-            )}
-          </div>
           <Button onClick={doEncrypt} disabled={busy || !encFile || !password} style={{ marginTop: 12, width: '100%' }}>
             {busy ? '处理中…' : '加密并生成容器'}
           </Button>
@@ -126,31 +112,19 @@ export default function FileVaultTool() {
         </Panel>
 
         <Panel title="解密文件">
-          <input
-            ref={decRef}
-            type="file"
-            hidden
+          <FilePicker
             accept=".enc,application/octet-stream"
-            onChange={(e) => {
-              setDecFile(e.target.files?.[0] ?? null)
+            iconName="folder"
+            label="选择 .enc 加密容器"
+            hint="口令错误或文件被篡改会拒绝解密"
+            fileName={decFile?.name}
+            fileMeta={decFile ? formatFileSize(decFile.size) : undefined}
+            busy={busy}
+            onFiles={(files) => {
+              setDecFile(files[0] ?? null)
               setDecOutput(null)
-              e.target.value = ''
             }}
           />
-          <div className={styles.drop} onClick={() => decRef.current?.click()}>
-            {decFile ? (
-              <div className={styles.fileInfo}>
-                <div className={styles.fileName}>{decFile.name}</div>
-                <div className="muted">{humanSize(decFile.size)} · 点击更换</div>
-              </div>
-            ) : (
-              <div className={styles.hint}>
-                <div className={styles.icon}><FontAwesomeIcon icon={icon('folder')} /></div>
-                <p>点击选择 .enc 加密容器</p>
-                <p className="muted">口令错误或篡改会拒绝解密</p>
-              </div>
-            )}
-          </div>
           <Button onClick={doDecrypt} disabled={busy || !decFile || !password} style={{ marginTop: 12, width: '100%' }}>
             {busy ? '处理中…' : '解密文件'}
           </Button>

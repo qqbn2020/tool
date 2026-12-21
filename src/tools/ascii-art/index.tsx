@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button, Field, Range, Select } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
 import { copyText } from '../../shared/lib/clipboard'
 import styles from './ascii-art.module.css'
 import { useToast } from '../../shared/components/Toast'
@@ -27,7 +28,6 @@ export default function AsciiArtTool() {
   const [rampKey, setRampKey] = useState('standard')
   const [invert, setInvert] = useState(false)
   const [error, setError] = useState('')
-  const inputRef = useRef<HTMLInputElement>(null)
   const toast = useToast()
 
   useEffect(() => {
@@ -104,29 +104,14 @@ export default function AsciiArtTool() {
       description="把照片按亮度映射成字符，宽度越大越细腻；适合做终端问候、README 插图或纯文本头像"
     >
       <Panel title="选择图片">
-        <div
-          className={styles.dropzone}
-          onClick={() => inputRef.current?.click()}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' || event.key === ' ') inputRef.current?.click()
-          }}
-        >
-          <span className={styles.dropIcon}>＋</span>
-          <span className={styles.dropText}>点击选择图片</span>
-          <span className={styles.dropHint}>建议先用主体清晰、背景简单的图片</span>
-        </div>
-        <input
-          ref={inputRef}
-          type="file"
+        <FilePicker
           accept="image/*"
-          hidden
-          onChange={(event) => {
-            const file = event.target.files?.[0]
-            if (file) handleFile(file)
-            event.target.value = ''
-          }}
+          iconName="image"
+          label="选择图片"
+          hint="建议先用主体清晰、背景简单的图片，也可直接拖入"
+          fileName={source?.name}
+          fileMeta={source ? `${source.width} × ${source.height}` : undefined}
+          onFiles={(files) => handleFile(files[0])}
         />
         {error && <div className={styles.error}>{error}</div>}
       </Panel>

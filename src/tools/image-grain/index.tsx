@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button, Field, Range, ResultBox, Segmented } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
 import { useToast } from '../../shared/components/Toast'
 
 export default function ImageGrainTool() {
@@ -100,23 +101,15 @@ export default function ImageGrainTool() {
       description="给照片叠一层可控的噪点，做出胶片、老照片或手冲风格。颗粒用固定种子生成，同一组参数每次结果相同，方便反复对比。"
     >
       <Panel title="选择图片">
-        <label
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 8,
-            padding: '10px 16px',
-            borderRadius: 'var(--radius-sm)',
-            border: '1px solid var(--border)',
-            background: 'var(--surface-2)',
-            cursor: 'pointer',
-          }}
-        >
-          <input type="file" accept="image/*" onChange={event => onFile(event.target.files?.[0])} style={{ display: 'none' }} />
-          选择图片
-        </label>
+        <FilePicker
+          accept="image/*"
+          iconName="image"
+          label="选择图片"
+          hint="支持 JPG / PNG / WebP / GIF，也可直接把图片拖进来"
+          fileName={src ? name : undefined}
+          onFiles={(files) => onFile(files[0])}
+        />
         {info && <div className="faint" style={{ marginTop: 10 }}>{info}</div>}
-        {!src && <div className="faint" style={{ marginTop: 10 }}>尚未选择图片</div>}
       </Panel>
 
       <Panel title="颗粒">

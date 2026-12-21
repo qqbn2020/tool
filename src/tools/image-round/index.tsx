@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button, Field, Input, Range, Segmented } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
 import { useToast } from '../../shared/components/Toast'
 
 const roundedRect = (ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, radius: number) => {
@@ -114,18 +115,15 @@ export default function ImageRoundTool() {
   return (
     <ToolLayout description="给图片加圆角或裁成圆形，可选描边与透明边距，导出带 alpha 的 PNG；适合做头像、图标与卡片配图。">
       <Panel title="图片">
-        <div className="row" style={{ gap: 12, flexWrap: 'wrap' }}>
-          <label className="chip" style={{ cursor: 'pointer' }}>
-            选择图片
-            <input
-              type="file"
-              accept="image/*"
-              onChange={event => onFile(event.target.files?.[0])}
-              style={{ display: 'none' }}
-            />
-          </label>
-          <span className="faint">{source ? `${fileName} · ${source.naturalWidth}×${source.naturalHeight}` : '尚未选择图片'}</span>
-        </div>
+        <FilePicker
+          accept="image/*"
+          iconName="image"
+          label="选择图片"
+          hint="支持 JPG / PNG / WebP / GIF，也可直接把图片拖进来"
+          fileName={source ? fileName : undefined}
+          fileMeta={source ? `${source.naturalWidth} × ${source.naturalHeight}` : undefined}
+          onFiles={(files) => onFile(files[0])}
+        />
       </Panel>
 
       <Panel title="样式">

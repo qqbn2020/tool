@@ -74,7 +74,7 @@ export default function HomePage() {
           <div className={styles.heroInner}>
             <span className={styles.heroBadge}>
               <FontAwesomeIcon icon={icon('shield')} />
-              纯本地运行 · 数据不上传
+              本地优先 · 联网工具会标注
             </span>
             <h1 className={styles.title}>
               {tools.length} 个顺手的小工具

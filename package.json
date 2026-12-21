@@ -15,9 +15,21 @@
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",
+    "@mlc-ai/web-llm": "^0.2.79",
+    "docx": "^9.18.0",
+    "exceljs": "^4.4.0",
+    "fflate": "^0.8.4",
+    "jsqr": "^1.4.0",
+    "jszip": "^3.10.2",
+    "onnxruntime-web": "^1.31.1",
+    "opencc-js": "^1.4.2",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "pinyin-pro": "^3.29.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.8"
+    "react-router-dom": "^7.18.8",
+    "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

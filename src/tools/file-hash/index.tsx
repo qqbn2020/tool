@@ -1,7 +1,9 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button, Input } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
+import { formatFileSize } from '../../shared/lib/file-size'
 import { copyText } from '../../shared/lib/clipboard'
 import { useToast } from '../../shared/components/Toast'
 
@@ -48,11 +50,9 @@ export default function FileHashTool() {
   const [busy, setBusy] = useState(false)
   const [expect, setExpect] = useState('')
   const [error, setError] = useState('')
-  const inputRef = useRef<HTMLInputElement>(null)
   const toast = useToast()
 
-  const handleFiles = async (files: FileList | null) => {
-    const file = files?.[0]
+  const handleFiles = async (file?: File) => {
     if (!file) return
     setBusy(true)
     setError('')
@@ -95,19 +95,17 @@ export default function FileHashTool() {
   return (
     <ToolLayout title="文件哈希校验" description="全部在本地算（Web Crypto + 自写 CRC32），文件不会离开这台电脑">
       <Panel title="选择文件">
-        <input
-          ref={inputRef}
-          type="file"
-          style={{ display: 'none' }}
-          onChange={(event) => {
-            void handleFiles(event.target.files)
-            event.target.value = ''
-          }}
+        <FilePicker
+          compact
+          iconName="file"
+          label="选择文件"
+          hint="点击或拖拽任意文件，本地计算 SHA-1 / SHA-256 / SHA-512 / CRC32"
+          fileName={hashes?.name}
+          fileMeta={hashes ? formatFileSize(hashes.size) : undefined}
+          busy={busy}
+          onFiles={(files) => { void handleFiles(files[0]) }}
         />
-        <div className="row" style={{ gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-          <Button onClick={() => inputRef.current?.click()} disabled={busy}>{busy ? '计算中…' : '选择文件'}</Button>
-          <span className="faint">大文件会一次性读进内存，几百 MB 以内比较稳</span>
-        </div>
+        <p className="faint" style={{ marginTop: 10 }}>大文件会一次性读进内存，几百 MB 以内比较稳</p>
         {error && <p className="faint" style={{ marginTop: 10, color: 'var(--danger)' }}>{error}</p>}
       </Panel>
 

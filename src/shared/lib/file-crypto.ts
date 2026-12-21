@@ -122,6 +122,13 @@ export async function decryptFile(
   return { blob: new Blob([plain], { type: meta.type || 'application/octet-stream' }), meta }
 }
 
+/** 把 Uint8Array 安全地转成 Blob（兼容 TS 5.7 的 ArrayBufferLike 类型） */
+export function bytesToBlob(bytes: Uint8Array, type = 'application/octet-stream'): Blob {
+  const copy = new Uint8Array(bytes.length)
+  copy.set(bytes)
+  return new Blob([copy.buffer as ArrayBuffer], { type })
+}
+
 export function downloadBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')

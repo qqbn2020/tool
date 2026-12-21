@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Field, Input, Range, Segmented, Select } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
 import styles from './image-resize.module.css'
 
 interface Source {
@@ -41,7 +42,6 @@ export default function ImageResizeTool() {
   const [quality, setQuality] = useState(0.9)
   const [result, setResult] = useState<{ url: string; size: number; width: number; height: number } | null>(null)
   const [error, setError] = useState('')
-  const inputRef = useRef<HTMLInputElement>(null)
   const resultRef = useRef<string | null>(null)
 
   useEffect(() => {
@@ -130,29 +130,14 @@ export default function ImageResizeTool() {
       description="改尺寸、转 90 度、镜像翻转都在本地 Canvas 完成；缩放采用高质量插值，不会上传图片"
     >
       <Panel title="选择图片">
-        <div
-          className={styles.dropzone}
-          onClick={() => inputRef.current?.click()}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' || event.key === ' ') inputRef.current?.click()
-          }}
-        >
-          <span className={styles.dropIcon}>＋</span>
-          <span className={styles.dropText}>点击选择图片</span>
-          <span className={styles.dropHint}>JPG / PNG / WebP，单张处理</span>
-        </div>
-        <input
-          ref={inputRef}
-          type="file"
+        <FilePicker
           accept="image/*"
-          hidden
-          onChange={(event) => {
-            const file = event.target.files?.[0]
-            if (file) handleFile(file)
-            event.target.value = ''
-          }}
+          iconName="image"
+          label="选择图片"
+          hint="支持 JPG / PNG / WebP，单张处理，也可直接拖入"
+          fileName={source?.name}
+          fileMeta={source ? `${source.width} × ${source.height}` : undefined}
+          onFiles={(files) => handleFile(files[0])}
         />
         {error && <div className={styles.error}>{error}</div>}
       </Panel>

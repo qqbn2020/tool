@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Field, Input, Range, Select } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
 import styles from './image-compress.module.css'
 
 interface Source {
@@ -46,8 +47,6 @@ export default function ImageCompressTool() {
   const [format, setFormat] = useState('image/jpeg')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [dragging, setDragging] = useState(false)
-  const inputRef = useRef<HTMLInputElement>(null)
   const resultRef = useRef<Result | null>(null)
 
   useEffect(() => {
@@ -138,40 +137,15 @@ export default function ImageCompressTool() {
   return (
     <ToolLayout title="图片压缩" description="图片不会上传，全部在本地 Canvas 中压缩；可调整尺寸、质量与导出格式">
       <Panel title="选择图片">
-        <div
-          className={`${styles.dropzone} ${dragging ? styles.dragging : ''}`}
-          onClick={() => inputRef.current?.click()}
-          onDragOver={(event) => {
-            event.preventDefault()
-            setDragging(true)
-          }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={(event) => {
-            event.preventDefault()
-            setDragging(false)
-            const file = event.dataTransfer.files[0]
-            if (file) handleFile(file)
-          }}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' || event.key === ' ') inputRef.current?.click()
-          }}
-        >
-          <span className={styles.dropIcon}>＋</span>
-          <span className={styles.dropText}>点击选择图片，或把图片拖到这里</span>
-          <span className={styles.dropHint}>支持 JPG / PNG / WebP，单张处理</span>
-        </div>
-        <input
-          ref={inputRef}
-          type="file"
+        <FilePicker
           accept="image/*"
-          hidden
-          onChange={(event) => {
-            const file = event.target.files?.[0]
-            if (file) handleFile(file)
-            event.target.value = ''
-          }}
+          iconName="image"
+          label="选择图片"
+          hint="支持 JPG / PNG / WebP，单张处理，也可直接拖入"
+          fileName={source?.name}
+          fileMeta={source ? `${source.width} × ${source.height} · ${formatSize(source.size)}` : undefined}
+          busy={busy}
+          onFiles={(files) => handleFile(files[0])}
         />
         {error && <div className={styles.error}>{error}</div>}
       </Panel>

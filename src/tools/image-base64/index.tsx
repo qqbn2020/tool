@@ -1,9 +1,11 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { icon } from '../../shared/lib/icons'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button, TextBox } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
+import { formatFileSize } from '../../shared/lib/file-size'
 import { useToast } from '../../shared/components/Toast'
 import { copyText } from '../../shared/lib/clipboard'
 import styles from './image.module.css'
@@ -12,7 +14,6 @@ export default function ImageBase64Tool() {
   const [dataUrl, setDataUrl] = useState('')
   const [fileName, setFileName] = useState('')
   const [fileSize, setFileSize] = useState(0)
-  const fileRef = useRef<HTMLInputElement>(null)
   const toast = useToast()
 
   const loadFile = (file: File) => {
@@ -51,34 +52,25 @@ export default function ImageBase64Tool() {
 
   return (
     <ToolLayout title="图片转 Base64" description="图片与 Data URL 互转，全部在本地浏览器完成，不上传服务器">
-      <Panel
-        title="选择图片"
-        action={
-          <Button variant="ghost" onClick={() => fileRef.current?.click()}>
-            选择文件
-          </Button>
-        }
-      >
-        <input
-          ref={fileRef}
-          type="file"
+      <Panel title="选择图片">
+        <FilePicker
           accept="image/*"
-          hidden
-          onChange={(e) => {
-            const file = e.target.files?.[0]
-            if (file) loadFile(file)
-            e.target.value = ''
-          }}
+          iconName="image"
+          label="选择图片"
+          hint="支持 PNG / JPG / GIF / WebP 等，也可直接拖入"
+          fileName={fileName && fileName !== '从 Base64 还原' ? fileName : undefined}
+          fileMeta={fileSize ? formatFileSize(fileSize) : undefined}
+          onFiles={(files) => loadFile(files[0])}
         />
         <div
           className={styles.drop}
+          style={{ marginTop: 12 }}
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
             e.preventDefault()
             const file = e.dataTransfer.files?.[0]
             if (file) loadFile(file)
           }}
-          onClick={() => fileRef.current?.click()}
         >
           {dataUrl ? (
             <img src={dataUrl} alt="预览" className={styles.image} />

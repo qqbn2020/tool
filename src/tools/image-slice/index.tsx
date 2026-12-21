@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button, Field, Input, Select } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
 
 interface Tile {
   index: number
@@ -98,20 +99,15 @@ export default function ImageSliceTool() {
       description="一张大图切成九块发朋友圈，或切 2×2 做四格排版，全部在本地用 canvas 完成"
     >
       <Panel title="选择图片">
-        <input
-          type="file"
+        <FilePicker
           accept="image/*"
-          onChange={event => {
-            const file = event.target.files?.[0]
-            if (file) loadFile(file)
-          }}
-          style={{ marginBottom: 8 }}
+          iconName="image"
+          label="选择图片"
+          hint="支持 JPG / PNG / WebP，也可直接把图片拖进来"
+          fileName={image ? name : undefined}
+          fileMeta={image ? `${image.naturalWidth} × ${image.naturalHeight}` : undefined}
+          onFiles={(files) => loadFile(files[0])}
         />
-        {image && (
-          <div className="faint" style={{ fontSize: 13 }}>
-            {name} · 原图 {image.naturalWidth}×{image.naturalHeight}
-          </div>
-        )}
       </Panel>
 
       <Panel title="切片设置">

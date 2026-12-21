@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button, Field, Input, Range, Select } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
 
 type Format = 'image/png' | 'image/jpeg' | 'image/webp'
 
@@ -101,29 +102,16 @@ export default function ImageConvertTool() {
       description="用浏览器自带的 Canvas 编码器转 WebP / JPEG / PNG，顺带压缩质量与长边，不上传任何文件"
     >
       <Panel title="选择图片">
-        <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
-          <label
-            className="chip"
-            style={{ cursor: 'pointer', padding: '7px 14px', background: 'var(--accent)', color: '#fff', border: 'none' }}
-          >
-            选择图片
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(event) => {
-                void load(event.target.files?.[0])
-                event.target.value = ''
-              }}
-              style={{ display: 'none' }}
-            />
-          </label>
-          {source && (
-            <span className="chip">
-              {source.name} · {source.element.naturalWidth}×{source.element.naturalHeight} · {humanSize(source.size)}
-            </span>
-          )}
-        </div>
-        {error && <div style={{ color: 'var(--danger)', fontSize: 13, marginTop: 8 }}>{error}</div>}
+        <FilePicker
+          accept="image/*"
+          iconName="image"
+          label="选择图片"
+          hint="支持 JPG / PNG / WebP / GIF，也可直接把图片拖进来"
+          fileName={source?.name}
+          fileMeta={source ? `${source.element.naturalWidth} × ${source.element.naturalHeight} · ${humanSize(source.size)}` : undefined}
+          onFiles={(files) => { void load(files[0]) }}
+        />
+        {error && <div style={{ color: 'var(--danger)', fontSize: 13, marginTop: 10 }}>{error}</div>}
       </Panel>
 
       <Panel title="输出设置">

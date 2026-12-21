@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button, Field, Range, ResultBox, Segmented, Input } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
 import { useToast } from '../../shared/components/Toast'
 
 const hexToRgb = (hex: string): [number, number, number] => {
@@ -107,23 +108,15 @@ export default function ImageDuotoneTool() {
       description="把图片的明暗映射到两种颜色之间，得到海报感的双色调效果。改两个颜色就能换整套风格，适合做封面、Banner 与专辑图。"
     >
       <Panel title="选择图片">
-        <label
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 8,
-            padding: '10px 16px',
-            borderRadius: 'var(--radius-sm)',
-            border: '1px solid var(--border)',
-            background: 'var(--surface-2)',
-            cursor: 'pointer',
-          }}
-        >
-          <input type="file" accept="image/*" onChange={event => onFile(event.target.files?.[0])} style={{ display: 'none' }} />
-          选择图片
-        </label>
+        <FilePicker
+          accept="image/*"
+          iconName="image"
+          label="选择图片"
+          hint="支持 JPG / PNG / WebP / GIF，也可直接把图片拖进来"
+          fileName={src ? name : undefined}
+          onFiles={(files) => onFile(files[0])}
+        />
         {info && <div className="faint" style={{ marginTop: 10 }}>{info}</div>}
-        {!src && <div className="faint" style={{ marginTop: 10 }}>尚未选择图片</div>}
       </Panel>
 
       <Panel title="配色">

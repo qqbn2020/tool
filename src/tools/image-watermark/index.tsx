@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button, Field, Input, Range, Segmented, Select } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
 import styles from './image-watermark.module.css'
 
 type Position = 'tl' | 'tc' | 'tr' | 'ml' | 'mc' | 'mr' | 'bl' | 'bc' | 'br'
@@ -43,7 +44,6 @@ export default function ImageWatermarkTool() {
   const [format, setFormat] = useState('image/png')
   const [error, setError] = useState('')
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     return () => {
@@ -159,29 +159,14 @@ export default function ImageWatermarkTool() {
       description="给图片加一行版权文字或整图平铺水印，字号按图片比例自动换算，导出前不会上传任何数据"
     >
       <Panel title="选择图片">
-        <div
-          className={styles.dropzone}
-          onClick={() => inputRef.current?.click()}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' || event.key === ' ') inputRef.current?.click()
-          }}
-        >
-          <span className={styles.dropIcon}>＋</span>
-          <span className={styles.dropText}>点击选择图片</span>
-          <span className={styles.dropHint}>JPG / PNG / WebP</span>
-        </div>
-        <input
-          ref={inputRef}
-          type="file"
+        <FilePicker
           accept="image/*"
-          hidden
-          onChange={(event) => {
-            const file = event.target.files?.[0]
-            if (file) handleFile(file)
-            event.target.value = ''
-          }}
+          iconName="image"
+          label="选择图片"
+          hint="支持 JPG / PNG / WebP，也可直接把图片拖进来"
+          fileName={source?.name}
+          fileMeta={source ? `${source.width} × ${source.height}` : undefined}
+          onFiles={(files) => handleFile(files[0])}
         />
         {error && <div className={styles.error}>{error}</div>}
       </Panel>

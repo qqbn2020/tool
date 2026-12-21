@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Field, Range } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
 import { useToast } from '../../shared/components/Toast'
 import { copyText } from '../../shared/lib/clipboard'
 import styles from './palette.module.css'
@@ -100,7 +101,6 @@ export default function PaletteTool() {
   const [limit, setLimit] = useState(8)
   const [error, setError] = useState('')
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
   const toast = useToast()
 
   useEffect(() => {
@@ -174,29 +174,14 @@ export default function PaletteTool() {
       description="点图片任意位置吸色，顺手拿到 HEX、RGB、HSL；同时自动抽出主色板，方便定主题色"
     >
       <Panel title="选择图片">
-        <div
-          className={styles.dropzone}
-          onClick={() => inputRef.current?.click()}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' || event.key === ' ') inputRef.current?.click()
-          }}
-        >
-          <span className={styles.dropIcon}>＋</span>
-          <span className={styles.dropText}>点击选择图片</span>
-          <span className={styles.dropHint}>选中后可以直接在图上点击取色</span>
-        </div>
-        <input
-          ref={inputRef}
-          type="file"
+        <FilePicker
           accept="image/*"
-          hidden
-          onChange={(event) => {
-            const file = event.target.files?.[0]
-            if (file) handleFile(file)
-            event.target.value = ''
-          }}
+          iconName="image"
+          label="选择图片"
+          hint="选中后可以直接在图上点击取色，也可直接拖入"
+          fileName={source?.name}
+          fileMeta={source ? `${source.width} × ${source.height}` : undefined}
+          onFiles={(files) => handleFile(files[0])}
         />
         {error && <div className={styles.error}>{error}</div>}
       </Panel>

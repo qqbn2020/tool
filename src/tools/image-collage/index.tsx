@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button, Field, Input, Range, Select } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
 
 interface Loaded {
   name: string
@@ -46,11 +47,11 @@ export default function ImageCollageTool() {
     }
   }, [])
 
-  const onFiles = async (files: FileList | null) => {
-    if (!files || files.length === 0) return
+  const onFiles = async (files: File[]) => {
+    if (files.length === 0) return
     setError('')
     const loaded: Loaded[] = []
-    for (const file of Array.from(files).slice(0, 24)) {
+    for (const file of files.slice(0, 24)) {
       if (!file.type.startsWith('image/')) continue
       const url = URL.createObjectURL(file)
       const element = new Image()
@@ -146,23 +147,16 @@ export default function ImageCollageTool() {
       description="多图按列数拼成一张网格图：等比裁切填满格子、不变形，间距与圆角可调，输出 PNG"
     >
       <Panel title="选择图片" action={<span className="chip">{images.length}/24</span>}>
-        <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
-          <label
-            className="chip"
-            style={{ cursor: 'pointer', padding: '7px 14px', background: 'var(--accent)', color: '#fff', border: 'none' }}
-          >
-            添加图片
-            <input
-              type="file"
-              accept="image/*"
-              multiple
-              onChange={(event) => {
-                void onFiles(event.target.files)
-                event.target.value = ''
-              }}
-              style={{ display: 'none' }}
-            />
-          </label>
+        <FilePicker
+          accept="image/*"
+          multiple
+          iconName="image"
+          label="添加图片（可多选）"
+          hint="一次可拖入多张图片，最多 24 张；支持 JPG / PNG / WebP / GIF"
+          fileName={images.length ? `已添加 ${images.length} 张图片` : undefined}
+          onFiles={(files) => { void onFiles(files) }}
+        />
+        <div className="row" style={{ gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
           <Button variant="ghost" onClick={download} disabled={images.length === 0}>下载 PNG</Button>
           <Button variant="danger" onClick={clear} disabled={images.length === 0}>清空</Button>
         </div>

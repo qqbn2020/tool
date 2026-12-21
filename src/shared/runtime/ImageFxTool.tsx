@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import ToolLayout from '../components/ToolLayout'
 import Panel from '../components/Panel'
 import { Button, Field, Range, Select, Input } from '../components/Controls'
+import FilePicker from '../components/FilePicker'
 import { useToast } from '../components/Toast'
 
 export interface FxControl {
@@ -94,11 +95,16 @@ export default function ImageFxTool({ description, controls = [], process, notes
   return (
     <ToolLayout description={description}>
       <Panel title="选择图片">
-        <div className="row" style={{ gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-          <input type="file" accept={accept} onChange={(e) => onFile(e.target.files?.[0])} />
-          {image && <span className="faint">已载入：{fileName}（{image.naturalWidth} × {image.naturalHeight}）</span>}
-        </div>
-        {err && <p className="faint" style={{ color: '#ef4444', marginTop: 8 }}>{err}</p>}
+        <FilePicker
+          accept={accept}
+          iconName="image"
+          label="选择图片"
+          hint="支持 JPG / PNG / WebP / GIF，也可直接把图片拖进来"
+          fileName={image ? fileName : undefined}
+          fileMeta={image ? `${image.naturalWidth} × ${image.naturalHeight}` : undefined}
+          onFiles={(files) => onFile(files[0])}
+        />
+        {err && <p className="faint" style={{ color: 'var(--danger)', marginTop: 10 }}>{err}</p>}
       </Panel>
 
       {controls.length > 0 && (

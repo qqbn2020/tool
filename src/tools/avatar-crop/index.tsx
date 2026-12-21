@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button, Field, Input, Range, Select } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
 
 export default function AvatarCropTool() {
   const [image, setImage] = useState<HTMLImageElement | null>(null)
+  const [fileName, setFileName] = useState('')
   const [shape, setShape] = useState('circle')
   const [size, setSize] = useState('256')
   const [radius, setRadius] = useState(24)
@@ -22,6 +24,7 @@ export default function AvatarCropTool() {
 
   const loadFile = (file: File) => {
     if (urlRef.current) URL.revokeObjectURL(urlRef.current)
+    setFileName(file.name)
     const url = URL.createObjectURL(file)
     const img = new Image()
     img.onload = () => setImage(img)
@@ -85,19 +88,15 @@ export default function AvatarCropTool() {
       description="居中裁成方形，再按圆形或圆角裁切导出 PNG，社交头像、应用图标都能直接用"
     >
       <Panel title="选择图片">
-        <input
-          type="file"
+        <FilePicker
           accept="image/*"
-          onChange={event => {
-            const file = event.target.files?.[0]
-            if (file) loadFile(file)
-          }}
+          iconName="image"
+          label="选择图片"
+          hint="支持 JPG / PNG / WebP / GIF，也可直接把图片拖进来"
+          fileName={fileName}
+          fileMeta={image ? `${image.naturalWidth} × ${image.naturalHeight}` : undefined}
+          onFiles={(files) => loadFile(files[0])}
         />
-        {image && (
-          <div className="faint" style={{ fontSize: 13, marginTop: 8 }}>
-            原图 {image.naturalWidth}×{image.naturalHeight}
-          </div>
-        )}
       </Panel>
 
       <Panel title="裁剪设置">

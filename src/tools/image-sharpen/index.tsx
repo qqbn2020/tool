@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button, Field, Range, ResultBox, Segmented } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
 import { useToast } from '../../shared/components/Toast'
 
 type Mode = 'sharpen' | 'soften' | 'emboss'
@@ -120,28 +121,15 @@ export default function ImageSharpenTool() {
       description="用 3×3 卷积核对图片做锐化、柔化或浮雕效果。锐化能救回压缩后发糊的边缘，柔化适合做轻微的磨皮与景深过渡。全部在本地 Canvas 完成，图片不上传。"
     >
       <Panel title="选择图片">
-        <label
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 8,
-            padding: '10px 16px',
-            borderRadius: 'var(--radius-sm)',
-            border: '1px solid var(--border)',
-            background: 'var(--surface-2)',
-            cursor: 'pointer',
-          }}
-        >
-          <input
-            type="file"
-            accept="image/*"
-            onChange={event => onFile(event.target.files?.[0])}
-            style={{ display: 'none' }}
-          />
-          选择图片
-        </label>
+        <FilePicker
+          accept="image/*"
+          iconName="image"
+          label="选择图片"
+          hint="支持 JPG / PNG / WebP / GIF，也可直接把图片拖进来"
+          fileName={src ? name : undefined}
+          onFiles={(files) => onFile(files[0])}
+        />
         {info && <div className="faint" style={{ marginTop: 10 }}>{info}</div>}
-        {!src && <div className="faint" style={{ marginTop: 10 }}>尚未选择图片</div>}
       </Panel>
 
       <Panel title="效果">

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button, Field, ResultBox, Select } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
 import { useToast } from '../../shared/components/Toast'
 import { copyText } from '../../shared/lib/clipboard'
 import styles from './favicon.module.css'
@@ -82,7 +83,6 @@ export default function FaviconTool() {
   const [background, setBackground] = useState('transparent')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const inputRef = useRef<HTMLInputElement>(null)
   const urlsRef = useRef<string[]>([])
   const toast = useToast()
 
@@ -162,29 +162,14 @@ export default function FaviconTool() {
       description="上传一张方形图，一次得到 16–512 全套 PNG 与多尺寸 favicon.ico（PNG 内嵌标准），并附引用代码"
     >
       <Panel title="选择图片">
-        <div
-          className={styles.dropzone}
-          onClick={() => inputRef.current?.click()}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' || event.key === ' ') inputRef.current?.click()
-          }}
-        >
-          <span className={styles.dropIcon}>＋</span>
-          <span className={styles.dropText}>点击选择图片</span>
-          <span className={styles.dropHint}>建议方形、主体居中；非方形会自动居中留白</span>
-        </div>
-        <input
-          ref={inputRef}
-          type="file"
+        <FilePicker
           accept="image/*"
-          hidden
-          onChange={(event) => {
-            const file = event.target.files?.[0]
-            if (file) handleFile(file)
-            event.target.value = ''
-          }}
+          iconName="image"
+          label="选择图片"
+          hint="建议方形、主体居中；非方形会自动居中留白，也可直接拖入"
+          fileName={source?.name}
+          fileMeta={source ? `${source.width} × ${source.height}` : undefined}
+          onFiles={(files) => handleFile(files[0])}
         />
         {error && <div className={styles.error}>{error}</div>}
       </Panel>

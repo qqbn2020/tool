@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import ToolLayout from '../../shared/components/ToolLayout'
 import Panel from '../../shared/components/Panel'
 import { Button } from '../../shared/components/Controls'
+import FilePicker from '../../shared/components/FilePicker'
+import { formatFileSize } from '../../shared/lib/file-size'
 import { copyText } from '../../shared/lib/clipboard'
 import { useToast } from '../../shared/components/Toast'
 
@@ -238,17 +240,17 @@ export default function ExifTool() {
           ) : undefined
         }
       >
-        <input
-          type="file"
+        <FilePicker
           accept="image/jpeg,image/jpg"
-          onChange={(event) => handleFile(event.target.files?.[0])}
-          style={{ fontSize: 13, color: 'var(--text)' }}
-          aria-label="选择 JPEG 图片"
+          iconName="image"
+          label="选择 JPEG 图片"
+          hint="仅支持 JPG / JPEG，也可直接把图片拖进来"
+          fileName={name}
+          fileMeta={name ? formatFileSize(size) : undefined}
+          onFiles={(files) => handleFile(files[0])}
         />
         {name && (
-          <p className="faint" style={{ marginTop: 10 }}>
-            已选 {name}（{(size / 1024).toFixed(1)} KB），仅在本页解析，不会发起任何网络请求。
-          </p>
+          <p className="faint" style={{ marginTop: 10 }}>仅在本页解析，不会发起任何网络请求。</p>
         )}
       </Panel>
 

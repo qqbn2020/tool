@@ -1,0 +1,249 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 84px;
+  padding: 16px 18px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(420px 120px at 0% 0%, color-mix(in srgb, var(--primary) 5%, transparent), transparent 75%),
+    var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.picker:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border-strong));
+  background:
+    radial-gradient(420px 120px at 0% 0%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 75%),
+    var(--surface-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.picker:focus-visible {
+  border-color: var(--primary);
+  box-shadow: var(--ring);
+}
+
+.picker.selected {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--success) 42%, var(--border));
+  background:
+    radial-gradient(420px 120px at 0% 0%, color-mix(in srgb, var(--success) 7%, transparent), transparent 75%),
+    var(--surface-2);
+}
+
+.picker.dragging {
+  border-color: var(--primary);
+  border-style: solid;
+  background: var(--primary-soft);
+  box-shadow: var(--ring);
+  transform: scale(1.005);
+}
+
+.picker.inactive {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
+}
+
+.nativeInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  border: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border));
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 17px;
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.selected .icon {
+  border-color: color-mix(in srgb, var(--success) 28%, var(--border));
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.dragging .icon {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border-color: var(--primary);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hint {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--text-faint);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  padding: 6px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: color var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.action svg {
+  font-size: 9px;
+  transition: transform var(--transition);
+}
+
+.picker:hover .action {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  color: var(--primary);
+}
+
+.picker:hover .action svg {
+  transform: translateX(2px);
+}
+
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.fileIcon {
+  flex: 0 0 auto;
+  color: var(--primary);
+}
+
+.fileName {
+  min-width: 0;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.fileMeta {
+  margin-left: auto;
+  flex: 0 0 auto;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 紧凑模式：适合替换原来的「选择文件」按钮 */
+.compact {
+  display: inline-flex;
+  width: auto;
+  min-height: 38px;
+  min-width: 160px;
+  padding: 7px 10px;
+  gap: 9px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.compact .icon {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 7px;
+  background: var(--primary-soft);
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.compact .title {
+  font-size: 12px;
+}
+
+.compact .action {
+  padding: 2px 6px;
+  border: none;
+  background: transparent;
+  font-size: 11px;
+}
+
+.compact.inactive {
+  opacity: 0.55;
+}
+
+@media (max-width: 640px) {
+  .picker {
+    min-height: 72px;
+    padding: 13px 14px;
+    gap: 11px;
+  }
+
+  .icon {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .action {
+    padding: 5px 8px;
+  }
+}

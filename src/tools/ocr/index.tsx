@@ -45,7 +45,14 @@ export default function OcrTool() {
     try {
       const { createWorker } = await import('tesseract.js')
       setStatus('启动识别引擎…')
+      // 识别引擎的 worker 与 wasm core 由本站托管（public/tesseract/），只有语言包需要联网下载
+      const base = new URL(`${import.meta.env.BASE_URL}tesseract/`, document.baseURI).href
       worker = await createWorker(lang, 1, {
+        workerPath: `${base}worker.min.js`,
+        corePath: base,
+        // 语言包走官方 tessdata 源（jsDelivr 镜像在国内经常下不动大文件）
+        langPath: 'https://tessdata.projectnaptha.com/4.0.0',
+        gzip: true,
         logger: (m) => {
           if (m.status) {
             setStatus(STATUS_LABELS[m.status] ?? m.status)
@@ -67,7 +74,7 @@ export default function OcrTool() {
   }
 
   return (
-    <ToolLayout title="图片文字识别（OCR）" description="识别图片里的中文与英文文字并一键复制。首次使用需联网下载识别引擎与语言包（中文约几十 MB），之后浏览器会缓存；图片始终在本地处理，不上传服务器">
+    <ToolLayout title="图片文字识别（OCR）" description="识别图片里的中文与英文文字并一键复制。识别引擎由本站托管，首次使用只需下载语言包（中文约几十 MB，之后浏览器缓存）；图片始终在本地处理，不上传服务器">
       <Panel title="选择图片">
         <div className="row" style={{ gap: 12, marginBottom: 12, flexWrap: 'wrap', alignItems: 'center' }}>
           <Select
@@ -103,7 +110,7 @@ export default function OcrTool() {
 
       <Panel title="关于联网与隐私">
         <p className="faint" style={{ margin: 0, lineHeight: 1.8 }}>
-          识别引擎基于开源项目 tesseract.js（Apache-2.0）。首次识别会从公共 CDN 下载引擎与所选语言包，之后由浏览器缓存；图片识别全程在浏览器本地完成，不会上传到任何服务器。中文识别准确率受图片清晰度、字体与排版影响，复杂版面建议先裁剪。
+          识别引擎基于开源项目 tesseract.js（Apache-2.0），引擎与 WASM 由本站托管，只有所选语言包需从官方数据源下载（首次识别后由浏览器缓存）；图片识别全程在浏览器本地完成，不会上传到任何服务器。中文识别准确率受图片清晰度、字体与排版影响，复杂版面建议先裁剪。
         </p>
       </Panel>
     </ToolLayout>

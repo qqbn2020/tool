@@ -31,10 +31,10 @@
 > 主色提取把图片按 900px 等比缩到 canvas 后以 4bit/通道分桶统计，按占比排序并对相近色做距离去重，同时支持点击画布任意点取色。
 > 图片缩放、加水印、字符画全部走 Canvas 本地处理（水印锚点按旋转后的包围盒计算并夹在画布内，避免贴边裁切）；字符画按 0.299R+0.587G+0.114B 计算亮度映射到字符集。
 > 早期未纳入的工具类型：需要模型推理（抠图、超分、OCR、人脸）、需要字库词典（繁简转换、拼音）、需要编解码库（PDF 编辑、图片转 PDF、二维码生成/识别、音视频转码、zip 打包）以及必须联网的条目。站点定位调整后这些类型已开放，按「本地优先、按需联网」逐步补齐。
-> 三方库与联网说明：视频转码（ffmpeg.wasm）、二维码生成等会在运行时从 jsDelivr 动态加载开源库，首次使用需要联网；OCR、PDF、压缩包、词典、模型推理等能力按需引入 npm 包或 WebAssembly 模型，首用需下载资源。翻译、DNS、天气、汇率等联网工具直接调用公开 API；需要密钥的服务不在前端内置密钥，只接免密钥接口或让用户自行填写。任何会上传数据或发起外部请求的工具都在页面显著标注，不联网的纯计算工具仍然可以离线使用。
+> 三方库与联网说明：视频转码（ffmpeg.wasm）、二维码生成、AI 抠图的推理引擎、OCR 识别引擎的 JS/WASM 全部托管在本站 `public/` 下，首次使用只从本站拉取约 11–31 MB 的静态文件并由浏览器缓存，之后断网也能继续用；二维码生成用本地打包的 qrcode 库。OCR 仅语言包来自官方 tessdata 源，翻译、DNS、天气、汇率等联网工具直接调用公开 API；需要密钥的服务不在前端内置密钥，只接免密钥接口或让用户自行填写。任何会上传数据或发起外部请求的工具都在页面显著标注，不联网的纯计算工具仍然可以离线使用。
 > IP 归属地查询打包的是 ip2region 的 IPv4 xdb 离线库（Apache-2.0，约 10.6 MB），首次打开工具时从本站加载该静态文件，之后所有查询都在浏览器内存完成，不调用任何第三方 IP 服务；上游数据不保证实时更新，IPv6 库因体积约 35 MB 未打包。
-> 新增三方库工具：OCR 用 tesseract.js（Apache-2.0，引擎与语言包首次从 CDN 下载）；PDF 合并拆分用 pdf-lib（MIT）；二维码识别用 jsqr（Apache-2.0）；压缩包用 fflate（MIT）；简繁转换用 opencc-js、汉字转拼音用 pinyin-pro（MIT）；Word / Excel 生成用 docx（MIT）/ exceljs（MIT）；AI 抠图用 onnxruntime-web（MIT）+ u2netp 轻量模型（rembg，MIT，模型文件托管在本站约 4.4 MB，WASM 引擎从 jsDelivr 加载）；本地大模型对话用 @mlc-ai/web-llm（Apache-2.0，模型数百 MB 首次下载并缓存）。以上模型与引擎均按需加载，处理在本地完成。
-> 新增联网工具：DNS 查询走 Cloudflare DoH（cloudflare-dns.com）；文本翻译走 MyMemory（500 字符/次、有额度）；天气走 Open-Meteo（CC BY 4.0）；汇率走 Frankfurter（欧洲央行参考汇率）；WHOIS 走 RDAP（rdap.org）、SSL 证书走 crt.sh。均免密钥、有超时与缓存，域名/文本/城市等查询内容会发给对应第三方服务，各工具页面已显著标注数据去向。
+> 新增三方库工具：OCR 用 tesseract.js（Apache-2.0，worker 与 wasm core 托管在本站 `public/tesseract/`，仅语言包首次从 tessdata 下载）；PDF 合并拆分用 pdf-lib（MIT）；二维码识别用 jsqr（Apache-2.0）；压缩包用 fflate（MIT）；简繁转换用 opencc-js、汉字转拼音用 pinyin-pro（MIT）；Word / Excel 生成用 docx（MIT）/ exceljs（MIT）；AI 抠图用 onnxruntime-web（MIT）+ u2netp 轻量模型（rembg，MIT，模型 4.4 MB 与 ORT wasm 14 MB 均托管在本站）；本地大模型对话用 @mlc-ai/web-llm（Apache-2.0，模型数百 MB 首次下载并缓存）。以上模型与引擎均按需加载，处理在本地完成。
+> 新增联网工具：DNS 查询优先走阿里云 DoH（dns.alidns.com），失败时自动回退 Cloudflare 与 Google；文本翻译走 MyMemory（500 字符/次、有额度）；天气走 Open-Meteo（CC BY 4.0）；汇率走 Frankfurter（欧洲央行参考汇率）；WHOIS 走 RDAP（rdap.org）、SSL 证书走 crt.sh。均免密钥、有超时与缓存，域名/文本/城市等查询内容会发给对应第三方服务，各工具页面已显著标注数据去向。
 > 科学计算器为手写递归下降求值器，支持 `+ - * / % ^ !`、隐式乘（`2pi`、`3(4+5)`）、函数与角度/弧度切换，不使用 `eval`。
 > 分数计算器用 BigInt 存分子分母、随时约分，输出最简分数 / 带分数 / 小数；排列组合、GCD / LCM、快速幂与模逆元同样是 BigInt 精确计算。
 > 矩阵的行列式与逆矩阵用带主元交换的高斯消元，奇异矩阵直接报「不可逆」而不是给出垃圾数字。

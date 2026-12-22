@@ -35,9 +35,14 @@ export default function QrTool({ description, fields, build, notes }: QrToolProp
 
   useEffect(() => {
     let alive = true
-    const QR_URL = 'https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.esm.js'
-    import(/* @vite-ignore */ QR_URL)
-      .then((mod) => { if (alive) { qrLibRef.current = mod; setReady(true) } })
+    // 本地打包的 QR 引擎（qrcode），离线也能用；不再依赖运行时 CDN
+    import('qrcode')
+      .then((mod) => {
+        if (!alive) return
+        const lib = (mod as { default?: unknown }).default ?? mod
+        qrLibRef.current = lib
+        setReady(true)
+      })
       .catch(() => {})
     return () => { alive = false }
   }, [])

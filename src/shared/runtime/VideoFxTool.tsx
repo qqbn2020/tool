@@ -36,10 +36,8 @@ type FFmpegAPI = {
   deleteFile: (name: string) => Promise<void>
 }
 
-const CDN = 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/esm/index.js'
-const CORE = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.js'
-const WASM = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.wasm'
-const WORKER = 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/esm/worker.js'
+/** ffmpeg.wasm 引擎文件全部托管在本站 public/ffmpeg/ 下（lib 为 API，core 为 WASM），不依赖外网 CDN */
+const ffmpegBase = () => new URL(`${import.meta.env.BASE_URL}ffmpeg/`, document.baseURI).href
 
 /** 通用 ffmpeg 视频处理：上传 → 动态加载 ffmpeg.wasm → 执行命令 → 下载结果 */
 export default function VideoFxTool({ description, controls = [], args, inputExt = 'mp4', outExt = 'mp4', outMime = 'video/mp4', notes }: VideoFxToolProps) {
@@ -59,9 +57,14 @@ export default function VideoFxTool({ description, controls = [], args, inputExt
   const loadFFmpeg = async (): Promise<FFmpegAPI> => {
     if (ffmpegRef.current) return ffmpegRef.current
     setStatus('正在加载视频引擎（首次约需下载 30MB，请稍候）…')
-    const mod: any = await import(/* @vite-ignore */ CDN)
+    const base = ffmpegBase()
+    const mod: any = await import(/* @vite-ignore */ `${base}lib/index.js`)
     const ff = new mod.FFmpeg() as FFmpegAPI
-    await ff.load({ coreURL: CORE, wasmURL: WASM, workerURL: WORKER })
+    await ff.load({
+      coreURL: `${base}core/ffmpeg-core.js`,
+      wasmURL: `${base}core/ffmpeg-core.wasm`,
+      workerURL: `${base}lib/worker.js`,
+    })
     ffmpegRef.current = ff
     return ff
   }
@@ -123,7 +126,7 @@ export default function VideoFxTool({ description, controls = [], args, inputExt
           }}
         />
         <p className="faint" style={{ marginTop: 12, lineHeight: 1.7 }}>
-          本工具在浏览器本地调用 ffmpeg 处理视频，文件不会上传到服务器。首次使用需联网下载视频引擎（约 30MB），后续会缓存。
+          本工具在浏览器本地调用 ffmpeg 处理视频，文件不会上传到服务器。视频引擎由本站托管，首次使用需下载约 30MB，之后由浏览器缓存，断网也可继续用。
         </p>
       </Panel>
 

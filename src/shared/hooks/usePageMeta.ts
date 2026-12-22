@@ -2,9 +2,21 @@ import { useEffect } from 'react'
 
 const BRAND = 'ToolHub 在线工具箱'
 
-/** 站根地址（含子路径，末尾带 /），不随当前页面 canonical 变化，避免重复追加 */
+/**
+ * 首次加载时页面自带的 canonical 就是站根地址（index.html 里写死的绝对地址），
+ * 在 usePageMeta 改写之前先取一份存下来，之后所有页面都基于它拼路径，避免重复追加。
+ */
+const INITIAL_CANONICAL =
+  typeof document === 'undefined'
+    ? ''
+    : document.querySelector('link[rel="canonical"]')?.getAttribute('href')?.replace(/#.*$/, '') ?? ''
+
+/** 站根地址（末尾带 /），不随当前页面 canonical 变化 */
 export function siteRoot() {
-  // BASE_URL 可能是 '/'、'/tool/'，也可能是 './'，统一归一化成不带前导 ./
+  if (INITIAL_CANONICAL) {
+    return INITIAL_CANONICAL.endsWith('/') ? INITIAL_CANONICAL : `${INITIAL_CANONICAL}/`
+  }
+  // 兜底：按 BASE_URL 推算（BASE_URL 可能是 '/'、'/tool/' 或 './'）
   const base = (import.meta.env.BASE_URL || '/').replace(/^\.?\//, '').replace(/\/$/, '')
   return base ? `${location.origin}/${base}/` : `${location.origin}/`
 }

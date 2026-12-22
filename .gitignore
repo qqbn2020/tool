@@ -27,3 +27,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# 审计脚本生成的工具清单
+.audit-tools.tsv

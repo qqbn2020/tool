@@ -89,11 +89,9 @@
   background: var(--surface-2);
   color: var(--text-faint);
   font-size: 13.5px;
-  cursor: pointer;
   transition: var(--transition);
-  text-align: left;
 }
-.heroSearch:hover {
+.heroSearch:focus-within {
   border-color: var(--primary);
   background: var(--surface);
   box-shadow: var(--ring);
@@ -102,12 +100,46 @@
   font-size: 14px;
 }
 
-.heroSearchText {
+.heroSearchInput {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 13.5px;
+  font-family: inherit;
+}
+.heroSearchInput::placeholder {
+  color: var(--text-faint);
+}
+.heroSearchInput::-webkit-search-cancel-button {
+  display: none;
+}
+
+.heroClear {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: 12px;
+  cursor: pointer;
+}
+.heroClear:hover {
+  background: var(--surface-3, rgba(0, 0, 0, 0.06));
+  color: var(--text);
+}
+
+.searchBar {
+  margin-bottom: 20px;
+}
+.searchBar .heroSearch {
+  max-width: 100%;
 }
 
 .heroKbd {
@@ -307,6 +339,82 @@
   color: var(--text-muted);
 }
 
+/* ===== 分类抽样 / 更多入口 ===== */
+.moreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 550;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+.moreLink:hover {
+  border-color: var(--border-strong);
+  color: var(--primary);
+  background: var(--surface-2);
+}
+
+.heroCats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.heroCat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 550;
+  transition: var(--transition);
+}
+.heroCat:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+.heroCat svg {
+  font-size: 11px;
+}
+
+.moreHint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.allEntry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 16px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.allEntry:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--surface-2);
+}
+
 @media (max-width: 720px) {
   .page {
     gap: 34px;
@@ -335,8 +443,11 @@
   .heroSearch {
     max-width: 100%;
   }
-  .heroSearchText {
+  .heroSearchInput {
     font-size: 12.5px;
+  }
+  .heroKbd {
+    display: none;
   }
   .grid {
     grid-template-columns: 1fr;

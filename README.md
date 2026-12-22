@@ -453,10 +453,12 @@
 
 ## 界面与交互
 
-- **顶栏分类标签**：全部 / 文本 / 数学 / 编码 / 开发 / 图片 / 音视频 / 时间 / 生活 / 安全，实时显示各分类工具数量。
+- **顶栏分类标签**：全部 / 文本 / 数学 / 编码 / 开发 / 图片 / 音视频 / 时间 / 生活 / 安全，实时显示各分类工具数量，点击进入对应分类页。
+- **首页抽样展示**：936 个工具不再一次性渲染。首页每个分类按「日期种子」随机抽 24 个（同一天刷新顺序稳定），标题右侧「查看全部 N 个」进入分类页；搜索结果最多显示前 120 条并提示总匹配数。
+- **分类页分页**：`#/category/<slug>`（`all` 表示全部），每页 48 个，`?page=N` 记录页码，页码条为首尾 + 当前 ±1 的紧凑形态。
 - **命令面板**：`⌘K` / `Ctrl+K`（或 `/`）唤起，按名称、关键词、描述打分排序，支持上下键选择与回车跳转。
 - **收藏与最近使用**：星标收藏、访问记录均保存在本机 `localStorage`，不上传。
-- **工具页**：面包屑、收藏按钮、同分类上一个 / 下一个切换、同分类相关工具推荐。
+- **工具页**：面包屑（首页 → 分类 → 工具）、收藏按钮、同分类上一个 / 下一个切换、同分类相关工具推荐 + 「查看分类全部」入口。
 - **亮色 / 暗色主题**：跟随系统偏好，可手动切换并持久化；不依赖外部字体，国内访问无网络等待。
 
 ## 本地开发
@@ -553,10 +555,13 @@ npm run preview  # 预览构建产物
 
 HashRouter 的 `#/tool/xxx` 路径不利于搜索引擎抓取，因此构建时会额外生成 SEO 产物：
 
-- **静态落地页**：每个工具生成 `dist/p/<id>/index.html`，含独立的 `<title>`、description、Open Graph、Twitter Card、`SoftwareApplication` 结构化数据（JSON-LD）与 canonical。
-- **sitemap.xml**：收录首页 + 全部工具落地页，输出到 `dist/sitemap.xml`。
+- **分类落地页**：每个分类生成 `dist/c/<slug>/index.html`，一次列出该分类全部工具卡片内链，含 `CollectionPage` + `ItemList` + `BreadcrumbList` 结构化数据与独立 title / description / canonical。
+- **工具落地页**：每个工具生成 `dist/p/<id>/index.html`，含面包屑（首页 → 分类 → 工具）、同分类 6 个相关工具内链、「查看分类全部工具」链接，以及 `SoftwareApplication` + `BreadcrumbList` 结构化数据。
+- **运行时页面级 SEO**：`usePageMeta` 在 `#/`、`#/category/<slug>`、`#/tool/<id>` 切换时同步改写 title、description、keywords、canonical、Open Graph、Twitter Card 与 `#page-jsonld`；canonical 统一指向对应的静态落地页，非法分类 / 不存在的工具输出 `noindex,follow`。
+- **sitemap.xml**：首页（1.0）→ 分类页（0.9, weekly）→ 工具页（0.8, monthly），输出到 `dist/sitemap.xml`。
 - **robots.txt**：声明 sitemap 地址。
 - **IndexNow**：部署后自动把 sitemap 中的 URL 推送到 IndexNow（Bing / Yandex 等），加速收录。验证用的 key 文件位于 `public/<key>.txt`。
+- **无 JS 兜底**：`index.html` 的 `<noscript>` 里列出全部分类入口，保证爬虫与禁用 JS 的用户也能进站。
 
 相关命令：
 

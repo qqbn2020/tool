@@ -4,8 +4,9 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { tools } from '../tools/registry'
 import { CATEGORIES } from '../shared/types'
-import type { ToolCategory, ToolDefinition } from '../shared/types'
+import type { ToolDefinition } from '../shared/types'
 import { icon, categoryIcons, categoryColors } from '../shared/lib/icons'
+import { slugOf } from '../shared/lib/category'
 import { searchTools } from '../shared/lib/search'
 import { useTheme } from '../shared/hooks/useTheme'
 import CommandPalette from '../shared/components/CommandPalette'
@@ -14,24 +15,28 @@ import styles from './Shell.module.css'
 export interface ShellContext {
   filtered: ToolDefinition[]
   query: string
-  activeCategory: ToolCategory | '全部'
-  setActiveCategory: (category: ToolCategory | '全部') => void
+  setQuery: (query: string) => void
   openPalette: () => void
 }
 
 export default function Shell() {
   const [query, setQuery] = useState('')
-  const [activeCategory, setActiveCategory] = useState<ToolCategory | '全部'>('全部')
   const [paletteOpen, setPaletteOpen] = useState(false)
   const { theme, toggle } = useTheme()
   const location = useLocation()
 
-  const filtered = useMemo(() => {
-    const byCategory = tools.filter(
-      (tool) => activeCategory === '全部' || tool.category === activeCategory,
-    )
-    return searchTools(byCategory, query)
-  }, [query, activeCategory])
+  const filtered = useMemo(() => searchTools(tools, query), [query])
+
+  const activeSlug = useMemo(() => {
+    const match = /^\/(?:category|tool)\/([^/?#]+)/.exec(location.pathname)
+    if (!match) return ''
+    if (location.pathname.startsWith('/tool/')) {
+      const id = match[1]
+      const tool = tools.find((item) => item.id === id)
+      return tool ? slugOf(tool.category) : ''
+    }
+    return match[1]
+  }, [location.pathname])
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -57,12 +62,6 @@ export default function Shell() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [location.pathname])
 
-  const pickCategory = (category: ToolCategory | '全部') => {
-    setActiveCategory(category)
-    setQuery('')
-    if (location.pathname !== '/') window.location.hash = '#/'
-  }
-
   const openPalette = () => setPaletteOpen(true)
 
   return (
@@ -80,29 +79,27 @@ export default function Shell() {
           </Link>
 
           <nav className={styles.tabs} aria-label="工具分类">
-            <button
-              type="button"
-              className={`${styles.tab} ${activeCategory === '全部' ? styles.tabActive : ''}`}
-              onClick={() => pickCategory('全部')}
+            <Link
+              to="/"
+              className={`${styles.tab} ${activeSlug === '' ? styles.tabActive : ''}`}
             >
               全部
               <span className={styles.tabCount}>{tools.length}</span>
-            </button>
+            </Link>
             {CATEGORIES.map((category) => {
               const count = tools.filter((tool) => tool.category === category).length
               if (!count) return null
               return (
-                <button
+                <Link
                   key={category}
-                  type="button"
-                  className={`${styles.tab} ${activeCategory === category ? styles.tabActive : ''}`}
+                  to={`/category/${slugOf(category)}`}
+                  className={`${styles.tab} ${activeSlug === slugOf(category) ? styles.tabActive : ''}`}
                   style={{ '--tab-color': categoryColors[category] } as CSSProperties}
-                  onClick={() => pickCategory(category)}
                 >
                   <FontAwesomeIcon icon={icon(categoryIcons[category])} className={styles.tabIcon} />
                   {category}
                   <span className={styles.tabCount}>{count}</span>
-                </button>
+                </Link>
               )
             })}
           </nav>
@@ -138,7 +135,7 @@ export default function Shell() {
 
       <main className={styles.main}>
         <Outlet
-          context={{ filtered, query, activeCategory, setActiveCategory: pickCategory, openPalette } satisfies ShellContext}
+          context={{ filtered, query, setQuery, openPalette } satisfies ShellContext}
         />
       </main>
 

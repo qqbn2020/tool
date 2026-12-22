@@ -1,8 +1,10 @@
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { getTool, tools } from '../tools/registry'
 import { icon, categoryColors, categoryIcons } from '../shared/lib/icons'
+import { slugOf } from '../shared/lib/category'
+import { usePageMeta, siteRoot, pageUrl } from '../shared/hooks/usePageMeta'
 import { recordVisit, toggleFavorite, useToolMemory } from '../shared/hooks/useToolMemory'
 import ToolCard from '../shared/components/ToolCard'
 import NotFoundPage from './NotFoundPage'
@@ -16,6 +18,48 @@ export default function ToolPage() {
   useEffect(() => {
     if (tool) recordVisit(tool.id)
   }, [tool])
+
+  const jsonLd = useMemo(() => {
+    if (!tool) return undefined
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: `${tool.name} - ToolHub 在线工具箱`,
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Web Browser',
+        description: tool.description,
+        keywords: tool.keywords.join(', '),
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
+        publisher: { '@type': 'Organization', name: 'ToolHub' },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '首页', item: siteRoot() },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: `${tool.category}工具`,
+            item: pageUrl(`c/${slugOf(tool.category)}/`),
+          },
+          { '@type': 'ListItem', position: 3, name: tool.name, item: pageUrl(`p/${tool.id}/`) },
+        ],
+      },
+    ]
+  }, [tool])
+
+  usePageMeta({
+    title: tool ? `${tool.name} - 免费在线工具` : '工具不存在',
+    description: tool
+      ? `${tool.description}。免费、无需注册，全程在浏览器本地运行，数据不上传服务器。`
+      : '这个工具可能已经改名或下线了，回首页看看其他工具。',
+    path: tool ? `p/${tool.id}/` : '',
+    keywords: tool?.keywords,
+    jsonLd,
+    robots: tool ? undefined : 'noindex,follow',
+  })
 
   if (!tool) return <NotFoundPage />
 
@@ -35,10 +79,12 @@ export default function ToolPage() {
         <nav className={styles.breadcrumb} aria-label="面包屑">
           <Link to="/" className={styles.crumb}>
             <FontAwesomeIcon icon={icon('home')} />
-            工具列表
+            首页
           </Link>
           <FontAwesomeIcon icon={icon('chevronRight')} className={styles.crumbSep} />
-          <span className={styles.crumbMuted}>{tool.category}</span>
+          <Link to={`/category/${slugOf(tool.category)}`} className={styles.crumb}>
+            {tool.category}
+          </Link>
           <FontAwesomeIcon icon={icon('chevronRight')} className={styles.crumbSep} />
           <span className={styles.crumbCurrent}>{tool.name}</span>
         </nav>
@@ -116,6 +162,9 @@ export default function ToolPage() {
           <h2 className={styles.relatedTitle}>
             <FontAwesomeIcon icon={icon(categoryIcons[tool.category])} />
             {tool.category}分类的其他工具
+            <Link to={`/category/${slugOf(tool.category)}`} className={styles.relatedMore}>
+              查看 {tool.category}分类全部 {siblings.length} 个 →
+            </Link>
           </h2>
           <div className={styles.relatedGrid}>
             {related.map((item) => (

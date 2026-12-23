@@ -250,4 +250,12 @@ Sitemap: ${siteNoSlash}/sitemap.xml
 `
 fs.writeFileSync(path.join(dist, 'robots.txt'), robots, 'utf8')
 
+/** 首页 index.html 里的工具数量写在 title / description / JSON-LD 中，构建后按实际数量同步 */
+const homeIndex = path.join(dist, 'index.html')
+if (fs.existsSync(homeIndex)) {
+  const html = fs.readFileSync(homeIndex, 'utf8')
+  const synced = html.replace(/\d+(?= 个纯前端)/g, String(tools.length))
+  if (synced !== html) fs.writeFileSync(homeIndex, synced, 'utf8')
+}
+
 console.log(`[seo] 已生成 ${pages} 个静态页（${tools.length} 工具 + ${CATEGORIES.length} 分类）+ sitemap.xml + robots.txt（站点 ${site}）`)

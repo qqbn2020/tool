@@ -36,6 +36,9 @@
   --warning-soft: #fffbeb;
 
   /* 尺寸与层次 */
+  --sidebar-width: 248px;
+  --content-max: 1120px;
+  --content-gutter: 28px;
   --radius: 14px;
   --radius-md: 11px;
   --radius-sm: 8px;

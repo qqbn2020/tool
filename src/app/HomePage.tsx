@@ -65,9 +65,6 @@ export default function HomePage() {
   const recentTools = recent
     .map((id) => getTool(id))
     .filter((tool): tool is ToolDefinition => Boolean(tool))
-  const usedCategories = CATEGORIES.filter((category) =>
-    tools.some((tool) => tool.category === category),
-  )
 
   // 用「日期 + 分类」做种子，抽样结果一天内保持稳定，刷新页面不会跳来跳去
   const daySeed = useMemo(() => {
@@ -171,51 +168,6 @@ export default function HomePage() {
 
   return (
     <div className={styles.page}>
-      {!searching && (
-        <section className={styles.hero}>
-          <div className={styles.heroGrid} />
-          <div className={styles.heroInner}>
-            <span className={styles.heroBadge}>
-              <FontAwesomeIcon icon={icon('shield')} />
-              本地优先 · 联网工具会标注
-            </span>
-            <h1 className={styles.title}>
-              {tools.length} 个顺手的小工具
-              <br />
-              <span className={styles.titleAccent}>打开即用，无需安装</span>
-            </h1>
-            <p className={styles.subtitle}>
-              文本处理、编码转换、开发调试、图片与音视频、日常计算与密码学，全部在浏览器内完成。
-            </p>
-
-            {searchField}
-
-            <div className={styles.heroStats}>
-              <span className={styles.heroStat}>
-                <strong>{tools.length}</strong> 个工具
-              </span>
-              <span className={styles.heroDot} />
-              <span className={styles.heroStat}>
-                <strong>{usedCategories.length}</strong> 个分类
-              </span>
-              <span className={styles.heroDot} />
-              <span className={styles.heroStat}>
-                <strong>0</strong> 次数据上传
-              </span>
-            </div>
-
-            <div className={styles.heroCats}>
-              {CATEGORIES.map((category) => (
-                <Link key={category} to={`/category/${slugOf(category)}`} className={styles.heroCat}>
-                  <FontAwesomeIcon icon={icon(categoryIcons[category])} style={{ color: categoryColors[category] }} />
-                  {category}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {!searching && favoriteTools.length > 0 && (
         <section className={styles.block}>
           <SectionHead

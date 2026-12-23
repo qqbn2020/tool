@@ -14,6 +14,7 @@ import {
   faCalendarDays, faCoins, faFilter, faLayerGroup,
   faMusic, faVideo, faMicrophone, faPlay, faWaveSquare,
   faShuffle, faArrowsLeftRight, faCube, faChartLine, faDice, faWandSparkles,
+  faStamp,
   type IconDefinition,
 } from '@fortawesome/free-solid-svg-icons'
 
@@ -104,6 +105,7 @@ const registry: Record<string, IconDefinition> = {
   line: faChartLine,
   dice: faDice,
   sparkle: faWandSparkles,
+  stamp: faStamp,
 }
 
 /** 按名称取图标，未注册时回退到扳手，避免渲染报错 */

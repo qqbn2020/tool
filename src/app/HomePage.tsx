@@ -161,7 +161,7 @@ export default function HomePage() {
           onClick={() => setQuery('')}
           aria-label="清空搜索"
         >
-          <FontAwesomeIcon icon={icon('trash')} />
+          <FontAwesomeIcon icon={icon('close')} />
         </button>
       ) : (
         <kbd className={styles.heroKbd}>⌘ K</kbd>

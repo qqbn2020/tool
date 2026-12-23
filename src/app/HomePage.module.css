@@ -8,9 +8,9 @@
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 52px 48px 46px;
+  padding: 56px 48px 50px;
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
@@ -19,8 +19,20 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(560px 320px at 88% -20%, rgba(99, 102, 241, 0.16), transparent 70%),
-    radial-gradient(420px 280px at 6% 120%, rgba(6, 182, 212, 0.12), transparent 70%);
+  background: radial-gradient(620px 340px at 90% -30%, rgba(99, 102, 241, 0.14), transparent 72%),
+    radial-gradient(460px 300px at 4% 118%, rgba(6, 182, 212, 0.1), transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent) 42%, transparent 76%);
+  opacity: 0.6;
   pointer-events: none;
 }
 
@@ -29,49 +41,61 @@
   inset: 0;
   background-image: linear-gradient(var(--border) 1px, transparent 1px),
     linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 44px 44px;
-  opacity: 0.35;
-  mask-image: radial-gradient(70% 70% at 70% 30%, #000 0%, transparent 100%);
-  -webkit-mask-image: radial-gradient(70% 70% at 70% 30%, #000 0%, transparent 100%);
+  background-size: 52px 52px;
+  opacity: 0.22;
+  mask-image: radial-gradient(78% 76% at 76% 22%, #000 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(78% 76% at 76% 22%, #000 0%, transparent 100%);
   pointer-events: none;
 }
 
 .heroInner {
   position: relative;
-  max-width: 660px;
+  max-width: 680px;
 }
 
 .heroBadge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 11px;
-  border: 1px solid color-mix(in srgb, var(--success) 24%, transparent);
+  gap: 7px;
+  padding: 5px 12px 5px 9px;
+  border: 1px solid var(--border);
   border-radius: 20px;
-  background: var(--success-soft);
-  color: var(--success);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--text-secondary);
   font-size: 11.5px;
   font-weight: 600;
-  margin-bottom: 20px;
+  letter-spacing: 0.01em;
+  margin-bottom: 22px;
+}
+.heroBadge svg {
+  color: var(--success);
+  font-size: 11px;
 }
 
 .title {
   margin: 0 0 14px;
-  font-size: clamp(28px, 3.6vw, 40px);
+  font-size: clamp(29px, 3.7vw, 41px);
   font-weight: 800;
-  line-height: 1.22;
-  letter-spacing: -0.035em;
+  line-height: 1.24;
+  letter-spacing: -0.038em;
+  color: var(--text);
 }
 
 .titleAccent {
-  color: var(--text-muted);
-  font-weight: 750;
+  display: inline-block;
+  background: linear-gradient(96deg, var(--primary) 6%, var(--accent) 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  font-weight: 780;
 }
 
 .subtitle {
-  margin: 0 0 26px;
+  margin: 0 0 28px;
   font-size: 14.5px;
-  line-height: 1.75;
+  line-height: 1.78;
   color: var(--text-muted);
   max-width: 560px;
 }
@@ -79,60 +103,85 @@
 .heroSearch {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   width: 100%;
-  max-width: 480px;
-  height: 46px;
-  padding: 0 10px 0 15px;
+  max-width: 500px;
+  height: 52px;
+  padding: 0 10px 0 16px;
   border: 1px solid var(--border-strong);
-  border-radius: 12px;
-  background: var(--surface-2);
+  border-radius: 14px;
+  background: var(--surface);
   color: var(--text-faint);
-  font-size: 13.5px;
-  transition: var(--transition);
+  font-size: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 16px -14px rgba(15, 23, 42, 0.5);
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+.heroSearch:hover {
+  border-color: color-mix(in srgb, var(--primary) 34%, var(--border-strong));
 }
 .heroSearch:focus-within {
   border-color: var(--primary);
   background: var(--surface);
-  box-shadow: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent),
+    0 10px 24px -18px color-mix(in srgb, var(--primary) 45%, transparent);
 }
 .heroSearch svg {
   font-size: 14px;
+  flex-shrink: 0;
+  transition: color var(--transition);
+}
+.heroSearch:focus-within svg {
+  color: var(--primary);
 }
 
 .heroSearchInput {
   flex: 1;
   min-width: 0;
   height: 100%;
+  padding: 0;
   border: 0;
-  outline: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
   background: transparent;
   color: var(--text);
-  font-size: 13.5px;
+  font-size: 14px;
   font-family: inherit;
+  line-height: normal;
+}
+.heroSearchInput:focus,
+.heroSearchInput:focus-visible {
+  outline: none;
+  box-shadow: none;
 }
 .heroSearchInput::placeholder {
   color: var(--text-faint);
 }
-.heroSearchInput::-webkit-search-cancel-button {
+.heroSearchInput::-webkit-search-cancel-button,
+.heroSearchInput::-webkit-search-decoration,
+.heroSearchInput::-webkit-search-results-button {
+  -webkit-appearance: none;
+  appearance: none;
   display: none;
 }
 
 .heroClear {
   display: inline-grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
   border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--text-faint);
-  font-size: 12px;
+  border-radius: 8px;
+  background: var(--surface-3);
+  color: var(--text-muted);
+  font-size: 11px;
   cursor: pointer;
+  transition: background var(--transition), color var(--transition);
 }
 .heroClear:hover {
-  background: var(--surface-3, rgba(0, 0, 0, 0.06));
-  color: var(--text);
+  background: var(--danger-soft);
+  color: var(--danger);
 }
 
 .searchBar {
@@ -145,30 +194,33 @@
 .heroKbd {
   display: inline-grid;
   place-items: center;
-  height: 22px;
-  padding: 0 6px;
-  border: 1px solid var(--border-strong);
-  border-radius: 5px;
-  background: var(--surface);
+  height: 24px;
+  padding: 0 7px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-2);
   color: var(--text-faint);
   font-size: 11px;
   font-family: inherit;
   line-height: 1;
+  letter-spacing: 0.04em;
 }
 
 .heroStats {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 26px;
+  gap: 12px;
+  margin-top: 20px;
   font-size: 12.5px;
   color: var(--text-muted);
 }
 
 .heroStat strong {
   color: var(--text);
-  font-weight: 750;
-  margin-right: 2px;
+  font-weight: 700;
+  margin-right: 3px;
+  font-variant-numeric: tabular-nums;
 }
 
 .heroDot {
@@ -361,32 +413,37 @@
 }
 
 .heroCats {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
-  margin-top: 18px;
+  margin-top: 24px;
+  max-width: 560px;
 }
 
 .heroCat {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 10px;
   border: 1px solid var(--border);
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
   color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 550;
-  transition: var(--transition);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: border-color var(--transition), color var(--transition), background var(--transition),
+    transform var(--transition);
 }
 .heroCat:hover {
-  border-color: var(--border-strong);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+  background: var(--surface);
   color: var(--text);
   transform: translateY(-1px);
 }
 .heroCat svg {
   font-size: 11px;
+  flex-shrink: 0;
 }
 
 .moreHint {
@@ -421,30 +478,38 @@
     min-width: 0;
   }
   .hero {
-    padding: 32px 20px 28px;
-    border-radius: 16px;
+    padding: 34px 20px 30px;
+    border-radius: 18px;
   }
   .heroInner {
     max-width: 100%;
   }
   .title {
-    font-size: 27px;
-    letter-spacing: -0.03em;
+    font-size: 26px;
+    letter-spacing: -0.032em;
   }
   .subtitle {
     font-size: 13.5px;
     max-width: 100%;
   }
+  .heroSearch {
+    max-width: 100%;
+    height: 48px;
+    padding: 0 8px 0 13px;
+  }
+  .heroSearchInput {
+    font-size: 13px;
+  }
   .heroStats {
     flex-wrap: wrap;
     gap: 10px;
+    margin-top: 16px;
     font-size: 12px;
   }
-  .heroSearch {
+  .heroCats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     max-width: 100%;
-  }
-  .heroSearchInput {
-    font-size: 12.5px;
+    margin-top: 18px;
   }
   .heroKbd {
     display: none;

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useMemo } from 'react'
-import { Link, useOutletContext } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { tools, getTool } from '../tools/registry'
 import { CATEGORIES } from '../shared/types'
@@ -10,7 +10,6 @@ import { slugOf, seededSample } from '../shared/lib/category'
 import { usePageMeta, siteRoot, pageUrl } from '../shared/hooks/usePageMeta'
 import { useToolMemory, clearRecent } from '../shared/hooks/useToolMemory'
 import ToolCard from '../shared/components/ToolCard'
-import type { ShellContext } from './Shell'
 import styles from './HomePage.module.css'
 
 /** 首页每个分类展示的工具数（随机抽样，避免一次渲染近千张卡片） */
@@ -55,10 +54,8 @@ function SectionHead({
 }
 
 export default function HomePage() {
-  const { filtered, query, setQuery } = useOutletContext<ShellContext>()
   const { recent, favorites } = useToolMemory()
 
-  const searching = Boolean(query.trim())
   const favoriteTools = favorites
     .map((id) => getTool(id))
     .filter((tool): tool is ToolDefinition => Boolean(tool))
@@ -137,38 +134,9 @@ export default function HomePage() {
     )
   }
 
-  const searchField = (
-    <div className={styles.heroSearch}>
-      <FontAwesomeIcon icon={icon('search')} />
-      <input
-        className={styles.heroSearchInput}
-        type="search"
-        value={query}
-        placeholder="搜索工具，例如 json、加密、时间戳…"
-        aria-label="搜索工具"
-        onChange={(event) => setQuery(event.target.value)}
-        onKeyDown={(event) => {
-          if (event.key === 'Escape') setQuery('')
-        }}
-      />
-      {query ? (
-        <button
-          type="button"
-          className={styles.heroClear}
-          onClick={() => setQuery('')}
-          aria-label="清空搜索"
-        >
-          <FontAwesomeIcon icon={icon('close')} />
-        </button>
-      ) : (
-        <kbd className={styles.heroKbd}>⌘ K</kbd>
-      )}
-    </div>
-  )
-
   return (
     <div className={styles.page}>
-      {!searching && favoriteTools.length > 0 && (
+      {favoriteTools.length > 0 && (
         <section className={styles.block}>
           <SectionHead
             title="我的收藏"
@@ -185,7 +153,7 @@ export default function HomePage() {
         </section>
       )}
 
-      {!searching && recentTools.length > 0 && (
+      {recentTools.length > 0 && (
         <section className={styles.block}>
           <SectionHead
             title="最近使用"
@@ -218,55 +186,14 @@ export default function HomePage() {
         </section>
       )}
 
-      {searching ? (
-        <section className={styles.block}>
-          <div className={styles.searchBar}>{searchField}</div>
-          <SectionHead
-            title="搜索结果"
-            count={filtered.length}
-            sub={`与「${query.trim()}」相关的工具`}
-            iconName="search"
-            color="#6366f1"
-            action={
-              <Link to="/category/all" className={styles.moreLink}>
-                浏览全部工具
-                <FontAwesomeIcon icon={icon('chevronRight')} />
-              </Link>
-            }
-          />
-          {filtered.length === 0 ? (
-            <div className={styles.empty}>
-              <span className={styles.emptyIcon}>
-                <FontAwesomeIcon icon={icon('search')} />
-              </span>
-              <p className={styles.emptyTitle}>没有找到匹配的工具</p>
-              <p className={styles.emptyHint}>换个关键词，或点击分类浏览全部工具</p>
-            </div>
-          ) : (
-            <div className={styles.grid}>
-              {filtered.slice(0, 120).map((tool) => (
-                <ToolCard key={tool.id} tool={tool} />
-              ))}
-            </div>
-          )}
-          {filtered.length > 120 && (
-            <p className={styles.moreHint}>
-              只显示前 120 个结果，共 {filtered.length} 个匹配；用更具体的关键词可以缩小范围。
-            </p>
-          )}
-        </section>
-      ) : (
-        <>
-          {sections.map((section) => categorySection(section.category))}
-          <section className={styles.block}>
-            <Link to="/category/all" className={styles.allEntry}>
-              <FontAwesomeIcon icon={icon('grip')} />
-              浏览全部 {tools.length} 个工具
-              <FontAwesomeIcon icon={icon('chevronRight')} />
-            </Link>
-          </section>
-        </>
-      )}
+      {sections.map((section) => categorySection(section.category))}
+      <section className={styles.block}>
+        <Link to="/category/all" className={styles.allEntry}>
+          <FontAwesomeIcon icon={icon('grip')} />
+          浏览全部 {tools.length} 个工具
+          <FontAwesomeIcon icon={icon('chevronRight')} />
+        </Link>
+      </section>
     </div>
   )
 }

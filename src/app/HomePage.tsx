@@ -136,6 +136,11 @@ export default function HomePage() {
 
   return (
     <div className={styles.page}>
+      <h1 className={styles.pageTitle}>
+        ToolHub 在线工具箱
+        <span className={styles.pageTitleMeta}>{tools.length} 个纯前端工具 · 浏览器本地运行</span>
+      </h1>
+
       {favoriteTools.length > 0 && (
         <section className={styles.block}>
           <SectionHead
